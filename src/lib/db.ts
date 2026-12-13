@@ -1,24 +1,41 @@
-/** Everything the user saves stays in this browser's IndexedDB. */
-import type { Place } from './engine';
-import { DEFAULT_SETTINGS, type LlmSettings } from './llm';
+/**
+ * Everything the user saves stays in this browser's IndexedDB, grouped into
+ * profiles. A profile holds its people, AI providers and keys, readings and
+ * the user's own YAML, so it can be exported and imported as one thing.
+ */
+import type { Place, Provider } from './engine';
 
-export interface Profile {
+export interface Person {
   id: string; name: string; gender: string; birthDate: string; birthTime: string; timeKnown: boolean; place: Place;
   gotra: string; veda: string; sutra: string; kulaDevata: string; deathDate: string;
 }
 /** A saved AI narrative; `source` identifies the chart it was written from. */
 export interface Reading { text: string; model: string; provider: string; date: string; source: string }
-export interface Backup { app: 'surya-vadyaar'; version: 1; profiles: Profile[]; place: Place | null }
+export interface Profile {
+  id: string; name: string; people: Person[];
+  providers: Provider[]; providerId: string;
+  /** Saved readings by person id. */
+  readings: Record<string, Reading>;
+  templatesYaml: string; eventsYaml: string;
+  place: Place | null;
+}
+
+/** A profile with nothing in it. */
+export const newProfile = (name: string): Profile => ({ id: crypto.randomUUID(), name, people: [], providers: [], providerId: '', readings: {}, templatesYaml: '', eventsYaml: '', place: null });
 
 let opened: Promise<IDBDatabase> | undefined;
 
 function database(): Promise<IDBDatabase> {
   return (opened ??= new Promise((resolve, reject) => {
-    const request = indexedDB.open('surya-vadyaar', 1);
+    const request = indexedDB.open('surya-vadyaar', 2);
     request.onupgradeneeded = () => {
-      request.result.createObjectStore('profiles', { keyPath: 'id' });
-      request.result.createObjectStore('settings');
+      const db = request.result;
+      // `profiles` is the version 1 list of people, kept so it can be moved across.
+      if (!db.objectStoreNames.contains('profiles')) db.createObjectStore('profiles', { keyPath: 'id' });
+      if (!db.objectStoreNames.contains('settings')) db.createObjectStore('settings');
+      if (!db.objectStoreNames.contains('households')) db.createObjectStore('households', { keyPath: 'id' });
     };
+    request.onblocked = () => reject(new Error('Close other tabs of this app and reload.'));
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
   }));
@@ -34,27 +51,35 @@ async function run<T>(store: string, mode: IDBTransactionMode, action: (s: IDBOb
   });
 }
 
-export const listProfiles = (): Promise<Profile[]> => run('profiles', 'readonly', (s) => s.getAll() as IDBRequest<Profile[]>);
-export const saveProfile = (profile: Profile): Promise<IDBValidKey> => run('profiles', 'readwrite', (s) => s.put(profile));
-export const deleteProfile = async (id: string): Promise<void> => {
-  await run('profiles', 'readwrite', (s) => s.delete(id));
-  await run('settings', 'readwrite', (s) => s.delete(`reading:${id}`));
-};
-export const loadReading = async (id: string): Promise<Reading | null> => (await run('settings', 'readonly', (s) => s.get(`reading:${id}`) as IDBRequest<Reading | undefined>)) ?? null;
-export const saveReading = (id: string, reading: Reading): Promise<IDBValidKey> => run('settings', 'readwrite', (s) => s.put(reading, `reading:${id}`));
-/** API keys stay in this browser and are never part of a backup. */
-export const loadLlm = async (): Promise<LlmSettings> => (await run('settings', 'readonly', (s) => s.get('llm') as IDBRequest<LlmSettings | undefined>)) ?? structuredClone(DEFAULT_SETTINGS);
-export const saveLlm = (settings: LlmSettings): Promise<IDBValidKey> => run('settings', 'readwrite', (s) => s.put(settings, 'llm'));
-export const loadPlace = async (): Promise<Place | null> => (await run('settings', 'readonly', (s) => s.get('place') as IDBRequest<Place | undefined>)) ?? null;
+const setting = <T>(key: string): Promise<T | undefined> => run('settings', 'readonly', (s) => s.get(key) as IDBRequest<T | undefined>);
+
+export const listProfiles = (): Promise<Profile[]> => run('households', 'readonly', (s) => s.getAll() as IDBRequest<Profile[]>);
+export const getProfile = (id: string): Promise<Profile | undefined> => run('households', 'readonly', (s) => s.get(id) as IDBRequest<Profile | undefined>);
+export const putProfile = (profile: Profile): Promise<IDBValidKey> => run('households', 'readwrite', (s) => s.put(profile));
+export const removeProfile = (id: string): Promise<undefined> => run('households', 'readwrite', (s) => s.delete(id));
+export const loadPlace = async (): Promise<Place | null> => (await setting<Place>('place')) ?? null;
 export const savePlace = (place: Place): Promise<IDBValidKey> => run('settings', 'readwrite', (s) => s.put(place, 'place'));
 
-export const eraseAll = async (): Promise<void> => {
+/** Move people, providers and readings saved by version 1 into a profile. */
+export async function migrate(): Promise<void> {
+  const people = await run('profiles', 'readonly', (s) => s.getAll() as IDBRequest<Person[]>);
+  const llm = await setting<{ providers: Provider[]; activeId: string }>('llm');
+  if (!people.length && !llm) return;
+  const profile = newProfile('My family');
+  profile.people = people;
+  profile.providers = llm?.providers ?? [];
+  profile.providerId = llm?.activeId ?? '';
+  profile.place = await loadPlace();
+  for (const person of people) {
+    const reading = await setting<Reading>(`reading:${person.id}`);
+    if (reading) profile.readings[person.id] = reading;
+  }
+  await putProfile(profile);
+  for (const person of people) await run('settings', 'readwrite', (s) => s.delete(`reading:${person.id}`));
+  await run('settings', 'readwrite', (s) => s.delete('llm'));
   await run('profiles', 'readwrite', (s) => s.clear());
-  await run('settings', 'readwrite', (s) => s.clear());
-};
-
-/** Check that a value has the shape of a saved profile. */
-export function isProfile(value: unknown): value is Profile {
-  const p = value as Partial<Profile> | null;
-  return !!p && typeof p.id === 'string' && typeof p.name === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.birthDate ?? '') && /^\d{2}:\d{2}$/.test(p.birthTime ?? '') && typeof p.place?.lat === 'number' && typeof p.place.lon === 'number' && typeof p.place.timeZone === 'string';
 }
+
+export const eraseAll = async (): Promise<void> => {
+  for (const store of ['households', 'profiles', 'settings']) await run(store, 'readwrite', (s) => s.clear());
+};

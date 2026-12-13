@@ -14,10 +14,15 @@ Svelte 5 + Vite + TypeScript + Tailwind v4 SPA, hash routing, PWA, GitHub Pages
   future WhatsApp bot import it. Keep it that way.
 - Drik ganita, Lahiri ayanamsha. Festival rules live in `engine/rules.yml`; add a
   test with a published date for every rule changed.
-- User data stays in IndexedDB. The only request carrying any of it is the AI
-  reading (`src/lib/llm.ts`): user-initiated, chart positions and gender only
-  (`engine/reading.ts`). Never send name, birth date, time or place. API keys
-  never go in backups or in the repo.
+- User data stays in IndexedDB, grouped into profiles (`src/lib/db.ts`); none is
+  open until the user chooses. The only request carrying any of it is an AI
+  prompt the user sends: shown in full and editable first. Built-in jatakam
+  prompts carry chart positions and gender only (`engine/prompts.ts`); never add
+  name, birth date, time or place to them.
+- API keys are the user's own. They go only to their provider and, if the user
+  chooses, into a profile export. Never into the repo. Importing must not attach
+  a stored key to a different address (`keepKeys` in `src/lib/backup.ts`).
+- Prompt styles: `engine/prompts.yml`. Timeline events: `engine/timeline.yml`.
 - No real person's birth data in code, tests or fixtures.
 - `npm test`, `npm run check` and `npm run build` must pass.
 - `scripts/make_fixtures.py` regenerates Swiss Ephemeris reference values;

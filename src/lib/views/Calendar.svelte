@@ -1,9 +1,9 @@
 <script lang="ts">
   import { janmaNakshatraDay, longDate, shraddhaDay, toIcs, yearEvents, type CalendarEvent, type EventKind, type Place } from '../engine';
-  import type { Profile } from '../db';
   import { download } from '../format';
+  import { session } from '../session.svelte';
 
-  let { profiles, place, today }: { profiles: Profile[]; place: Place; today: string } = $props();
+  let { place, today }: { place: Place; today: string } = $props();
   // svelte-ignore state_referenced_locally
   let year = $state(Number(today.slice(0, 4)));
   const KINDS: [EventKind, string][] = [['festival', 'Festivals'], ['amavasya', 'Amavasai'], ['purnima', 'Pournami'], ['ekadasi', 'Ekadasi'], ['pradosham', 'Pradosham'], ['janma', 'Birth stars'], ['shraddha', 'Annual thithi']];
@@ -12,7 +12,7 @@
   let error = $state('');
 
   $effect(() => {
-    const [y, at, people] = [year, place, profiles];
+    const [y, at, people] = [year, place, $state.snapshot(session.profile?.people ?? [])];
     events = null;
     error = '';
     // Let "Calculating" paint before the year is computed.
@@ -47,6 +47,7 @@
 {:else if !events}<p class="hint">Calculating {year}…</p>
 {:else}
   <button class="btn" disabled={!shown.length} onclick={() => download(`surya-vadyaar-${year}.ics`, toIcs(shown, `SURYA VADYAAR ${year}`), 'text/calendar')}>Download calendar ({shown.length} days)</button>
+  {#if !session.profile}<p class="hint"><a class="text-maroon underline" href="#/profile">Open a profile</a> to include family birth stars and annual thithis.</p>{/if}
   <p class="hint">Import the file in Google Calendar under Settings → Import &amp; export. Dates are reckoned for {place.name}.</p>
   <ul class="card divide-y divide-line">
     {#each shown as event}

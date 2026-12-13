@@ -1,10 +1,9 @@
 /** Client for any OpenAI-compatible chat API, called straight from the browser. */
-import type { Message } from './engine';
+import type { Message } from './prompts';
 
 export interface Provider { id: string; name: string; baseUrl: string; model: string; apiKey: string }
-export interface LlmSettings { providers: Provider[]; activeId: string }
 
-/** Ready-made providers. Only LLM7 works without a key, within a small free allowance. */
+/** Ready-made providers to start from; nothing is configured until the user adds one. */
 export const PRESETS: readonly Provider[] = [
   { id: 'llm7', name: 'LLM7 (free tier)', baseUrl: 'https://api.llm7.io/v1', model: 'default', apiKey: '' },
   { id: 'openrouter', name: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1', model: '', apiKey: '' },
@@ -13,11 +12,6 @@ export const PRESETS: readonly Provider[] = [
   { id: 'openai', name: 'OpenAI', baseUrl: 'https://api.openai.com/v1', model: '', apiKey: '' },
   { id: 'ollama', name: 'Ollama on this computer', baseUrl: 'http://localhost:11434/v1', model: '', apiKey: '' },
 ];
-
-export const DEFAULT_SETTINGS: LlmSettings = { providers: [{ ...PRESETS[0]! }], activeId: 'llm7' };
-
-/** The provider in use. */
-export const activeProvider = (s: LlmSettings): Provider => s.providers.find((p) => p.id === s.activeId) ?? s.providers[0] ?? PRESETS[0]!;
 
 /** Reject addresses that would send a key or chart unencrypted over a network. */
 export function checkBaseUrl(baseUrl: string): string {
@@ -52,7 +46,7 @@ async function request(provider: Provider, path: string, init: RequestInit): Pro
 
 /** Ask the model for one completion and return its text and the model that answered. */
 export async function complete(provider: Provider, messages: Message[]): Promise<{ text: string; model: string }> {
-  if (!provider.model) throw new Error(`Choose a model for ${provider.name} under My data.`);
+  if (!provider.model) throw new Error(`Choose a model for ${provider.name} in your profile.`);
   const body = (await request(provider, '/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...headers(provider) },

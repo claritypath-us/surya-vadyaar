@@ -1,0 +1,57 @@
+# The interactive timeline. Edit freely.
+# Each event takes exactly one time: ago (years before now), ahead, bce, ce,
+# date ('YYYY-MM-DD'), or kalpaYear (years since the present kalpa began, traditional count).
+# kind: earth, life, people, history, tradition or future.
+# Geological figures are rounded scientific estimates; traditional ones are Puranic reckoning.
+
+stages:
+  - { name: Hadean, fromAgo: 4540000000, toAgo: 4000000000, text: A young, molten and heavily bombarded Earth. }
+  - { name: Archean, fromAgo: 4000000000, toAgo: 2500000000, text: First continents and single-celled life. }
+  - { name: Proterozoic, fromAgo: 2500000000, toAgo: 538800000, text: Oxygen fills the air and complex cells appear. }
+  - { name: Paleozoic, fromAgo: 538800000, toAgo: 251900000, text: Animals multiply in the sea and move onto land. }
+  - { name: Mesozoic, fromAgo: 251900000, toAgo: 66000000, text: The age of reptiles and dinosaurs. }
+  - { name: Cenozoic, fromAgo: 66000000, toAgo: 0, text: The age of mammals, birds and flowering plants. }
+
+events:
+  - { name: The present kalpa (day of Brahma) begins, kind: tradition, kalpaYear: 0, text: The Shvetavaraha kalpa opens with its first twilight. }
+  - { name: Vaivasvata Manvantara begins, kind: tradition, kalpaYear: 1852416000, text: The seventh Manu, whose age we are in. }
+  - { name: Krita Yuga of this Mahayuga begins, kind: tradition, kalpaYear: 1969056000 }
+  - { name: Treta Yuga begins, kind: tradition, kalpaYear: 1970784000, text: Tradition places Sri Rama's avatara in a Treta Yuga. }
+  - { name: Dvapara Yuga begins, kind: tradition, kalpaYear: 1972080000, text: It closes with Sri Krishna's departure. }
+  - { name: Kali Yuga begins, kind: tradition, bce: 3102, text: The traditional epoch of the Kali era. }
+  - { name: Kali Yuga ends, kind: future, kalpaYear: 1973376000, text: A new Krita Yuga follows. }
+  - { name: Next Manvantara (Savarni) begins, kind: future, kalpaYear: 2160864000 }
+  - { name: The present kalpa ends, kind: future, kalpaYear: 4320000000, text: The night of Brahma begins. }
+
+  - { name: Earth forms, kind: earth, ago: 4540000000 }
+  - { name: The Moon forms, kind: earth, ago: 4500000000 }
+  - { name: Oceans exist, kind: earth, ago: 4400000000 }
+  - { name: Early evidence of life, kind: life, ago: 3500000000 }
+  - { name: Oxygen rises in the atmosphere, kind: earth, ago: 2400000000 }
+  - { name: Complex cells appear, kind: life, ago: 1800000000 }
+  - { name: Cambrian explosion of animals, kind: life, ago: 538800000 }
+  - { name: Plants spread onto land, kind: life, ago: 470000000 }
+  - { name: First dinosaurs, kind: life, ago: 230000000 }
+  - { name: Pangaea breaks apart, kind: earth, ago: 200000000 }
+  - { name: Dinosaurs (except birds) die out, kind: life, ago: 66000000 }
+  - { name: India meets Asia and the Himalaya begin to rise, kind: earth, ago: 50000000 }
+  - { name: Earliest humans (genus Homo), kind: people, ago: 2800000 }
+  - { name: Homo sapiens appear, kind: people, ago: 300000 }
+  - { name: Peak of the last ice age, kind: earth, ago: 21000 }
+  - { name: The present warm epoch begins, kind: earth, ago: 11700 }
+  - { name: Oceans expected to boil away, kind: future, ahead: 1000000000, text: As the Sun brightens. }
+
+  - { name: Farming village at Mehrgarh, kind: history, bce: 7000 }
+  - { name: Mature Harappan cities, kind: history, bce: 2600 }
+  - { name: Rig Veda hymns composed, kind: history, bce: 1500, text: Scholarly estimate; tradition holds the Veda to be beginningless. }
+  - { name: Early Upanishads, kind: history, bce: 700 }
+  - { name: The Buddha, kind: history, bce: 480, text: Dates are debated. }
+  - { name: Ashoka becomes emperor, kind: history, bce: 268 }
+  - { name: Aryabhata writes the Aryabhatiya, kind: history, ce: 499 }
+  - { name: Adi Shankaracharya, kind: history, ce: 788, text: Commonly cited birth year; some mathas give much earlier dates. }
+  - { name: Brihadisvara temple completed at Thanjavur, kind: history, ce: 1010 }
+  - { name: Ramanujacharya is born, kind: history, ce: 1017 }
+  - { name: Madhvacharya is born, kind: history, ce: 1238 }
+  - { name: India becomes independent, kind: history, date: '1947-08-15' }
+  - { name: The Constitution of India takes effect, kind: history, date: '1950-01-26' }
+  - { name: People walk on the Moon, kind: history, date: '1969-07-20' }

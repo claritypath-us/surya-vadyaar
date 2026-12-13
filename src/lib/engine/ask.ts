@@ -48,6 +48,18 @@ function upcoming(context: AskContext, matches: (e: CalendarEvent) => boolean): 
 
 /** Answer one question, or say what can be asked. */
 export function ask(question: string, context: AskContext): string {
+  return askResult(question, context).text;
+}
+
+/** Answer one question and say whether it was one the engine understands. */
+export function askResult(question: string, context: AskContext): { text: string; matched: boolean } {
+  const help = `I can answer about rahu kalam, tithi and nakshatra, Amavasai, Pournami, Ekadasi, Pradosham, festivals and the yuga. Try: "${EXAMPLES[0]}"`;
+  const text = computed(question, context);
+  return text === null ? { text: help, matched: false } : { text, matched: true };
+}
+
+/** The computed answer, or null for a question outside the fixed set. */
+function computed(question: string, context: AskContext): string | null {
   const q = question.toLowerCase();
   const { place, today } = context;
   const date = dateIn(q, today);
@@ -75,5 +87,5 @@ export function ask(question: string, context: AskContext): string {
     return `${longDate(date)} in ${place.name}: ${d.tamil.monthName} ${d.tamil.day}. Tithi ${d.tithi.name} until ${clock(d.tithi.endsAt, place)}, nakshatra ${d.nakshatra.name} until ${clock(d.nakshatra.endsAt, place)}. Sunrise ${clock(d.sunrise, place)}.`;
   }
   if (/jat[ah]?k|jathak|horoscope|vedic roots|gotra/.test(q)) return 'Open the Jatakam tab, choose or add a person, and I will show the chart and Vedic roots.';
-  return `I can answer about rahu kalam, tithi and nakshatra, Amavasai, Pournami, Ekadasi, Pradosham, festivals and the yuga. Try: "${EXAMPLES[0]}"`;
+  return null;
 }

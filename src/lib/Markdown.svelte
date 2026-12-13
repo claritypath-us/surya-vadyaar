@@ -14,7 +14,7 @@
 {/snippet}
 
 {#each blocks as block}
-  {#if block.kind === 'heading'}<h3 class="pt-4 font-medium text-maroon">{@render rich(block.parts)}</h3>
+  {#if block.kind === 'heading'}<h3 class="md-heading">{@render rich(block.parts)}</h3>
   {:else if block.kind === 'bullet'}<p class="pt-1 pl-5 -indent-3">• {@render rich(block.parts)}</p>
   {:else}<p class="pt-2">{@render rich(block.parts)}</p>{/if}
 {/each}
