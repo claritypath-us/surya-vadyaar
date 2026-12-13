@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.ics
+*-backup.json
+__pycache__/

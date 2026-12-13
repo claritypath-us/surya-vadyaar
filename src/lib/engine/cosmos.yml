@@ -1,0 +1,50 @@
+# Traditional time scales in solar (human) years. Editable; explanations are shown as written.
+manus: [Svayambhuva, Svarochisha, Uttama, Tamasa, Raivata, Chakshusha, Vaivasvata, Savarni, Daksha Savarni, Brahma Savarni, Dharma Savarni, Rudra Savarni, Deva Savarni, Indra Savarni]
+current: { manvantara: 7, mahayuga: 28, brahmaYear: 51 }
+yugas:
+  - name: Krita (Satya) Yuga
+    years: 1728000
+    text: The age of truth, when dharma stands on all four feet. Meditation is its chief practice.
+  - name: Treta Yuga
+    years: 1296000
+    text: Dharma stands on three feet. Yajna is its chief practice. Sri Rama's avatara belongs to this age.
+  - name: Dvapara Yuga
+    years: 864000
+    text: Dharma stands on two feet. Worship is its chief practice. It closes with Sri Krishna's departure.
+  - name: Kali Yuga
+    years: 432000
+    text: Dharma stands on one foot. Chanting the divine name is its chief practice. Tradition dates its start to 3102 BCE.
+scales:
+  - name: Chatur Yuga (Mahayuga)
+    years: 4320000
+    text: 'One round of Krita, Treta, Dvapara and Kali, in the ratio 4 : 3 : 2 : 1.'
+    source: Surya Siddhanta 1; Vishnu Purana 1.3
+  - name: Manvantara
+    years: 306720000
+    text: The reign of one Manu, 71 mahayugas. Each has its own Indra, devas and seven rishis. Between manvantaras lies a twilight (sandhi) as long as a Krita Yuga.
+    source: Vishnu Purana 1.3; Bhagavata Purana 3.11
+  - name: Kalpa (a day of Brahma)
+    years: 4320000000
+    text: Fourteen manvantaras and their fifteen twilights, together 1,000 mahayugas. Creation unfolds through the day and is withdrawn at nightfall, which lasts as long again.
+    source: Bhagavad Gita 8.17; Surya Siddhanta 1
+  - name: A year of Brahma
+    years: 3110400000000
+    text: 360 of Brahma's days, each with its night.
+    source: Vishnu Purana 1.3
+  - name: The life of Brahma (Maha Kalpa)
+    years: 311040000000000
+    text: One hundred of Brahma's years, ending in the great dissolution, after which the cycle begins again. The first half is a parardha; we are in the second.
+    source: Vishnu Purana 1.3; Bhagavata Purana 3.11
+vedanta:
+  - title: Cycles without a first beginning
+    text: Vedanta treats creation as beginningless. Worlds appear and are withdrawn again and again, and beings return according to their karma.
+    source: Bhagavad Gita 8.17–19 and 9.7; Brahma Sutra 2.1.35–36
+  - title: Beyond time
+    text: Even Brahma's world is bounded by these cycles. What the Upanishads and the Gita point to as the goal lies outside them.
+    source: Bhagavad Gita 8.16 and 8.20–21
+differences: Traditions differ. Sri Yukteswar's The Holy Science, for example, uses a 24,000-year cycle and places us in Dvapara Yuga. This app follows the Surya Siddhanta and Puranic reckoning used in the sankalpa.
+daily:
+  - { unit: Vinadi, length: 24 seconds }
+  - { unit: Nadi (ghatika), length: 24 minutes, or 60 vinadis }
+  - { unit: Muhurta, length: 48 minutes, or 2 nadis }
+  - { unit: Ahoratra (day and night), length: 30 muhurtas }

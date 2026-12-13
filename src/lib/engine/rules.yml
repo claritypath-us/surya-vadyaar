@@ -1,0 +1,19 @@
+# Festival rules (Drik). Each names the tithi and the instant of the day that decides it.
+# at: sunrise | madhyahna | aparahna | sunset | midnight
+# lunarMonth is amanta (new moon to new moon); tamilMonth is the solar month.
+festivals:
+  - { name: Vinayaka Chaturthi, lunarMonth: Bhadrapada, tithi: 4, at: madhyahna }
+  - { name: Garuda Panchami (Naga Panchami), lunarMonth: Shravana, tithi: 5, at: sunrise }
+  - { name: Krishna Janmashtami, lunarMonth: Shravana, tithi: 23, at: midnight }
+  - { name: Mahalaya Amavasai, lunarMonth: Bhadrapada, tithi: 30, at: aparahna }
+  - { name: Deepavali (Naraka Chaturdashi), lunarMonth: Ashwina, tithi: 29, at: sunrise }
+  - { name: Aadi Amavasai, tamilMonth: Aadi, tithi: 30, at: aparahna }
+  - { name: Thai Amavasai, tamilMonth: Thai, tithi: 30, at: aparahna }
+solar:
+  - { name: Thai Pongal, tamilMonth: Thai }
+  - { name: Puthandu (Tamil New Year), tamilMonth: Chithirai }
+monthly:
+  - { name: Amavasai, kind: amavasya, tithis: [30], at: aparahna }
+  - { name: Pournami, kind: purnima, tithis: [15], at: sunset }
+  - { name: Ekadasi, kind: ekadasi, tithis: [11, 26], at: sunrise }
+  - { name: Pradosham, kind: pradosham, tithis: [13, 28], at: sunset }
