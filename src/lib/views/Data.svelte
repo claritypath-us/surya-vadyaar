@@ -1,6 +1,7 @@
 <script lang="ts">
   import { eraseAll, isProfile, loadPlace, savePlace, saveProfile, type Backup, type Profile } from '../db';
   import { download } from '../format';
+  import LlmSettings from '../LlmSettings.svelte';
 
   let { profiles, onchange }: { profiles: Profile[]; onchange: () => Promise<void> } = $props();
   let message = $state('');
@@ -37,13 +38,15 @@
 
 <section class="card space-y-4">
   <h2>Your data</h2>
-  <p>Everything you enter is kept in this browser's database. Nothing is sent to a server.</p>
+  <p>Everything you enter is kept in this browser's database. The one exception is an AI reading you ask for, which sends chart positions to the provider you choose.</p>
   <p class="hint">Clearing the browser's site data removes it, so keep a backup.</p>
   <button class="btn" onclick={exportData} disabled={!profiles.length}>Export backup</button>
   <label class="field"><span>Import a backup</span><input type="file" accept="application/json,.json" onchange={importData} /></label>
   <button class="btn-quiet" onclick={erase}>Delete everything</button>
   {#if message}<p>{message}</p>{/if}
 </section>
+
+<LlmSettings />
 
 <section class="card">
   <h2>How this is calculated</h2>

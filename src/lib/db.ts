@@ -1,10 +1,13 @@
 /** Everything the user saves stays in this browser's IndexedDB. */
 import type { Place } from './engine';
+import { DEFAULT_SETTINGS, type LlmSettings } from './llm';
 
 export interface Profile {
   id: string; name: string; gender: string; birthDate: string; birthTime: string; timeKnown: boolean; place: Place;
   gotra: string; veda: string; sutra: string; kulaDevata: string; deathDate: string;
 }
+/** A saved AI narrative; `source` identifies the chart it was written from. */
+export interface Reading { text: string; model: string; provider: string; date: string; source: string }
 export interface Backup { app: 'surya-vadyaar'; version: 1; profiles: Profile[]; place: Place | null }
 
 let opened: Promise<IDBDatabase> | undefined;
@@ -33,7 +36,15 @@ async function run<T>(store: string, mode: IDBTransactionMode, action: (s: IDBOb
 
 export const listProfiles = (): Promise<Profile[]> => run('profiles', 'readonly', (s) => s.getAll() as IDBRequest<Profile[]>);
 export const saveProfile = (profile: Profile): Promise<IDBValidKey> => run('profiles', 'readwrite', (s) => s.put(profile));
-export const deleteProfile = (id: string): Promise<undefined> => run('profiles', 'readwrite', (s) => s.delete(id));
+export const deleteProfile = async (id: string): Promise<void> => {
+  await run('profiles', 'readwrite', (s) => s.delete(id));
+  await run('settings', 'readwrite', (s) => s.delete(`reading:${id}`));
+};
+export const loadReading = async (id: string): Promise<Reading | null> => (await run('settings', 'readonly', (s) => s.get(`reading:${id}`) as IDBRequest<Reading | undefined>)) ?? null;
+export const saveReading = (id: string, reading: Reading): Promise<IDBValidKey> => run('settings', 'readwrite', (s) => s.put(reading, `reading:${id}`));
+/** API keys stay in this browser and are never part of a backup. */
+export const loadLlm = async (): Promise<LlmSettings> => (await run('settings', 'readonly', (s) => s.get('llm') as IDBRequest<LlmSettings | undefined>)) ?? structuredClone(DEFAULT_SETTINGS);
+export const saveLlm = (settings: LlmSettings): Promise<IDBValidKey> => run('settings', 'readwrite', (s) => s.put(settings, 'llm'));
 export const loadPlace = async (): Promise<Place | null> => (await run('settings', 'readonly', (s) => s.get('place') as IDBRequest<Place | undefined>)) ?? null;
 export const savePlace = (place: Place): Promise<IDBValidKey> => run('settings', 'readwrite', (s) => s.put(place, 'place'));
 

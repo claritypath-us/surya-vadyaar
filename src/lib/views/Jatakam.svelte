@@ -3,6 +3,7 @@
   import { deleteProfile, saveProfile, type Profile } from '../db';
   import Chart from '../Chart.svelte';
   import PlacePicker from '../PlacePicker.svelte';
+  import ReadingCard from '../ReadingCard.svelte';
   import vedic from '../../data/vedic.json';
 
   let { profiles, place, today, onchange }: { profiles: Profile[]; place: Place; today: string; onchange: () => Promise<void> } = $props();
@@ -117,6 +118,8 @@
         </tbody>
       </table>
     </section>
+
+    <ReadingCard {profile} {chart} />
 
     <section class="card">
       <h2>Vedic roots</h2>
