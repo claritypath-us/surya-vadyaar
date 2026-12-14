@@ -167,3 +167,105 @@ events:
   - { name: The Constitution of India takes effect, kind: history, date: '1950-01-26' }
   - { name: People walk on the Moon, kind: history, date: '1969-07-20' }
   - { name: International Yoga Day established, kind: history, date: '2015-06-21' }
+
+
+  # --------------------------------------------------
+  # ADI SHANKARACHARYA: LIFE, TRAVELS AND ADVAITA
+  # --------------------------------------------------
+
+  - { name: Adi Shankaracharya born at Kalady, kind: tradition, ce: 788, text: Traditional birthplace on the banks of the Periyar river; commonly cited academic chronology is 788-820 CE, while traditional matha chronologies differ. }
+  - { name: Shankara takes Sannyasa at Kalady, kind: tradition, ce: 796, text: Traditional account describes his renunciation with his mother's permission following the crocodile incident. Exact year unknown. }
+  - { name: Shankara meets Govinda Bhagavatpada, kind: tradition, ce: 797, text: Traditional account places his initiation under Govinda Bhagavatpada near the Narmada river, often associated with Omkareshwar. }
+  - { name: Shankara travels to Kashi, kind: tradition, ce: 798, text: Traditional biographies describe his journey to Varanasi, where he studied, taught and composed philosophical works. Exact year unknown. }
+  - { name: Shankara and the Chandala encounter in Kashi, kind: tradition, ce: 798, text: Traditional account associated with the Manisha Panchakam and the Advaitic teaching that the same Atman exists in all beings. }
+  - { name: Shankara composes Brahma Sutra Bhashya, kind: history, ce: 800, text: Approximate scholarly period of his major commentary establishing the Advaita interpretation of Vedanta. }
+  - { name: Shankara writes commentaries on the principal Upanishads, kind: history, ce: 800, text: Commentaries on the Upanishads form a central part of his Vedantic legacy. }
+  - { name: Shankara writes Bhagavad Gita Bhashya, kind: history, ce: 800, text: Advaita interpretation of the Bhagavad Gita. }
+  - { name: Shankara visits Mandana Mishra, kind: tradition, ce: 800, text: Traditional account of the philosophical debate with Mandana Mishra and Ubhaya Bharati. }
+  - { name: Shankara establishes Sringeri Sharada Peetham, kind: tradition, ce: 800, text: Traditionally attributed to Adi Shankaracharya; exact foundation date is uncertain. }
+  - { name: Shankara establishes the four Amnaya Mathas, kind: tradition, ce: 800, text: Traditional association with Sringeri, Puri, Dwarka and Jyotirmath; historical details and foundation dates are debated. }
+  - { name: Shankara returns to Kalady and performs mother's last rites, kind: tradition, ce: 810, text: Traditional biography describes his return to fulfill his promise to his mother Aryamba. Exact year unknown. }
+  - { name: Shankara visits Kanchipuram, kind: tradition, ce: 810, text: Associated with the Kanchi tradition of his travels and establishment of the Kamakoti Peetham; historical chronology is disputed. }
+  - { name: Shankara attains Mahasamadhi, kind: tradition, ce: 820, text: Commonly cited chronology places his death at approximately age 32. Kedarnath is prominent in some traditions; Kanchipuram and Thrissur are associated with other accounts. }
+
+  # --------------------------------------------------
+  # KERALA: KALADY, PERUMBAVOOR AND SURROUNDING REGION
+  # --------------------------------------------------
+
+  - { name: Kalady becomes associated with Adi Shankaracharya, kind: tradition, ce: 788, text: Birthplace tradition associated with Shankara, his mother Aryamba and the Periyar river. }
+  - { name: Sreekrishna Swamy Temple at Kalady, kind: history, ce: 800, text: Traditionally associated with Shankara's family and believed to have been consecrated by him. Exact construction date unknown. }
+  - { name: Aryamba Samadhi at Kalady, kind: tradition, ce: 810, text: Traditional memorial associated with Shankara's mother and her cremation. }
+  - { name: Iringole Bhagavathy Temple near Perumbavoor, kind: tradition, ce: 800, text: Sacred forest shrine dedicated to Devi; local tradition associates the site with ancient origins. Precise historical foundation date unknown. }
+  - { name: Perumbavoor and Kalady become centers of Shankara pilgrimage, kind: history, ce: 1910, text: Sringeri Sharada Peetham establishes and consecrates the Kalady shrines in the modern period. }
+  - { name: Shankara Janmabhoomi Temple established at Kalady, kind: history, ce: 1910, text: Shrines dedicated to Shankara and Sharada consecrated on February 21, 1910 by the Sringeri Jagadguru. }
+  - { name: Shankara Keerthi Sthambha at Kalady, kind: history, ce: 1978, text: Modern memorial monument depicting the life and teachings of Adi Shankaracharya. Approximate date. }
+
+  # --------------------------------------------------
+  # CHIDAMBARAM AND THE SHAIVA TRADITION
+  # --------------------------------------------------
+
+  - { name: Early Chidambaram Nataraja worship, kind: tradition, ce: 600, text: Ancient Tillai Nataraja tradition; Appar and Sambandar sing of Shiva's cosmic dance in this period. }
+  - { name: Appar and Sambandar sing of Chidambaram, kind: history, ce: 650, text: Tevaram devotional tradition establishes Chidambaram as a major Shaiva sacred center. }
+  - { name: Chidambaram Nataraja Temple expanded under Cholas, kind: history, ce: 900, text: Early Chola structural development; later inscriptions document extensive royal patronage. }
+  - { name: Chidambaram Nataraja Temple inscription of Rajendra Chola I, kind: history, ce: 1036, text: ASI records inscriptions from the reign of Rajendra I at the temple. }
+  - { name: Chidambaram temple expansions under Kulottunga Chola I, kind: history, ce: 1100, text: Major additions, mandapas, shrines and temple infrastructure under Chola patronage. }
+  - { name: Chidambaram eastern gopuram expanded under Pandyas, kind: history, ce: 1250, text: Major late Chola and Pandya period architectural development. }
+  - { name: Chidambaram becomes a major center of Shaiva Siddhanta, kind: history, ce: 1200, text: Important center for Shaiva devotional literature, temple worship and philosophical traditions. }
+
+  # --------------------------------------------------
+  # THANJAVUR AND THE GREAT CHOLA TEMPLES
+  # --------------------------------------------------
+
+  - { name: Imperial Chola dynasty rises, kind: history, ce: 850, text: Expansion of Chola power in the Kaveri delta and surrounding Tamil regions. }
+  - { name: Thanjavur becomes the Chola imperial capital, kind: history, ce: 985, text: Rajaraja Chola I establishes Thanjavur as a major imperial center. }
+  - { name: Brihadisvara Temple construction begins at Thanjavur, kind: history, ce: 1003, text: Monumental Shiva temple commissioned by Rajaraja Chola I. }
+  - { name: Brihadisvara Temple consecrated at Thanjavur, kind: history, ce: 1010, text: Also known as Peruvudaiyar Kovil and Rajarajeswaram; a masterpiece of Chola architecture. }
+  - { name: Rajendra Chola I establishes Gangaikonda Cholapuram, kind: history, ce: 1023, text: New imperial capital commemorating northern military campaigns. }
+  - { name: Brihadisvara Temple at Gangaikonda Cholapuram completed, kind: history, ce: 1035, text: Monumental Shiva temple built by Rajendra Chola I. }
+  - { name: Airavatesvara Temple at Darasuram constructed, kind: history, ce: 1150, text: Great Living Chola Temple commissioned by Rajaraja Chola II during the 12th century. }
+  - { name: Chola bronze sculpture tradition flourishes, kind: history, ce: 1000, text: Major period of bronze casting, including iconic representations of Shiva Nataraja. }
+  - { name: Thanjavur Maratha kingdom established, kind: history, ce: 1674, text: Maratha rule introduces further patronage of temples, music and Sanskrit and Tamil scholarship. }
+
+  # --------------------------------------------------
+  # TRICHY, SRIRANGAM AND TIRUVANAIKAVAL
+  # --------------------------------------------------
+
+  - { name: Srirangam Ranganathaswamy Temple early inscriptions, kind: history, ce: 900, text: Early Chola period inscriptions document temple endowments and institutional activity. }
+  - { name: Nathamuni and the Nalayira Divya Prabandham tradition, kind: history, ce: 900, text: Traditional association with the recovery and organization of the Tamil Vaishnava hymns. }
+  - { name: Ramanujacharya at Srirangam, kind: history, ce: 1100, text: Srirangam becomes a major center of Sri Vaishnava theology and Vishishtadvaita. }
+  - { name: Jambukeswarar Temple at Tiruvanaikaval, kind: history, ce: 900, text: Major Chola-period structural temple representing the water element among the Pancha Bhoota Sthalams. The sacred site has older traditional origins. }
+  - { name: Srirangam temple receives Pandya royal patronage, kind: history, ce: 1250, text: Major expansions and endowments under the Pandya rulers. }
+  - { name: Rockfort Ucchi Pillayar Temple at Trichy, kind: history, ce: 600, text: Ancient rock-cut Pallava period religious architecture at Tiruchirappalli; later Ganesha shrine and fort complex developed over time. }
+  - { name: Samayapuram Mariamman Temple tradition, kind: history, ce: 1700, text: Major Devi worship center near Trichy; present temple's historical development is associated with later Nayak and regional patronage. }
+
+  # --------------------------------------------------
+  # SOUTHERN TAMIL NADU: VALLIYUR AND TIRUNELVELI
+  # --------------------------------------------------
+
+  - { name: Valliyur Subramanya Swamy Temple tradition, kind: tradition, ce: 1200, text: Ancient Murugan worship center associated with the southern Tamil Nadu hill and cave-shrine traditions; precise foundation date is uncertain. }
+  - { name: Tiruchendur Murugan Temple develops as a major pilgrimage center, kind: history, ce: 1200, text: Important coastal Arupadai Veedu shrine dedicated to Subramanya; its history spans multiple periods. }
+  - { name: Nellaiappar Temple at Tirunelveli receives major Pandya patronage, kind: history, ce: 1200, text: Major Shaiva temple complex with earlier traditions and substantial medieval development. }
+
+  # --------------------------------------------------
+  # KERALA-TAMIL REGION: THIRUVATTAR AND TRIVANDRUM
+  # --------------------------------------------------
+
+  - { name: Thiruvattar Adikesava Perumal Temple, kind: history, ce: 800, text: Ancient Vaishnava shrine and Divya Desam; early structural history is uncertain. }
+  - { name: Rajendra Chola I inscription at Thiruvattar, kind: history, ce: 1035, text: Inscriptional evidence records the deity of Thiruvattar during the Chola period. }
+  - { name: Thiruvattar Ottakkal Mandapam constructed, kind: history, ce: 1603, text: Single-stone mandapa associated with Venad ruler Veera Ravi Varma Kulasekhara. }
+  - { name: Padmanabhaswamy Temple early historical records, kind: history, ce: 1200, text: The temple's origin is uncertain; inscriptions and administrative records document its medieval institutional history. }
+  - { name: Nammalvar's hymns to Padmanabhaswamy, kind: history, ce: 900, text: Padmanabha is praised in the Tamil Vaishnava Divya Prabandham tradition. }
+  - { name: Travancore royal patronage of Padmanabhaswamy Temple, kind: history, ce: 1700, text: Major expansion and royal support during the Travancore period. }
+  - { name: Anizham Thirunal Marthanda Varma dedicates Travancore to Padmanabha, kind: history, ce: 1750, text: Thrippadidanam; the kingdom is dedicated to Sri Padmanabhaswamy and the ruler assumes the role of Padmanabha Dasa. }
+  - { name: Padmanabhaswamy Temple reconstruction, kind: history, ce: 1733, text: Major reconstruction and expansion under Marthanda Varma; the present temple complex reflects multiple periods. }
+
+  # --------------------------------------------------
+  # KANCHIPURAM AND OTHER IMPORTANT VEDANTA CENTERS
+  # --------------------------------------------------
+
+  - { name: Kanchipuram Ekambareswarar Temple early development, kind: history, ce: 600, text: Pallava-period origins and later Chola and Vijayanagara expansions; Pancha Bhoota Sthalam representing Earth. }
+  - { name: Kanchipuram Kamakshi Amman Temple tradition, kind: tradition, ce: 800, text: Major Shakta center traditionally associated with Adi Shankaracharya and the Sri Chakra. Exact early foundation date uncertain. }
+  - { name: Kanchi Kamakoti Peetham tradition, kind: tradition, ce: 482, text: Traditional institutional chronology associates its foundation with Adi Shankaracharya; this predates the commonly cited academic chronology and is disputed. }
+  - { name: Kanchipuram Varadaraja Perumal Temple develops, kind: history, ce: 1000, text: Major Vaishnava Divya Desam with substantial Chola and Vijayanagara period patronage. }
+  - { name: Thiruvannamalai Arunachaleswarar Temple expands, kind: history, ce: 1000, text: Major Shaiva center and Pancha Bhoota Sthalam representing Fire; substantial Chola and later Vijayanagara development. }
+  - { name: Tiruvanaikkaval and Chidambaram become major Shaiva pilgrimage centers, kind: history, ce: 1000, text: Growth of temple institutions and devotional traditions across the Tamil region. }
