@@ -1,5 +1,5 @@
 // Offline support: the network wins when reachable, the cache answers otherwise.
-const CACHE = 'surya-vadyaar-v3';
+const CACHE = 'surya-vadyaar-v4';
 
 self.addEventListener('install', () => self.skipWaiting());
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   import {
-    builtInTimeline, calendarLabel, dayPanchang, EVENT_KINDS, longDate, parseTimeline, vedicMoment, yearOfDate, yugaFor,
-    type Place, type TimelineEvent, type TimelineKind, type VedicMoment,
+    builtInTimeline, calendarLabel, dayPanchang, longDate, parseTimeline, vedicMoment, yearOfDate, yugaFor,
+    type Place, type TimelineEvent, type VedicMoment,
   } from '../engine';
   import Info from '../Info.svelte';
   import KindIcon from '../KindIcon.svelte';
@@ -12,7 +12,6 @@
 
   let { place, today }: { place: Place; today: string } = $props();
   const present = $derived(yearOfDate(today));
-  let hidden = $state<TimelineKind[]>([]);
   const chapterNodes: Record<string, HTMLElement> = {};
   let todayNode = $state<HTMLElement>();
 
@@ -38,7 +37,7 @@
     return stage ? { id: stage.name, name: stage.name, text: stage.text } : { id: 'before', name: 'Before the Earth', text: '' };
   }
 
-  const chapters = $derived(data.events.filter((e) => !hidden.includes(e.kind)).reduce<Chapter[]>((list, event) => {
+  const chapters = $derived(data.events.reduce<Chapter[]>((list, event) => {
     const chapter = chapterOf(event.year);
     const last = list.at(-1);
     if (last?.id === chapter.id) last.events.push(event);
@@ -77,21 +76,13 @@
   </div>
 {/snippet}
 
-<div class="flex items-center justify-between gap-2">
-  <h2 class="!mb-0">Through the ages <Term id="reckonings" /></h2>
-  <button class="btn shrink-0" onclick={() => go(todayNode)}>Today</button>
+<div class="flex items-center gap-2">
+  <nav class="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1" aria-label="Jump to an age">
+    {#each chapters as chapter}<button class="btn-quiet shrink-0 !px-3 text-sm" onclick={() => go(chapterNodes[chapter.id])}>{chapter.name}</button>{/each}
+  </nav>
+  <button class="btn shrink-0 !px-3" onclick={() => go(todayNode)}>Now</button>
+  <Term id="reckonings" />
 </div>
-<div class="flex flex-wrap gap-2" role="group" aria-label="Kinds of event">
-  {#each EVENT_KINDS as kind}
-    <label class="chip gap-1.5 capitalize tl-{kind}">
-      <input type="checkbox" class="sr-only" checked={!hidden.includes(kind)} onchange={(e) => (hidden = e.currentTarget.checked ? hidden.filter((k) => k !== kind) : [...hidden, kind])} />
-      <KindIcon {kind} />{kind}
-    </label>
-  {/each}
-</div>
-<nav class="flex gap-2 overflow-x-auto pb-1" aria-label="Jump to an age">
-  {#each chapters as chapter}<button class="btn-quiet shrink-0" onclick={() => go(chapterNodes[chapter.id])}>{chapter.name}</button>{/each}
-</nav>
 {#if data.problem}<p class="text-vermilion">Your events were skipped: {data.problem}</p>{/if}
 
 <div class="timeline">

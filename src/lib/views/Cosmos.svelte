@@ -30,8 +30,8 @@
   {/each}
 </section>
 
-<section class="card">
-  <h2>The four yugas</h2>
+<details class="card">
+  <summary class="fold">The four yugas</summary>
   <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
     {#each COSMOS.yugas as yuga, index}
       <div class="rounded-xl border border-line p-3 {index === 3 ? 'bg-sandal/30' : ''}">
@@ -40,10 +40,10 @@
       </div>
     {/each}
   </div>
-</section>
+</details>
 
-<section class="card">
-  <h2>Larger scales</h2>
+<details class="card">
+  <summary class="fold">Larger scales</summary>
   <dl>
     {#each COSMOS.scales as scale}
       <div class="row">
@@ -57,19 +57,21 @@
       </div>
     {/each}
   </dl>
-</section>
+</details>
 
-<section class="card">
-  <h2>The fourteen Manus <Info title="The Manus" text="Each rules one manvantara. Names of the later Manus vary between Puranas." /></h2>
+<details class="card">
+  <summary class="fold">The fourteen Manus</summary>
+  <p class="hint pt-2">Who they are <Info title="The Manus" text="Each rules one manvantara. Names of the later Manus vary between Puranas." /></p>
   <ol class="flex flex-wrap gap-1.5">
     {#each COSMOS.manus as manu, index}
       <li class="rounded-full border px-3 py-1 text-sm {index + 1 === COSMOS.current.manvantara ? 'border-maroon bg-maroon text-cream' : 'border-line'}" aria-current={index + 1 === COSMOS.current.manvantara}>{index + 1}. {manu}</li>
     {/each}
   </ol>
-</section>
+</details>
 
-<section class="card">
-  <h2>The Vedantic view <Info title="Traditions differ" text={COSMOS.differences} /></h2>
+<details class="card">
+  <summary class="fold">The Vedantic view</summary>
+  <p class="hint pt-2">Traditions differ <Info title="Traditions differ" text={COSMOS.differences} /></p>
   {#each COSMOS.vedanta as point}
     <p class="border-t border-line py-2">{point.title}
       <Info title={point.title}>
@@ -78,9 +80,9 @@
       </Info>
     </p>
   {/each}
-</section>
+</details>
 
-<section class="card">
-  <h2>Units within a day</h2>
+<details class="card">
+  <summary class="fold">Units within a day</summary>
   <dl>{#each COSMOS.daily as u}<div class="row"><dt>{u.unit}</dt><dd>{u.length}</dd></div>{/each}</dl>
-</section>
+</details>

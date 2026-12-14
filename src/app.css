@@ -35,8 +35,19 @@
   .chip { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--color-line); border-radius: 999px; background: #fffdf7; padding: 0 1rem; cursor: pointer; }
   .chip:has(:checked) { border-color: var(--color-saffron); background: var(--color-saffron); color: var(--color-ink); }
   .chip:has(:focus-visible) { outline: 3px solid var(--color-maroon); }
-  .tab { min-height: 44px; white-space: nowrap; padding: 0.6rem 0.75rem; text-align: center; color: var(--color-maroon); border-bottom: 3px solid transparent; }
+  /* Sections: a bar under the thumb on a phone, under the header on wider screens. */
+  .tabbar { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 3px solid var(--color-saffron); background: var(--color-cream); padding-bottom: env(safe-area-inset-bottom); }
+  .tab { min-height: 48px; white-space: nowrap; padding: 0.65rem 0.25rem; text-align: center; color: var(--color-maroon); border-top: 3px solid transparent; }
   .tab-on { border-color: var(--color-maroon); font-weight: 700; }
+  .seg { display: flex; overflow: hidden; border: 1px solid var(--color-maroon); border-radius: 999px; background: #fffdf7; }
+  .seg > * { display: grid; flex: 1; place-items: center; min-height: 44px; color: var(--color-maroon); cursor: pointer; }
+  .seg > .seg-on { background: var(--color-maroon); color: var(--color-cream); font-weight: 700; }
+  .menu { position: fixed; inset: 3.5rem 0.5rem auto auto; margin: 0; width: min(18rem, calc(100vw - 1rem)); max-height: 75dvh; overflow-y: auto; border: 1px solid var(--color-saffron); border-radius: 0.8rem; background: #fffdf7; color: var(--color-ink); padding: 0.3rem; box-shadow: 0 10px 30px rgb(42 21 18 / 0.22); }
+  .menu-title { padding: 0.3rem 0.7rem 0; font-size: 0.75rem; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .menu-item { display: flex; flex-direction: column; justify-content: center; width: 100%; min-height: 44px; border-radius: 0.5rem; padding: 0.3rem 0.7rem; text-align: left; cursor: pointer; }
+  .menu-item:hover { background: var(--color-cream); }
+  .menu-item[aria-current] { font-weight: 700; color: var(--color-maroon); }
+  .fold { min-height: 32px; cursor: pointer; font-size: 1.1rem; font-weight: 500; color: var(--color-maroon); }
   .info-btn { position: relative; display: inline-grid; place-items: center; width: 1.15rem; height: 1.15rem; margin-left: 0.15rem; flex: none; vertical-align: middle; border: 1px solid var(--color-saffron); border-radius: 999px; background: #fffdf7; color: var(--color-maroon); font: italic 700 0.75rem/1 Georgia, serif; text-transform: none; cursor: pointer; }
   /* A finger-sized target around the small icon. */
   .info-btn::after { content: ''; position: absolute; inset: -0.8rem; }
@@ -69,8 +80,6 @@
 .tl-tradition { --tl: #b4530a; }
 .tl-future { --tl: #5b4a86; }
 .tl-family { --tl: #c61f1f; }
-.chip[class*='tl-'] { color: var(--tl); }
-.chip[class*='tl-']:has(:checked) { border-color: var(--tl); background: var(--tl); color: #fff; }
 
 .timeline { --line-x: 1.25rem; position: relative; }
 .timeline::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--line-x) - 2px); width: 4px; border-radius: 999px; background: linear-gradient(#7a5230, #3f6b3a 30%, #ee7310 55%, #6b0f1a 80%, #5b4a86); }
@@ -89,6 +98,7 @@
 .tl-now small { font-weight: 400; }
 
 @media (min-width: 640px) {
+  .tabbar { position: static; }
   .timeline { --line-x: 50%; }
   .tl-item { width: 50%; padding: 0 2.1rem 0 0; text-align: right; }
   .tl-item .tl-card { border-left-width: 1px; border-right: 4px solid var(--tl); }

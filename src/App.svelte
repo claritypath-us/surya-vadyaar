@@ -4,24 +4,30 @@
   import { loadPlace, migrate, savePlace } from './lib/db';
   import { change, restore, session } from './lib/session.svelte';
   import PlacePicker from './lib/PlacePicker.svelte';
-  import Today from './lib/views/Today.svelte';
+  import Menu from './lib/Menu.svelte';
   import Jatakam from './lib/views/Jatakam.svelte';
   import Calendar from './lib/views/Calendar.svelte';
   import Ask from './lib/views/Ask.svelte';
-  import Cosmos from './lib/views/Cosmos.svelte';
+  import CosmosTab from './lib/views/CosmosTab.svelte';
   import Profile from './lib/views/Profile.svelte';
-  import Timeline from './lib/views/Timeline.svelte';
 
   const DEFAULT_PLACE: Place = { name: 'Chennai, Tamil Nadu, India', lat: 13.0878, lon: 80.2785, elevation: 0, timeZone: 'Asia/Kolkata' };
-  const TABS = [['today', 'Today'], ['jatakam', 'Jatakam'], ['calendar', 'Calendar'], ['timeline', 'Timeline'], ['cosmos', 'Cosmos'], ['ask', 'Ask'], ['profile', 'Profile']] as const;
+  const TABS = [['calendar', 'Calendar'], ['jatakam', 'Jatakam'], ['cosmos', 'Cosmos'], ['ask', 'Ask']] as const;
 
-  let tab = $state(location.hash.slice(2) || 'today');
+  /** The page named by the address; the calendar when it names none. */
+  const routed = () => {
+    const name = location.hash.slice(2);
+    return ['jatakam', 'cosmos', 'timeline', 'ask', 'profile'].includes(name) ? name : 'calendar';
+  };
+
+  let tab = $state(routed());
   let devicePlace = $state<Place | null>(null);
   let ready = $state(false);
   let storageError = $state('');
   let changingPlace = $state(false);
+  let now = $state(new Date());
   const place = $derived(session.profile?.place ?? devicePlace ?? DEFAULT_PLACE);
-  const today = $derived(localDate(new Date(), place.timeZone));
+  const today = $derived(localDate(now, place.timeZone));
   const failed = (error: unknown) => (storageError = error instanceof Error ? error.message : 'Storage is not available.');
 
   async function load() {
@@ -32,10 +38,22 @@
 
   onMount(() => {
     load().catch(failed).finally(() => (ready = true));
-    const route = () => (tab = location.hash.slice(2) || 'today');
+    const route = () => (tab = routed());
+    // An installed app can stay open for days, so read the date again on return.
+    const wake = () => !document.hidden && (now = new Date());
     window.addEventListener('hashchange', route);
-    return () => window.removeEventListener('hashchange', route);
+    document.addEventListener('visibilitychange', wake);
+    return () => {
+      window.removeEventListener('hashchange', route);
+      document.removeEventListener('visibilitychange', wake);
+    };
   });
+
+  /** Show the city search, which sits at the top of the page. */
+  function changePlace() {
+    changingPlace = true;
+    window.scrollTo({ top: 0 });
+  }
 
   async function picked(p: Place) {
     changingPlace = false;
@@ -53,45 +71,42 @@
 </script>
 
 <header class="no-print bg-maroon text-cream">
-  <div class="mx-auto flex max-w-2xl items-center gap-3 px-4 py-3">
-    <a href="#/today" class="flex min-w-0 items-center gap-3" aria-label="SURYA VADYAAR home">
-      <img src="{import.meta.env.BASE_URL}brand/surya-vadyaar.png" alt="" class="size-14 shrink-0 rounded-full ring-2 ring-saffron" />
+  <div class="mx-auto flex max-w-2xl items-center gap-2 px-3 py-2">
+    <a href="#/calendar" class="flex min-w-0 items-center gap-2" aria-label="SURYA VADYAAR home">
+      <img src="{import.meta.env.BASE_URL}brand/surya-vadyaar.png" alt="" class="size-10 shrink-0 rounded-full ring-2 ring-saffron" />
       <span class="leading-tight">
-        <span class="block text-xl font-bold tracking-wide sm:text-2xl">SURYA VADYAAR</span>
-        <span class="block text-[11px] tracking-widest text-sandal uppercase">by ClarityPath</span>
+        <span class="block text-base font-bold tracking-wide sm:text-xl">SURYA VADYAAR</span>
+        <span class="block text-[10px] tracking-widest text-sandal uppercase">by ClarityPath</span>
       </span>
     </a>
     <a href="https://claritypath.us" class="ml-auto shrink-0 rounded-full" aria-label="ClarityPath home, claritypath.us">
-      <img src="{import.meta.env.BASE_URL}brand/claritypath-emblem.png" alt="ClarityPath" class="size-11 rounded-full bg-[#eefff6]" />
+      <img src="{import.meta.env.BASE_URL}brand/claritypath-emblem.png" alt="ClarityPath" class="size-9 rounded-full bg-[#eefff6]" />
     </a>
+    <Menu placeName={place.name} onplace={changePlace} />
   </div>
-  <nav class="border-t-4 border-saffron bg-cream">
-    <div class="mx-auto grid max-w-2xl grid-cols-4 sm:grid-cols-7">
-      {#each TABS as [id, label]}
-        <a href="#/{id}" class="tab" class:tab-on={tab === id} aria-current={tab === id ? 'page' : undefined}>{label}</a>
-      {/each}
-    </div>
+  <nav class="tabbar" aria-label="Sections">
+    {#each TABS as [id, label]}
+      {@const on = tab === id || (id === 'cosmos' && tab === 'timeline')}
+      <a href="#/{id}" class="tab" class:tab-on={on} aria-current={on ? 'page' : undefined}>{label}</a>
+    {/each}
   </nav>
 </header>
 
-<main class="mx-auto space-y-5 px-4 py-6 {tab === 'calendar' ? 'max-w-6xl' : 'max-w-2xl'}">
+<main class="mx-auto space-y-3 px-3 py-3 pb-20 sm:pb-6 {tab === 'calendar' ? 'max-w-6xl' : 'max-w-2xl'}">
   {#if storageError}<p class="card text-vermilion">Storage problem: {storageError} Nothing you enter may be kept.</p>{/if}
   {#if ready}
-    {#if tab !== 'profile'}
-      <div class="no-print flex flex-wrap justify-between gap-x-4">
-        <button class="min-h-11 text-left text-maroon underline" onclick={() => (changingPlace = !changingPlace)}>Times for {place.name}. Change</button>
-        <a class="flex min-h-11 items-center text-maroon underline" href="#/profile">{session.profile ? `Profile: ${session.profile.name}` : 'No profile open'}</a>
+    {#if changingPlace}
+      <div class="no-print mx-auto max-w-md space-y-2">
+        <PlacePicker {place} label="Where are you?" onpick={picked} />
+        <button type="button" class="btn-quiet" onclick={() => (changingPlace = false)}>Cancel</button>
       </div>
-      {#if changingPlace}<PlacePicker {place} label="Where are you?" onpick={picked} />{/if}
     {/if}
-    {#key `${place.lat},${place.lon},${session.profile?.id ?? ''}`}
+    {#key `${place.lat},${place.lon},${session.profile?.id ?? ''},${today}`}
       {#if tab === 'jatakam'}<Jatakam {place} {today} />
-      {:else if tab === 'calendar'}<Calendar {place} {today} />
-      {:else if tab === 'timeline'}<Timeline {place} {today} />
-      {:else if tab === 'cosmos'}<Cosmos {place} {today} />
+      {:else if tab === 'cosmos' || tab === 'timeline'}<CosmosTab view={tab} {place} {today} />
       {:else if tab === 'ask'}<Ask {place} {today} />
       {:else if tab === 'profile'}<Profile />
-      {:else}<Today {place} {today} />{/if}
+      {:else}<Calendar {place} {today} onplace={changePlace} />{/if}
     {/key}
   {/if}
 </main>

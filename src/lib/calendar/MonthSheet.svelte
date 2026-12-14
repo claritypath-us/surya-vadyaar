@@ -56,9 +56,9 @@
 
 <style>
   .month { border: 2px solid var(--color-maroon); border-radius: 0.6rem; overflow: hidden; background: #fffdf7; }
-  .month-head { display: flex; align-items: center; gap: 0.75rem; background: var(--color-maroon); color: var(--color-cream); padding: 0.5rem 0.75rem; border-bottom: 4px solid var(--color-saffron); }
-  .month-head img { width: 3rem; height: 3rem; border-radius: 999px; }
-  .month-head h2 { color: var(--color-cream); margin: 0; font-size: 1.6rem; font-weight: 700; }
+  .month-head { display: flex; align-items: center; gap: 0.5rem; background: var(--color-maroon); color: var(--color-cream); padding: 0.3rem 0.5rem; border-bottom: 4px solid var(--color-saffron); }
+  .month-head img { width: 2rem; height: 2rem; border-radius: 999px; }
+  .month-head h2 { color: var(--color-cream); margin: 0; font-size: 1.15rem; font-weight: 700; }
   .month-head p { font-size: 0.85rem; color: var(--color-sandal); }
   .month-year { margin-left: auto; text-align: right; }
   .grid-7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
