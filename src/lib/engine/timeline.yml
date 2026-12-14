@@ -1,3 +1,4 @@
+
 # The interactive timeline. Edit freely.
 # Each event takes exactly one time: ago (years before now), ahead, bce, ce,
 # date ('YYYY-MM-DD'), or kalpaYear (years since the present kalpa began, traditional count).
@@ -13,15 +14,23 @@ stages:
   - { name: Cenozoic, fromAgo: 66000000, toAgo: 0, text: The age of mammals, birds and flowering plants. }
 
 events:
+  # --------------------------------------------------
+  # PURANIC COSMOLOGY AND YUGA TIMELINE
+  # --------------------------------------------------
+
   - { name: The present kalpa (day of Brahma) begins, kind: tradition, kalpaYear: 0, text: The Shvetavaraha kalpa opens with its first twilight. }
   - { name: Vaivasvata Manvantara begins, kind: tradition, kalpaYear: 1852416000, text: The seventh Manu, whose age we are in. }
   - { name: Krita Yuga of this Mahayuga begins, kind: tradition, kalpaYear: 1969056000 }
   - { name: Treta Yuga begins, kind: tradition, kalpaYear: 1970784000, text: Tradition places Sri Rama's avatara in a Treta Yuga. }
   - { name: Dvapara Yuga begins, kind: tradition, kalpaYear: 1972080000, text: It closes with Sri Krishna's departure. }
-  - { name: Kali Yuga begins, kind: tradition, bce: 3102, text: The traditional epoch of the Kali era. }
+  - { name: Kali Yuga begins, kind: tradition, bce: 3102, text: Traditional epoch of the Kali era. }
   - { name: Kali Yuga ends, kind: future, kalpaYear: 1973376000, text: A new Krita Yuga follows. }
   - { name: Next Manvantara (Savarni) begins, kind: future, kalpaYear: 2160864000 }
   - { name: The present kalpa ends, kind: future, kalpaYear: 4320000000, text: The night of Brahma begins. }
+
+  # --------------------------------------------------
+  # EARTH AND HUMAN EVOLUTION
+  # --------------------------------------------------
 
   - { name: Earth forms, kind: earth, ago: 4540000000 }
   - { name: The Moon forms, kind: earth, ago: 4500000000 }
@@ -41,17 +50,120 @@ events:
   - { name: The present warm epoch begins, kind: earth, ago: 11700 }
   - { name: Oceans expected to boil away, kind: future, ahead: 1000000000, text: As the Sun brightens. }
 
+  # --------------------------------------------------
+  # ANCIENT CIVILIZATIONS AND VEDIC PERIOD
+  # --------------------------------------------------
+
   - { name: Farming village at Mehrgarh, kind: history, bce: 7000 }
-  - { name: Mature Harappan cities, kind: history, bce: 2600 }
-  - { name: Rig Veda hymns composed, kind: history, bce: 1500, text: Scholarly estimate; tradition holds the Veda to be beginningless. }
-  - { name: Early Upanishads, kind: history, bce: 700 }
-  - { name: The Buddha, kind: history, bce: 480, text: Dates are debated. }
+  - { name: Early Indus Valley cultural period, kind: history, bce: 3300 }
+  - { name: Mature Indus Valley Civilization, kind: history, bce: 2600, text: Mature Harappan urban civilization flourishes approximately 2600-1900 BCE. }
+  - { name: Dholavira and Harappan urban centers flourish, kind: history, bce: 2500 }
+  - { name: Decline of mature Harappan urban centers, kind: history, bce: 1900 }
+  - { name: Rig Veda hymns composed, kind: history, bce: 1500, text: Approximate scholarly dating of early Rigvedic layers; traditional belief regards the Veda as beginningless. }
+  - { name: Later Vedic period, kind: history, bce: 1200, text: Development of later Vedic literature and ritual traditions, approximately 1200-800 BCE. }
+  - { name: Yajurveda and Samaveda traditions develop, kind: history, bce: 1000 }
+  - { name: Atharvaveda traditions develop, kind: history, bce: 1000 }
+  - { name: Brahmana texts develop, kind: history, bce: 1000 }
+  - { name: Aranyaka texts develop, kind: history, bce: 900 }
+  - { name: Early Upanishads, kind: history, bce: 700, text: Brihadaranyaka, Chandogya and other early philosophical texts. }
+  - { name: Yajnavalkya, kind: people, bce: 700, text: Traditional sage associated with the Brihadaranyaka Upanishad. }
+  - { name: Development of Vedanta philosophy, kind: history, bce: 600 }
+  - { name: Development of Samkhya philosophy, kind: history, bce: 600 }
+  - { name: Development of Yoga philosophy, kind: history, bce: 500 }
+
+  # --------------------------------------------------
+  # ITIHASA AND CLASSICAL SCRIPTURES
+  # --------------------------------------------------
+
+  - { name: Traditional beginning of Kali Yuga, kind: tradition, bce: 3102, text: Traditional epoch of Kali Yuga; distinct from the dating of epic compositions. }
+  - { name: Ramayana composition begins, kind: history, bce: 500, text: Scholarly estimate for early layers; the epic developed over several centuries. }
+  - { name: Mahabharata composition begins, kind: history, bce: 400, text: Scholarly estimate; the epic evolved over several centuries. }
+  - { name: Bhagavad Gita composition, kind: history, bce: 200, text: Approximate scholarly dating of the text within the Mahabharata. }
+  - { name: Manusmriti composition, kind: history, bce: 200, text: Approximate period of composition and development. }
+  - { name: Development of Nyaya philosophy, kind: history, bce: 200 }
+  - { name: Development of Vaisheshika philosophy, kind: history, bce: 200 }
+  - { name: Development of Mimamsa philosophy, kind: history, bce: 200 }
+  - { name: Patanjali and Yoga Sutras, kind: history, bce: 200, text: Traditional attribution; scholarly dating is debated and may extend into the early CE centuries. }
+
+  # --------------------------------------------------
+  # ANCIENT INDIAN KINGDOMS AND CLASSICAL PERIOD
+  # --------------------------------------------------
+
+  - { name: Mahajanapada period, kind: history, bce: 600 }
+  - { name: Life of Gautama Buddha, kind: history, bce: 480, text: Approximate traditional-historical chronology; dates are debated. }
+  - { name: Mahavira, kind: history, bce: 599, text: Traditional Jain chronology; academic dates are debated. }
+  - { name: Nanda dynasty, kind: history, bce: 345 }
+  - { name: Chandragupta Maurya establishes Maurya Empire, kind: history, bce: 322 }
   - { name: Ashoka becomes emperor, kind: history, bce: 268 }
+  - { name: Ashoka's Buddhist missions, kind: history, bce: 250 }
+  - { name: Shunga dynasty, kind: history, bce: 185 }
+  - { name: Satavahana dynasty, kind: history, bce: 100 }
+  - { name: Early Puranic traditions develop, kind: history, ce: 200, text: Major Puranic compositions and traditions develop over many centuries. }
+  - { name: Gupta Empire begins, kind: history, ce: 320 }
+  - { name: Kalidasa, kind: people, ce: 400, text: Approximate period of the classical Sanskrit poet and dramatist. }
   - { name: Aryabhata writes the Aryabhatiya, kind: history, ce: 499 }
-  - { name: Adi Shankaracharya, kind: history, ce: 788, text: Commonly cited birth year; some mathas give much earlier dates. }
+  - { name: Development of major Puranas, kind: history, ce: 500 }
+  - { name: Classical Hindu temple architecture flourishes, kind: history, ce: 500 }
+  - { name: Bhagavata Purana development, kind: history, ce: 800, text: Approximate period; scholarly dating remains debated. }
+
+  # --------------------------------------------------
+  # HINDU KINGDOMS, TEMPLES AND BHAKTI
+  # --------------------------------------------------
+
+  - { name: Pallava dynasty, kind: history, ce: 275 }
+  - { name: Early Chalukya dynasty, kind: history, ce: 543 }
+  - { name: Alvar Bhakti movement, kind: history, ce: 600, text: Tamil Vaishnava saints flourish approximately 6th-9th centuries. }
+  - { name: Nayanmar Bhakti movement, kind: history, ce: 600, text: Tamil Shaiva saints flourish approximately 6th-9th centuries. }
+  - { name: Rashtrakuta dynasty, kind: history, ce: 753 }
+  - { name: Kailasa Temple at Ellora, kind: history, ce: 756, text: Construction associated with the Rashtrakuta king Krishna I. }
+  - { name: Adi Shankaracharya is born, kind: history, ce: 788, text: Commonly cited academic chronology; traditional matha chronologies differ. }
+  - { name: Advaita Vedanta systematization, kind: history, ce: 800 }
+  - { name: Kashmir Shaivism flourishes, kind: history, ce: 850 }
+  - { name: Chola Empire rises, kind: history, ce: 850 }
+  - { name: Abhinavagupta, kind: people, ce: 950, text: Major philosopher of Kashmir Shaivism. }
   - { name: Brihadisvara temple completed at Thanjavur, kind: history, ce: 1010 }
   - { name: Ramanujacharya is born, kind: history, ce: 1017 }
+  - { name: Vishishtadvaita Vedanta flourishes, kind: history, ce: 1050 }
+  - { name: Basavanna, kind: people, ce: 1105, text: Important figure in the Virashaiva and Lingayat traditions. }
+  - { name: Virashaiva Lingayat movement, kind: history, ce: 1150 }
+  - { name: Nimbarkacharya, kind: people, ce: 1150, text: Traditional dates vary; associated with Dvaitadvaita Vedanta. }
+  - { name: Varkari Bhakti movement flourishes, kind: history, ce: 1200 }
+  - { name: Sant Jnaneshwar, kind: people, ce: 1275 }
   - { name: Madhvacharya is born, kind: history, ce: 1238 }
+  - { name: Sant Namdev, kind: people, ce: 1270 }
+  - { name: Vijayanagara Empire begins, kind: history, ce: 1336 }
+  - { name: Sant Kabir, kind: people, ce: 1398, text: Traditional birth date; historical dates are debated. }
+  - { name: Vallabhacharya is born, kind: history, ce: 1479 }
+  - { name: Chaitanya Mahaprabhu is born, kind: history, ce: 1486 }
+  - { name: Gaudiya Vaishnavism develops, kind: history, ce: 1500 }
+  - { name: Shuddhadvaita Vedanta develops, kind: history, ce: 1500 }
+  - { name: Eknath, kind: people, ce: 1533 }
+  - { name: Tulsidas is born, kind: people, ce: 1532 }
+  - { name: Ramcharitmanas composition, kind: history, ce: 1574 }
+  - { name: Tukaram, kind: people, ce: 1608 }
+  - { name: Samarth Ramdas, kind: people, ce: 1608 }
+
+  # --------------------------------------------------
+  # LATER KINGDOMS AND MODERN HISTORY
+  # --------------------------------------------------
+
+  - { name: Maratha Empire established, kind: history, ce: 1674 }
+  - { name: British East India Company gains Bengal, kind: history, ce: 1757 }
+  - { name: Raja Ram Mohan Roy is born, kind: people, ce: 1772 }
+  - { name: Brahmo Samaj founded, kind: history, ce: 1828 }
+  - { name: Swami Dayananda Saraswati is born, kind: people, ce: 1824 }
+  - { name: Ramakrishna Paramahamsa is born, kind: people, ce: 1836 }
+  - { name: Swami Vivekananda is born, kind: people, ce: 1863 }
+  - { name: Sri Aurobindo is born, kind: people, ce: 1872 }
+  - { name: Ramana Maharshi is born, kind: people, ce: 1879 }
+  - { name: Arya Samaj founded, kind: history, ce: 1875 }
+  - { name: Parliament of the World's Religions in Chicago, kind: history, ce: 1893, text: Swami Vivekananda presents Vedanta and Hindu philosophy to an international audience. }
+  - { name: Swami Sivananda is born, kind: people, ce: 1887 }
+  - { name: Anandamayi Ma is born, kind: people, ce: 1896 }
+  - { name: Ramakrishna Mission founded, kind: history, ce: 1897 }
+  - { name: Indian independence movement gains momentum, kind: history, ce: 1905 }
+  - { name: Sri Aurobindo establishes the Sri Aurobindo Ashram, kind: history, ce: 1926 }
   - { name: India becomes independent, kind: history, date: '1947-08-15' }
   - { name: The Constitution of India takes effect, kind: history, date: '1950-01-26' }
   - { name: People walk on the Moon, kind: history, date: '1969-07-20' }
+  - { name: International Yoga Day established, kind: history, date: '2015-06-21' }
