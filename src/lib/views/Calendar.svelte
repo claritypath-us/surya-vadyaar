@@ -1,6 +1,7 @@
 <script lang="ts">
   import { janmaNakshatraDay, longDate, shraddhaDay, toIcs, yearEvents, type CalendarEvent, type EventKind, type Place } from '../engine';
   import { download } from '../format';
+  import Info from '../Info.svelte';
   import { session } from '../session.svelte';
 
   let { place, today }: { place: Place; today: string } = $props();
@@ -46,9 +47,11 @@
 {#if error}<p class="text-vermilion">{error}</p>
 {:else if !events}<p class="hint">Calculating {year}…</p>
 {:else}
-  <button class="btn" disabled={!shown.length} onclick={() => download(`surya-vadyaar-${year}.ics`, toIcs(shown, `SURYA VADYAAR ${year}`), 'text/calendar')}>Download calendar ({shown.length} days)</button>
-  {#if !session.profile}<p class="hint"><a class="text-maroon underline" href="#/profile">Open a profile</a> to include family birth stars and annual thithis.</p>{/if}
-  <p class="hint">Import the file in Google Calendar under Settings → Import &amp; export. Dates are reckoned for {place.name}.</p>
+  <div class="flex items-center gap-2">
+    <button class="btn" disabled={!shown.length} onclick={() => download(`surya-vadyaar-${year}.ics`, toIcs(shown, `SURYA VADYAAR ${year}`), 'text/calendar')}>Download calendar ({shown.length} days)</button>
+    <Info title="Add to Google Calendar" text="Import the downloaded file under Settings → Import & export. Dates are reckoned for {place.name}." />
+  </div>
+  {#if !session.profile}<p class="hint"><a class="text-maroon underline" href="#/profile">Open a profile</a> to include family dates.</p>{/if}
   <ul class="card divide-y divide-line">
     {#each shown as event}
       <li class="py-3"><strong>{event.name}</strong><span class="block">{longDate(event.date)}</span><span class="hint">{event.detail}</span></li>

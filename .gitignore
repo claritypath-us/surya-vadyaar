@@ -3,3 +3,6 @@ dist/
 *.ics
 *-backup.json
 __pycache__/
+# Full-size artwork stays local; public/graha holds the web-sized copies.
+public/brand/*.jpeg
+*:Zone.Identifier

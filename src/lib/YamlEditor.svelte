@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Info from './Info.svelte';
+
   let { title, hint, value, example, check, onsave }: {
     title: string;
     hint: string;
@@ -25,7 +27,7 @@
 <details class="card">
   <summary class="min-h-11 py-2 text-lg font-medium text-maroon">{title}</summary>
   <div class="space-y-3 pt-2">
-    <p class="hint">{hint}</p>
+    <p class="hint">YAML <Info {title} text={hint} /></p>
     <textarea rows="10" class="font-mono text-sm" spellcheck="false" bind:value={text} placeholder={example} aria-label={title}></textarea>
     <div class="flex flex-wrap gap-3">
       <button class="btn" onclick={save}>Save</button>

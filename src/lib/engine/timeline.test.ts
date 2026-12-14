@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cosmicPosition } from './cosmos';
-import { builtInTimeline, calendarLabel, dateOfYear, parseTimeline, vedicMoment, yearOfDate } from './timeline';
+import { builtInTimeline, calendarLabel, parseTimeline, vedicMoment, yearOfDate } from './timeline';
 
 const chennai = { name: 'Chennai', lat: 13.0827, lon: 80.2707, elevation: 0, timeZone: 'Asia/Kolkata' };
 
@@ -35,11 +35,6 @@ describe('timeline data', () => {
     expect(calendarLabel(-3101 + 0.5, 2026)).toBe('3102 BCE');
     expect(calendarLabel(2026 - 66_000_000, 2026)).toBe('66 million years ago');
     expect(calendarLabel(2026 + 1_000_000_000, 2026)).toBe('1 billion years from now');
-  });
-
-  it('offers day dates only where they are computed', () => {
-    expect(dateOfYear(yearOfDate('1947-08-15'))).toBe('1947-08-15');
-    expect(dateOfYear(-500)).toBeNull();
   });
 
   it('explains a bad event', () => {

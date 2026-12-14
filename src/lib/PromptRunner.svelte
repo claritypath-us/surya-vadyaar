@@ -1,5 +1,6 @@
 <script lang="ts">
   import { buildMessages, complete, listModels, templatesFor, parseTemplates, type Provider, type Template, type TemplateKind } from './engine';
+  import Info from './Info.svelte';
   import { change, session } from './session.svelte';
 
   /** A finished answer. */
@@ -98,7 +99,7 @@
     </select>
   </label>
   {#if custom.problem}<p class="text-vermilion">Your templates were skipped: {custom.problem}</p>{/if}
-  <p class="hint">This is the whole prompt. Change anything you like before sending.</p>
+  <p class="hint">The whole prompt <Info title="The whole prompt" text="These two boxes are exactly what is sent, with nothing added. Change anything you like first." /></p>
   <label class="field"><span>Instructions to the AI</span><textarea rows="6" bind:value={system}></textarea></label>
   <label class="field"><span>Your request</span><textarea rows="12" bind:value={user}></textarea></label>
   {#if edited}<button class="btn-quiet" onclick={() => { system = builtSystem; user = builtUser; }}>Undo my changes</button>{/if}
@@ -113,9 +114,9 @@
       <label class="field"><span>Model</span><input bind:value={model} list="models-{kind}" autocomplete="off" /></label>
       <datalist id="models-{kind}">{#each models as m}<option value={m}></option>{/each}</datalist>
     </div>
-    <p class="hint">Both boxes are sent to {host || 'the provider'} with your key, and nothing else.</p>
+    <p class="hint">Sends to {host || 'the provider'} with your key.</p>
   {:else}
-    <p class="hint">To get answers here, <a class="text-maroon underline" href="#/profile">add your own AI provider and key</a> to your profile. Or copy the prompt and use it elsewhere.</p>
+    <p class="hint"><a class="text-maroon underline" href="#/profile">Add your AI provider</a>, or copy the prompt.</p>
   {/if}
   <div class="flex flex-wrap gap-3">
     {#if provider}

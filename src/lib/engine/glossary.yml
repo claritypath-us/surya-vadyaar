@@ -1,0 +1,28 @@
+# Short explanations shown behind the information icons. Edit freely.
+tithi: { title: Tithi, text: "A lunar day: the Moon gains 12° on the Sun. There are 30 in a lunar month, waxing (Sukla) then waning (Krishna)." }
+nakshatra: { title: Nakshatra, text: "One of 27 lunar mansions of 13°20' each. The one the Moon occupied at birth is the birth star, used in naming and marriage matching." }
+pada: { title: Pada, text: "A quarter of a nakshatra, 3°20'. It refines the reading of the birth star and suggests naming syllables." }
+yoga: { title: Yoga, text: "One of 27 divisions of the combined longitudes of the Sun and Moon." }
+karana: { title: Karana, text: "Half a tithi. Eleven karanas repeat through the month." }
+vara: { title: Vara, text: "The weekday. The Vedic day runs from sunrise to the next sunrise." }
+rashi: { title: Rashi, text: "The moon sign: the sidereal zodiac sign the Moon occupied at birth." }
+lagna: { title: Lagna, text: "The ascendant: the sign rising in the east at the moment and place of birth. It changes about every two hours, so the birth time matters." }
+chart: { title: Reading the chart, text: "South Indian style: the twelve signs stay in fixed boxes, running clockwise from Meena at top left. Each medallion is a graha in the sign it occupied; La marks the lagna. Tap one for details." }
+graha: { title: Navagraha, text: "The nine grahas. Each has a hasta, a hand gesture used in classical dance to denote it. Tap a medallion for its hasta and shloka." }
+rahuKalam: { title: Rahu kalam, text: "An eighth of the daytime ruled by Rahu, traditionally avoided for starting new work." }
+yamagandam: { title: Yamagandam, text: "Another eighth of the daytime traditionally avoided for new beginnings." }
+gulika: { title: Gulika kalam, text: "The eighth of the daytime ruled by Gulika. Customs differ on what it suits." }
+abhijit: { title: Abhijit muhurta, text: "The midday muhurta, considered favourable for most undertakings." }
+aparahna: { title: Aparahna, text: "The fourth fifth of the daytime, the usual time for ancestral rites." }
+gotra: { title: Gotra, text: "A paternal lineage traced to a founding rishi, used in ritual and in marriage rules. It is inherited and cannot be worked out from a birth time." }
+pravara: { title: Pravara, text: "The rishis of a gotra lineage, recited in rituals. A Tryarsheya pravara names three, a Pancharsheya five." }
+veda: { title: Veda, text: "The Veda the family follows: Rig, Yajur, Sama or Atharva." }
+sutra: { title: Sutra, text: "The household ritual manual followed, such as Apastamba, Bodhayana or Ashvalayana." }
+kulaDevata: { title: Kula devata, text: "The family deity." }
+samvatsara: { title: Samvatsara, text: "The name of the year in a cycle of 60. It turns at Puthandu in mid April." }
+tamilDate: { title: Tamil date, text: "The solar calendar. A month begins when the Sun changes sign before sunset." }
+lunarMonth: { title: Lunar month, text: "Runs from new moon to new moon. An extra (adhika) month keeps it in step with the Sun." }
+kaliYear: { title: Kali year, text: "Years since the traditional start of Kali Yuga in 3102 BCE." }
+saka: { title: Saka year, text: "The era used in the Indian national calendar, 78 years behind the common era." }
+drik: { title: How this is calculated, text: "Drik ganita (observed positions) with the Lahiri ayanamsha." }
+reckonings: { title: Two ways of counting, text: "Geological dates are rounded scientific estimates. Yuga and kalpa dates are the traditional Puranic reckoning. They are shown side by side, not reconciled." }

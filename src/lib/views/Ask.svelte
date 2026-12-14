@@ -1,5 +1,6 @@
 <script lang="ts">
   import { ask, askFacts, castJatakam, chartFacts, EXAMPLES, type Place } from '../engine';
+  import Info from '../Info.svelte';
   import Markdown from '../Markdown.svelte';
   import PromptRunner from '../PromptRunner.svelte';
   import { session } from '../session.svelte';
@@ -40,6 +41,7 @@
 <form class="flex gap-3" onsubmit={(e) => { e.preventDefault(); send(question); }}>
   <input bind:value={question} placeholder="Ask Vadyaar…" aria-label="Your question" />
   <button class="btn shrink-0">Ask</button>
+  <span class="self-center"><Info title="Who answers" text="This app computes the answer; an AI you choose can add to it. Neither is a priest, so please confirm ritual decisions with your Vadyaar." /></span>
 </form>
 <div class="flex flex-wrap gap-2">
   {#each EXAMPLES as example}<button class="chip" onclick={() => send(example)}>{example}</button>{/each}
@@ -72,4 +74,3 @@
       }} />
   </section>
 {/if}
-<p class="hint">Not spoken by a priest. Please confirm ritual decisions with your Vadyaar.</p>

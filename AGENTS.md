@@ -23,6 +23,11 @@ Svelte 5 + Vite + TypeScript + Tailwind v4 SPA, hash routing, PWA, GitHub Pages
   chooses, into a profile export. Never into the repo. Importing must not attach
   a stored key to a different address (`keepKeys` in `src/lib/backup.ts`).
 - Prompt styles: `engine/prompts.yml`. Timeline events: `engine/timeline.yml`.
+  Term hints: `engine/glossary.yml`. Grahas and hastas: `engine/navagraha.yml`.
+- Explanations go behind an ⓘ (`Info.svelte`, `Term.svelte`), not in paragraphs
+  on the page. Keep visible only what someone needs to decide before acting.
+- Graha artwork: originals in `public/brand/*.jpeg` (untracked); the app uses the
+  192px copies in `public/graha/`.
 - No real person's birth data in code, tests or fixtures.
 - `npm test`, `npm run check` and `npm run build` must pass.
 - `scripts/make_fixtures.py` regenerates Swiss Ephemeris reference values;

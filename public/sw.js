@@ -1,5 +1,5 @@
 // Offline support: the network wins when reachable, the cache answers otherwise.
-const CACHE = 'surya-vadyaar-v2';
+const CACHE = 'surya-vadyaar-v3';
 
 self.addEventListener('install', () => self.skipWaiting());
 
@@ -13,7 +13,7 @@ self.addEventListener('activate', (event) => {
     const html = await page.clone().text();
     await cache.put('./', page);
     const assets = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
-    await cache.addAll([...assets, 'data/cities.json', 'brand/surya-vadyaar.png', 'brand/claritypath-emblem.png']);
+    await cache.addAll([...assets, 'data/cities.json', 'brand/surya-vadyaar.png', 'brand/claritypath-emblem.png', ...['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu'].map((g) => `graha/${g}.jpeg`)]);
   })());
 });
 

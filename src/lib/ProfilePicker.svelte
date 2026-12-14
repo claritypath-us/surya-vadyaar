@@ -1,6 +1,7 @@
 <script lang="ts">
   import { importProfile, keepKeys, PassphraseNeeded } from './backup';
   import { getProfile, newProfile } from './db';
+  import Info from './Info.svelte';
   import { addProfile, openProfile, session } from './session.svelte';
 
   let name = $state('');
@@ -36,8 +37,7 @@
 </script>
 
 <section class="card space-y-4">
-  <h2>{session.list.length ? 'Open a profile' : 'Create your profile'}</h2>
-  <p class="hint">A profile holds your family members and, if you want AI answers, your own provider and key. It stays in this browser and can be exported.</p>
+  <h2>{session.list.length ? 'Open a profile' : 'Create your profile'} <Info title="Profiles" text="A profile holds your family members and, if you want AI answers, your own provider and key. It stays in this browser and can be exported." /></h2>
   {#if session.list.length}
     <div class="flex flex-wrap gap-2">
       {#each session.list as p}<button class="btn" onclick={() => openProfile(p.id)}>{p.name}</button>{/each}

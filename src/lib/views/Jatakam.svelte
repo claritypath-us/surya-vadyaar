@@ -1,9 +1,12 @@
 <script lang="ts">
   import { castJatakam, janmaNakshatraDay, longDate, RASHIS, shraddhaDay, type Place } from '../engine';
   import type { Person } from '../db';
+  import Info from '../Info.svelte';
   import ProfilePicker from '../ProfilePicker.svelte';
   import { change, session } from '../session.svelte';
   import Chart from '../Chart.svelte';
+  import GrahaInfo from '../GrahaInfo.svelte';
+  import Term from '../Term.svelte';
   import PlacePicker from '../PlacePicker.svelte';
   import ReadingCard from '../ReadingCard.svelte';
   import vedic from '../../data/vedic.json';
@@ -86,7 +89,6 @@
     <PlacePicker bind:place={birthPlace} label="Place of birth" />
     <details>
       <summary class="min-h-11 py-2 font-medium text-maroon">Family lineage (optional)</summary>
-      <p class="hint">These are inherited. They cannot be worked out from a birth time.</p>
       <div class="space-y-4 pt-2">
         <label class="field"><span>Gotra</span><input bind:value={form.gotra} /></label>
         <label class="field"><span>Veda</span><input bind:value={form.veda} /></label>
@@ -121,12 +123,12 @@
       <h2>{person.name}</h2>
       <p>{longDate(person.birthDate)}{person.timeKnown ? `, ${person.birthTime}` : ''}<br />{person.place.name}</p>
       <div class="grid grid-cols-2 gap-2 pt-3 sm:grid-cols-3 print:grid-cols-5">
-        {#each [['Nakshatra', chart.nakshatra], ['Pada', String(chart.pada)], ['Rashi', chart.rashi], ['Lagna', person.timeKnown ? RASHIS[chart.lagna.rashi] : 'Unknown'], ['Tithi', chart.tithi]] as [label, value]}
-          <div class="tile"><span>{label}</span><strong>{value}</strong></div>
+        {#each [['Nakshatra', chart.nakshatra, 'nakshatra'], ['Pada', String(chart.pada), 'pada'], ['Rashi', chart.rashi, 'rashi'], ['Lagna', person.timeKnown ? RASHIS[chart.lagna.rashi] : 'Unknown', 'lagna'], ['Tithi', chart.tithi, 'tithi']] as [label, value, term]}
+          <div class="tile"><span>{label} <Term id={term!} /></span><strong>{value}</strong></div>
         {/each}
       </div>
     </section>
-    {#if !person.timeKnown}<p class="hint">Birth time unknown: noon is assumed, the lagna is hidden, and the star or rashi may be off by one.</p>{/if}
+    {#if !person.timeKnown}<p class="hint">Birth time unknown: noon assumed <Info title="Unknown birth time" text="Noon is assumed and the lagna is hidden. The star or rashi may be off by one." /></p>{/if}
 
     <div class="no-print flex flex-wrap gap-3">
       <button class="btn" onclick={() => print(person)}>Print or save as PDF</button>
@@ -135,35 +137,33 @@
     </div>
 
     <section class="card report space-y-4">
-      <h2 class="report-title">The chart</h2>
+      <h2 class="report-title">The chart <Term id="chart" /></h2>
       <Chart {chart} showLagna={person.timeKnown} />
       <dl>
         <div class="row"><dt>Star in Tamil</dt><dd>{chart.nakshatraTamil}</dd></div>
-        <div class="row"><dt>Vara</dt><dd>{chart.vara}</dd></div>
-        <div class="row"><dt>Tamil date</dt><dd>{chart.tamilMonth} {chart.tamilDay}</dd></div>
+        <div class="row"><dt>Vara <Term id="vara" /></dt><dd>{chart.vara}</dd></div>
+        <div class="row"><dt>Tamil date <Term id="tamilDate" /></dt><dd>{chart.tamilMonth} {chart.tamilDay}</dd></div>
       </dl>
       <table class="grahas w-full text-left text-sm">
-        <thead><tr><th>Graha</th><th>Rashi</th><th>Degree</th><th>Nakshatra</th></tr></thead>
+        <thead><tr><th>Graha <Term id="graha" /></th><th>Rashi</th><th>Degree</th><th>Nakshatra</th></tr></thead>
         <tbody>
           {#each chart.grahas as g}
-            <tr><td>{g.name}{g.retrograde ? ' (R)' : ''}</td><td>{RASHIS[g.rashi]}</td><td>{g.degree.toFixed(1)}°</td><td>{g.nakshatra} {g.pada}</td></tr>
+            <tr><td><span class="flex items-center gap-2"><GrahaInfo graha={g} size={30} />{g.name}{g.retrograde ? ' (R)' : ''}</span></td><td>{RASHIS[g.rashi]}</td><td>{g.degree.toFixed(1)}°</td><td>{g.nakshatra} {g.pada}</td></tr>
           {/each}
         </tbody>
       </table>
     </section>
 
     <section class="card report">
-      <h2 class="report-title">Vedic roots</h2>
+      <h2 class="report-title">Vedic roots {#if !person.gotra && !person.veda}<Info title="Vedic roots" text="Edit this person and add the family gotra and Veda to see the pravara." />{/if}</h2>
       {#if person.gotra || person.veda || person.sutra || person.kulaDevata}
         <dl>
-          {#if person.gotra}<div class="row"><dt>Gotra</dt><dd>{gotra?.display ?? person.gotra}</dd></div>{/if}
-          {#if gotra}<div class="row"><dt>Pravara</dt><dd>{gotra.pravara.join(', ')} ({gotra.type})</dd></div>{/if}
-          {#if person.veda}<div class="row"><dt>Veda</dt><dd>{person.veda}</dd></div>{/if}
-          {#if person.sutra}<div class="row"><dt>Sutra</dt><dd>{person.sutra}</dd></div>{/if}
-          {#if person.kulaDevata}<div class="row"><dt>Kula devata</dt><dd>{person.kulaDevata}</dd></div>{/if}
+          {#if person.gotra}<div class="row"><dt>Gotra <Term id="gotra" /></dt><dd>{gotra?.display ?? person.gotra}</dd></div>{/if}
+          {#if gotra}<div class="row"><dt>Pravara <Term id="pravara" /></dt><dd>{gotra.pravara.join(', ')} ({gotra.type})</dd></div>{/if}
+          {#if person.veda}<div class="row"><dt>Veda <Term id="veda" /></dt><dd>{person.veda}</dd></div>{/if}
+          {#if person.sutra}<div class="row"><dt>Sutra <Term id="sutra" /></dt><dd>{person.sutra}</dd></div>{/if}
+          {#if person.kulaDevata}<div class="row"><dt>Kula devata <Term id="kulaDevata" /></dt><dd>{person.kulaDevata}</dd></div>{/if}
         </dl>
-      {:else}
-        <p class="hint">Add the family gotra and Veda to see the pravara.</p>
       {/if}
       {#each yearly as event}<p class="pt-3"><strong>{event.name}</strong>: {longDate(event.date)}<span class="hint block">{event.detail}, reckoned for {place.name}</span></p>{/each}
     </section>

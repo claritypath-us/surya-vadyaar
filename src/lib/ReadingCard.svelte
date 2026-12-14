@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Person } from './db';
   import { chartFacts, type Jatakam } from './engine';
+  import Info from './Info.svelte';
   import Markdown from './Markdown.svelte';
   import PromptRunner from './PromptRunner.svelte';
   import { change, session } from './session.svelte';
@@ -14,14 +15,13 @@
   <article class="card report">
     <h2 class="report-title">Jatakam reading</h2>
     <Markdown text={reading.text} />
-    <p class="hint pt-4">Written by AI ({reading.model}, {reading.provider}) on {reading.date}. It is an interpretation to reflect on, not a priest’s judgement, and it can be wrong.</p>
+    <p class="hint pt-4">Written by AI ({reading.model}), {reading.date}. It can be wrong.</p>
     {#if reading.source !== facts}<p class="text-vermilion">The birth details have changed since this was written.</p>{/if}
   </article>
 {/if}
 
 <section class="card no-print">
-  <h2>{reading ? 'Write another reading' : 'Narrative reading'}</h2>
-  <p class="hint pb-3">The chart positions{person.gender ? ' and gender' : ''} are included. Name, birth date, time and place are not, though positions can reveal roughly when someone was born.</p>
+  <h2>{reading ? 'Write another reading' : 'Narrative reading'} <Info title="What is sent" text="The chart positions{person.gender ? ' and gender' : ''}. Name, birth date, time and place are not included, though positions can reveal roughly when someone was born. The reading is an interpretation to reflect on, not a priest’s judgement." /></h2>
   {#key person.id}
     <PromptRunner kind="jatakam" values={{ chart: facts }} sendLabel={reading ? 'Write again' : 'Write the reading'}
       onsend={() => {

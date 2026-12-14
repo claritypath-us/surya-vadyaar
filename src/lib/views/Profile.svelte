@@ -3,6 +3,7 @@
   import { eraseAll } from '../db';
   import { parseTemplates, parseTimeline } from '../engine';
   import { download } from '../format';
+  import Info from '../Info.svelte';
   import ProfilePicker from '../ProfilePicker.svelte';
   import ProviderSettings from '../ProviderSettings.svelte';
   import { change, deleteOpenProfile, openProfile, session } from '../session.svelte';
@@ -55,17 +56,19 @@
   <ProfilePicker />
 {:else}
   <section class="card space-y-4">
-    <h2>Profile</h2>
+    <h2>Profile <Info title="Privacy and method">
+      <span class="block">Everything stays in this browser, except an AI prompt you send, which goes to your provider exactly as shown.</span>
+      <span class="mt-2 block">Drik ganita with the Lahiri ayanamsha. City data from GeoNames (CC BY 4.0). Astronomy by astronomy-engine (MIT).</span>
+    </Info></h2>
     <label class="field"><span>Profile name</span>
       <input value={session.profile.name} onchange={(e) => { const name = e.currentTarget.value.trim(); if (name) change(session.profile!.id, (p) => (p.name = name)); }} />
     </label>
-    <p class="hint">{session.profile.people.length} people · {session.profile.providers.length} AI providers. Add people on the Jatakam tab.</p>
+    <p class="hint">{session.profile.people.length} people · {session.profile.providers.length} AI providers</p>
     <button class="btn-quiet" onclick={() => openProfile('')}>Close or switch profile</button>
   </section>
 
   <section class="card space-y-4">
-    <h2>Export</h2>
-    <p class="hint">One file with your people, readings, templates, events and providers. Keep it safe: it holds birth details.</p>
+    <h2>Export <Info title="Export" text="One file with your people, readings, templates, events and providers. Keep it safe: it holds birth details. Clearing the browser removes the profile, so keep a copy." /></h2>
     {#if hasKeys}<label class="flex min-h-11 items-center gap-3"><input type="checkbox" class="!w-auto" bind:checked={includeKeys} /> Include my API keys</label>{/if}
     <label class="field"><span>Passphrase to lock the file (recommended)</span><input type="password" bind:value={passphrase} autocomplete="new-password" /></label>
     {#if hasKeys && includeKeys && !passphrase}<p class="text-vermilion">Without a passphrase, anyone with the file can read and use your keys.</p>{/if}
@@ -88,10 +91,4 @@
   </section>
 {/if}
 {#if message}<p role="status">{message}</p>{/if}
-
-<section class="card">
-  <h2>Privacy and method</h2>
-  <p>Everything stays in this browser. The one exception is an AI prompt you send, which goes to the provider you chose, exactly as shown.</p>
-  <p class="hint">Drik ganita with the Lahiri ayanamsha. Tamil solar months turn when the Sun changes sign before sunset. Lunar months run new moon to new moon.</p>
-  <p class="hint">City data from <a class="underline" href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Astronomy by astronomy-engine (MIT).</p>
-</section>
+<p class="hint">City data from <a class="underline" href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).</p>

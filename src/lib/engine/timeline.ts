@@ -33,15 +33,6 @@ export function yearOfDate(date: string): number {
   return year + (at - start) / (end - start);
 }
 
-/** ISO date of a fractional year, for the span in which day-level panchangam is offered (1000–2999 CE). */
-export function dateOfYear(year: number): string | null {
-  if (year < 1000 || year >= 3000) return null;
-  const whole = Math.floor(year);
-  const start = new Date(0).setUTCFullYear(whole, 0, 1);
-  const end = new Date(0).setUTCFullYear(whole + 1, 0, 1);
-  return new Date(start + (year - whole) * (end - start)).toISOString().slice(0, 10);
-}
-
 /** Turn one YAML entry into an event, rejecting entries without a single clear time. */
 function toEvent(entry: unknown, index: number, present: number): TimelineEvent {
   const raw = (entry ?? {}) as Record<string, unknown>;

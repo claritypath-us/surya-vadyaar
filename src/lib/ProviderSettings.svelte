@@ -1,5 +1,6 @@
 <script lang="ts">
   import { checkBaseUrl, listModels, PRESETS, type Provider } from './engine';
+  import Info from './Info.svelte';
   import { change, session } from './session.svelte';
 
   const blank = (): Provider => ({ id: crypto.randomUUID(), name: '', baseUrl: 'https://', model: '', apiKey: '' });
@@ -64,8 +65,7 @@
 </script>
 
 <form class="card space-y-4" onsubmit={save}>
-  <h2>Your AI providers (optional)</h2>
-  <p class="hint">Bring your own key: add any OpenAI-compatible service and pay it directly, or not at all. LLM7 and a local Ollama need no key, though LLM7’s free allowance is small.</p>
+  <h2>Your AI providers (optional) <Info title="Bring your own key" text="Add any OpenAI-compatible service and pay it directly, or not at all. LLM7 and a local Ollama need no key, though LLM7’s free allowance is small." /></h2>
   <label class="field"><span>Provider</span>
     <select value={form.id} onchange={(e) => choose(e.currentTarget.value)}>
       {#each saved as p}<option value={p.id}>{p.name}{p.id === session.profile?.providerId ? ' (default)' : ''}</option>{/each}
@@ -79,7 +79,7 @@
   <label class="field"><span>API key</span><input type="password" bind:value={form.apiKey} autocomplete="off" placeholder="Not needed for LLM7 or Ollama" /></label>
   <label class="field"><span>Model</span><input bind:value={form.model} list="models" required autocomplete="off" /></label>
   <datalist id="models">{#each models as m}<option value={m}></option>{/each}</datalist>
-  <p class="hint">The key is stored unencrypted in this browser and sent only to the address above. Don’t save one on a shared computer.</p>
+  <p class="hint">Keys are stored unencrypted in this browser. <Info title="Your key" text="It is sent only to the API address above. Don’t save one on a shared computer." /></p>
   <div class="flex flex-wrap gap-3">
     <button class="btn">Save</button>
     <button type="button" class="btn-quiet" onclick={fetchModels}>List models</button>

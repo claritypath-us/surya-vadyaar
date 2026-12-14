@@ -1,0 +1,126 @@
+title: Navagraha Hasta
+description: Hand gestures (hasta mudras) used in classical Indian dance to denote the nine celestial bodies (Navagrahas) as described in ancient Hindu texts.
+significance: Navagraha hastas are important to understand, learn, and memorize as astrology is closely linked with Hindu mythology and these gestures are frequently used in classical dance performances.
+
+navagraha_hastas:
+  - id: surya
+    name: Surya Hasta
+    sanskrit_title: Suryahastaha
+    alias: Sun
+    alternative_names:
+      - Divakara
+    icon: sun.jpeg
+    shlokam: Ansopkanthe hastaabhyaamapadmakapitthakaha Dhrito yadi karo hyosh divaakarkaraha smritaha
+    gestures:
+      left_hand: Kapittha
+      right_hand: Alapadma
+      position: Held on either side of the throat respectively
+    instructions: Right hand held in Alapadma and left hand held in Kapittha, on either side of the throat respectively gives Surya Hasta.
+
+  - id: chandra
+    name: Chandra Hasta
+    sanskrit_title: Chandrahastaha
+    alias: Moon
+    alternative_names:
+      - Nishakara
+    icon: moon.jpeg
+    shlokam: Alapadmo Vaamahaste dakshine cha pataakikaa Nishaakarkaraha prokto bharataagamdarshibhiha
+    gestures:
+      left_hand: Alapadma
+      right_hand: Pataka
+    instructions: Left hand held in Alapadma and right hand in Pataka gives Chandra Hasta.
+
+  - id: kuja
+    name: Kuja Hasta
+    sanskrit_title: Kujahastaha
+    alias: Mars
+    alternative_names:
+      - Mangal
+      - Sevvai
+      - Angaraka
+    icon: mars.jpeg
+    shlokam: Vaame kare tu soochi Syaamushtihastastu dakshine Dhritashchennaatyashaastragyai rangaarakakaraha smritaha
+    gestures:
+      left_hand: Suchi
+      right_hand: Mushti
+    instructions: Left hand held in Suchi and right hand in Mushti gives Kuja Hasta.
+
+  - id: budha
+    name: Budha Hasta
+    sanskrit_title: Budhhastaha
+    alias: Mercury
+    alternative_names:
+      - Budh
+    icon: mercury.jpeg
+    shlokam: Tiryagvaame cha mushtiha syaadakshine cha pataakikaa Budhgrahakaraha prokto bharataagamvedibhiha
+    gestures:
+      left_hand: Mushti (held horizontally)
+      right_hand: Pataka
+    instructions: Left hand held in Mushti horizontally and right in Pataka gives Budha Hasta.
+
+  - id: guru
+    name: Guru Hasta
+    sanskrit_title: Guruhastaha
+    alias: Jupiter
+    alternative_names:
+      - Brihaspati
+    icon: jupiter.jpeg
+    shlokam: Hadtaabhyaam Shikharam Dhritvaa Yagyasootrasya darshanam Rishibramhanahastoyam guroshchaapi prakeertitaha
+    gestures:
+      left_hand: Inverted Shikhara (on the left shoulder)
+      right_hand: Shikhara (brought from left shoulder down across the chest to the right waist, depicting the sacred thread / yagyasootra)
+    instructions: Holding the left hand as inverted Shikhara on the left shoulder, the right hand in Shikhara is brought from the left shoulder, down across the chest to the waist, on the right side. This gives Guru Hasta.
+
+  - id: shukra
+    name: Shukra Hasta
+    sanskrit_title: Shukrahastaha
+    alias: Venus
+    alternative_names:
+      - Sukra
+      - Chitra
+    icon: venus.jpeg
+    shlokam: Vaamochchabhaage mushtiha syaadadhastaaddakshune tatha Shukragrahakaraha prokto bharataagamvedibhiha
+    gestures:
+      left_hand: Mushti (held over the raised left leg)
+      right_hand: Mushti (held below waist level)
+    instructions: Left hand in Mushti is held over the raised left leg. Right hand in Mushti is held below the waist level. This gives Shukra Hasta.
+
+  - id: shani
+    name: Shani Hasta
+    sanskrit_title: Shanihasataha
+    alias: Saturn
+    alternative_names:
+      - Sani
+      - Shanaishchara
+    icon: saturn.jpeg
+    shlokam: Vaame kare tu shikharastrishulo dakshine kare Shanaishcharkaraha prokto bharataaagamkovidaiha
+    gestures:
+      left_hand: Shikhara
+      right_hand: Trishula
+    instructions: The left hand in Shikhara and the right hand in Trishula gives Shani Hasta.
+
+  - id: rahu
+    name: Rahu Hasta
+    sanskrit_title: Raahuhastaha
+    alias: North Lunar Node
+    alternative_names:
+      - Raahu
+    icon: rahu.jpeg
+    shlokam: Sarpashirsho vaamakare suchi syaadakshine kare Raahugrahakaraha prokto naatyavidyaadhipairjanaiha
+    gestures:
+      left_hand: Sarpashirsha
+      right_hand: Suchi
+    instructions: The left hand in Sarpashirsha and the right hand in Suchi gives Rahu Hasta.
+
+  - id: ketu
+    name: Ketu Hasta
+    sanskrit_title: Ketuhastaha
+    alias: South Lunar Node
+    alternative_names:
+      - Ketu
+    icon: ketu.jpeg
+    shlokam: Vaame kare tu soochi syaadakshine tu pataakikaa Ketugrahakaraha prokto bharataagamdarshibhiha
+    gestures:
+      left_hand: Suchi
+      right_hand: Pataka
+    instructions: The left hand held in Suchi and the right hand in Pataka gives Ketu Hasta.

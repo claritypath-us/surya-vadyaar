@@ -1,28 +1,20 @@
 <script lang="ts">
   import {
-    addDays, builtInTimeline, calendarLabel, dateOfYear, dayPanchang, EVENT_KINDS, longDate, parseTimeline, vedicMoment, yearOfDate, yugaFor,
-    type Place, type TimelineEvent, type TimelineKind,
+    builtInTimeline, calendarLabel, dayPanchang, EVENT_KINDS, longDate, parseTimeline, vedicMoment, yearOfDate, yugaFor,
+    type Place, type TimelineEvent, type TimelineKind, type VedicMoment,
   } from '../engine';
+  import Info from '../Info.svelte';
+  import KindIcon from '../KindIcon.svelte';
   import { session } from '../session.svelte';
+  import Term from '../Term.svelte';
+
+  interface Chapter { id: string; name: string; text: string; events: TimelineEvent[] }
 
   let { place, today }: { place: Place; today: string } = $props();
-
-  // How far the slider reaches, in years before and after the present.
-  const PAST = 6_400_000_000;
-  const FUTURE = 2_500_000_000;
-
   const present = $derived(yearOfDate(today));
-  // svelte-ignore state_referenced_locally
-  let year = $state(yearOfDate(today));
   let hidden = $state<TimelineKind[]>([]);
-
-  /** Slider position (-1000 to 1000) on a logarithmic scale of distance from today. */
-  const position = (y: number): number => {
-    const ago = present - y;
-    return ago >= 0 ? (-1000 * Math.log10(ago + 1)) / Math.log10(PAST + 1) : (1000 * Math.log10(1 - ago)) / Math.log10(FUTURE + 1);
-  };
-  const yearAt = (u: number): number => (u <= 0 ? present - (10 ** ((-u / 1000) * Math.log10(PAST + 1)) - 1) : present + (10 ** ((u / 1000) * Math.log10(FUTURE + 1)) - 1));
-  const percent = (y: number): number => (position(y) + 1000) / 20;
+  const chapterNodes: Record<string, HTMLElement> = {};
+  let todayNode = $state<HTMLElement>();
 
   const data = $derived.by(() => {
     const built = builtInTimeline(present);
@@ -36,119 +28,107 @@
     }
     return { stages: built.stages, events: [...built.events, ...family, ...custom].sort((a, b) => a.year - b.year), problem };
   });
-  const listed = $derived(data.events.filter((e) => !hidden.includes(e.kind)));
-  // Events at or before this point, and the next one after it. The margin absorbs rounding.
-  const margin = $derived(Math.max(0.001, Math.abs(present - year) * 1e-9));
-  const latest = $derived(listed.filter((e) => e.year <= year + margin).at(-1));
-  const next = $derived(listed.find((e) => e.year > year + margin));
-  const previous = $derived(listed.filter((e) => e.year < year - margin).at(-1));
 
-  const date = $derived(dateOfYear(year));
-  const moment = $derived(vedicMoment(year));
-  const day = $derived.by(() => {
-    if (!date) return null;
-    try {
-      return { panchang: dayPanchang(date, place), samvatsara: yugaFor(date, place).samvatsara };
-    } catch {
-      return null;
-    }
-  });
-  const stage = $derived(data.stages.find((s) => present - year <= s.fromAgo && present - year >= s.toAgo));
+  /** Geological ages, then recorded history, then what is still to come. */
+  function chapterOf(year: number): Omit<Chapter, 'events'> {
+    if (year > present) return { id: 'ahead', name: 'Ahead', text: 'What tradition and science expect.' };
+    const ago = present - year;
+    if (ago <= 12_000) return { id: 'history', name: 'History', text: 'Settlements, scriptures, teachers and nations.' };
+    const stage = data.stages.filter((s) => ago <= s.fromAgo).at(-1);
+    return stage ? { id: stage.name, name: stage.name, text: stage.text } : { id: 'before', name: 'Before the Earth', text: '' };
+  }
+
+  const chapters = $derived(data.events.filter((e) => !hidden.includes(e.kind)).reduce<Chapter[]>((list, event) => {
+    const chapter = chapterOf(event.year);
+    const last = list.at(-1);
+    if (last?.id === chapter.id) last.events.push(event);
+    else list.push({ ...chapter, events: [event] });
+    return list;
+  }, []));
   const number = (n: number) => n.toLocaleString('en-US');
+  const when = (e: TimelineEvent) => (e.date ? longDate(e.date) : calendarLabel(e.year, present));
 
-  const jump = (e: TimelineEvent) => (year = e.year);
-  const step = (years: number) => (year += years);
+  /** One line of traditional reckoning for a card. */
+  function vedicLine(m: VedicMoment): string {
+    const before = m.kalpa < 0 ? ' · the kalpa before this' : '';
+    if (m.inNight) return `Night of Brahma${before}`;
+    if (!m.manvantara) return `Twilight between ages${before}`;
+    const { yuga, mahayuga, number: nth, manu } = m.manvantara;
+    if (m.era) return `${yuga} · year ${number(m.era.kali)} · ${m.era.samvatsara}`;
+    return nth === 7 && mahayuga === 28 ? yuga : `${yuga} · Mahayuga ${mahayuga} of ${manu}${before}`;
+  }
+
+  /** How long passed between two events, when it is worth saying. */
+  function gap(from: number, to: number): string {
+    const years = to - from;
+    if (years < 20) return '';
+    const size = years >= 1e9 ? `${+(years / 1e9).toFixed(1)} billion` : years >= 1e6 ? `${Math.round(years / 1e6)} million` : number(Number(years.toPrecision(2)));
+    return `${size} years`;
+  }
+  const flat = $derived(chapters.flatMap((c) => c.events));
+  const before = (event: TimelineEvent) => flat[flat.indexOf(event) - 1];
+
+  const go = (node: HTMLElement | undefined) => node?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 </script>
 
-<section class="card space-y-3" aria-live="polite">
-  <p class="text-sm tracking-widest text-muted uppercase">{date ? 'Calendar date' : 'When'}</p>
-  <h2 class="!text-3xl">{date ? longDate(date) : calendarLabel(year, present)}</h2>
-
-  <div>
-    <input type="range" class="timeline-slider" min="-1000" max="1000" step="0.1" aria-label="Move through time" aria-valuetext={date ? longDate(date) : calendarLabel(year, present)}
-      bind:value={() => position(year), (u) => (year = u === 0 ? present : yearAt(u))} />
-    <div class="relative h-2" aria-hidden="true">
-      {#each listed as e}<span class="absolute top-0 size-1.5 -translate-x-1/2 rounded-full {e.kind === 'family' ? 'bg-vermilion' : 'bg-maroon/50'}" style:left="{percent(e.year)}%"></span>{/each}
-    </div>
-    <div class="flex justify-between text-xs text-muted"><span>6.4 billion years ago</span><span>2.5 billion ahead</span></div>
+{#snippet now()}
+  <div class="tl-now" bind:this={todayNode}>
+    <span>Today · {longDate(today)}<br /><small>{vedicLine(vedicMoment(present))}</small></span>
   </div>
+{/snippet}
 
-  <div class="flex flex-wrap items-center gap-2">
-    <button class="btn-quiet" onclick={() => previous && jump(previous)} disabled={!previous}>‹ Event</button>
-    {#if date}
-      <button class="btn-quiet" onclick={() => (year = yearOfDate(addDays(date, -1)))}>−1 day</button>
-      <button class="btn-quiet" onclick={() => (year = yearOfDate(addDays(date, 1)))}>+1 day</button>
-    {/if}
-    <button class="btn-quiet" onclick={() => step(-1)}>−1 yr</button>
-    <button class="btn-quiet" onclick={() => step(1)}>+1 yr</button>
-    <button class="btn-quiet" onclick={() => next && jump(next)} disabled={!next}>Event ›</button>
-    <button class="btn" onclick={() => (year = present)}>Today</button>
-  </div>
-  <label class="field"><span>Go to a date (1000 to 2999)</span>
-    <input type="date" min="1000-01-01" max="2999-12-31" bind:value={() => date ?? '', (v) => /^[12]\d{3}-/.test(v) && (year = yearOfDate(v))} />
-  </label>
-</section>
+<div class="flex items-center justify-between gap-2">
+  <h2 class="!mb-0">Through the ages <Term id="reckonings" /></h2>
+  <button class="btn shrink-0" onclick={() => go(todayNode)}>Today</button>
+</div>
+<div class="flex flex-wrap gap-2" role="group" aria-label="Kinds of event">
+  {#each EVENT_KINDS as kind}
+    <label class="chip gap-1.5 capitalize tl-{kind}">
+      <input type="checkbox" class="sr-only" checked={!hidden.includes(kind)} onchange={(e) => (hidden = e.currentTarget.checked ? hidden.filter((k) => k !== kind) : [...hidden, kind])} />
+      <KindIcon {kind} />{kind}
+    </label>
+  {/each}
+</div>
+<nav class="flex gap-2 overflow-x-auto pb-1" aria-label="Jump to an age">
+  {#each chapters as chapter}<button class="btn-quiet shrink-0" onclick={() => go(chapterNodes[chapter.id])}>{chapter.name}</button>{/each}
+</nav>
+{#if data.problem}<p class="text-vermilion">Your events were skipped: {data.problem}</p>{/if}
 
-<section class="card">
-  <h2>Vedic reckoning</h2>
-  <p class="font-medium">{moment.summary}</p>
-  {#if moment.manvantara}
-    <dl class="mt-2">
-      <div class="row"><dt>Yuga</dt><dd>{moment.manvantara.yuga}<span class="hint block">year {number(moment.manvantara.yearInYuga)} of {number(moment.manvantara.yugaYears)}</span></dd></div>
-      <div class="row"><dt>Mahayuga</dt><dd>{moment.manvantara.mahayuga} of 71</dd></div>
-      <div class="row"><dt>Manvantara</dt><dd>{moment.manvantara.manu}, {moment.manvantara.number} of 14</dd></div>
-      {#if moment.era}
-        <div class="row"><dt>Kali year</dt><dd>{number(moment.era.kali)}</dd></div>
-        {#if moment.era.saka !== null}<div class="row"><dt>Saka year</dt><dd>{number(moment.era.saka)}</dd></div>{/if}
-        <div class="row"><dt>Samvatsara</dt><dd>{day?.samvatsara ?? moment.era.samvatsara}</dd></div>
-      {/if}
-    </dl>
-    <progress class="meter mt-2" value={moment.manvantara.yearInYuga} max={moment.manvantara.yugaYears} aria-label="Progress through the yuga"></progress>
-  {/if}
-  <p class="hint pt-2">{moment.inNight ? 'Night' : 'Day'} of Brahma: {number(moment.kalpaElapsed)} of 4,320,000,000 years.</p>
-  <progress class="meter" value={moment.kalpaElapsed} max={4320000000} aria-label="Progress through the day or night of Brahma"></progress>
-  {#if day}
-    <dl class="mt-3">
-      <div class="row"><dt>Tamil date</dt><dd>{day.panchang.tamil.monthName} {day.panchang.tamil.day}</dd></div>
-      <div class="row"><dt>Lunar month</dt><dd>{day.panchang.lunar.adhika ? 'Adhika ' : ''}{day.panchang.lunar.name}</dd></div>
-      <div class="row"><dt>Tithi</dt><dd>{day.panchang.tithi.name}</dd></div>
-      <div class="row"><dt>Nakshatra</dt><dd>{day.panchang.nakshatra.name}</dd></div>
-      <div class="row"><dt>Vara</dt><dd>{day.panchang.weekday}</dd></div>
-    </dl>
-    <p class="hint">At sunrise, {place.name}. Computed by Drik ganita; less certain the further from today.</p>
-  {:else if !date}
-    <p class="hint">Tithi and nakshatra are computed only for 1000 to 2999 CE.</p>
-  {/if}
-</section>
-
-{#if stage || latest}
-  <section class="card">
-    {#if stage}<h2>{stage.name} <span class="hint">geological age</span></h2><p>{stage.text}</p>{/if}
-    {#if latest}
-      <p class="pt-3 hint">Latest event by this point</p>
-      <p><strong>{latest.name}</strong> · {latest.date ? longDate(latest.date) : calendarLabel(latest.year, present)}</p>
-      {#if latest.text}<p>{latest.text}</p>{/if}
-    {/if}
-  </section>
-{/if}
-
-<section class="card">
-  <h2>Events</h2>
-  {#if data.problem}<p class="text-vermilion">Your events were skipped: {data.problem}</p>{/if}
-  <div class="flex flex-wrap gap-2 pb-2">
-    {#each EVENT_KINDS as kind}
-      <label class="chip capitalize"><input type="checkbox" class="sr-only" checked={!hidden.includes(kind)} onchange={(e) => (hidden = e.currentTarget.checked ? hidden.filter((k) => k !== kind) : [...hidden, kind])} />{kind}</label>
-    {/each}
-  </div>
-  <ul class="max-h-96 overflow-y-auto">
-    {#each listed as e}
-      <li class="border-t border-line">
-        <button class="flex min-h-11 w-full justify-between gap-3 py-2 text-left hover:bg-cream" onclick={() => jump(e)}>
-          <span class={e === latest ? 'font-bold text-maroon' : ''}>{e.name}</span>
-          <span class="hint shrink-0">{calendarLabel(e.year, present)}</span>
-        </button>
-      </li>
-    {/each}
-  </ul>
-  <p class="hint pt-2">Geological dates are rounded scientific estimates. Yuga and kalpa dates are the traditional Puranic reckoning. The two are separate ways of counting and are shown side by side, not reconciled.</p>
-</section>
+<div class="timeline">
+  {#each chapters as chapter (chapter.id)}
+    {#if chapter.id === 'ahead'}{@render now()}{/if}
+    <section bind:this={chapterNodes[chapter.id]} class="tl-chapter">
+      <h3 class="tl-age"><span>{chapter.name}{#if chapter.text}<Info title={chapter.name} text={chapter.text} />{/if}</span></h3>
+      <ol>
+        {#each chapter.events as event}
+          {@const earlier = before(event)}
+          {@const passed = earlier ? gap(earlier.year, event.year) : ''}
+          {@const moment = vedicMoment(event.year)}
+          {#if passed}<li class="tl-full tl-gap" aria-label="{passed} later">{passed}</li>{/if}
+          <li class="tl-item tl-{event.kind}">
+            <span class="tl-dot"><KindIcon kind={event.kind} /></span>
+            <article class="tl-card">
+              <p class="tl-when">{when(event)}</p>
+              <p class="tl-name">{event.name}
+                <Info title={event.name}>
+                  {#if event.text}<span class="mb-2 block">{event.text}</span>{/if}
+                  <span class="block">{moment.summary}</span>
+                  {#if moment.manvantara}<span class="hint block">Year {number(moment.manvantara.yearInYuga)} of {number(moment.manvantara.yugaYears)} in the yuga</span>{/if}
+                  <span class="hint block">{moment.inNight ? 'Night' : 'Day'} of Brahma: {number(moment.kalpaElapsed)} of 4,320,000,000 years</span>
+                  {#if moment.era}<span class="hint block">Kali year {number(moment.era.kali)}{moment.era.saka === null ? '' : `, Saka ${number(moment.era.saka)}`}, {event.date ? yugaFor(event.date, place).samvatsara : moment.era.samvatsara}</span>{/if}
+                  {#if event.date && event.date >= '1000'}
+                    {@const day = dayPanchang(event.date, place)}
+                    <span class="mt-2 block">{day.tamil.monthName} {day.tamil.day}, {day.weekday}</span>
+                    <span class="hint block">{day.tithi.name}, {day.nakshatra.name}, {day.lunar.name} month (at sunrise, {place.name})</span>
+                  {/if}
+                </Info>
+              </p>
+              <p class="tl-vedic">{vedicLine(moment)}</p>
+            </article>
+          </li>
+        {/each}
+      </ol>
+    </section>
+  {/each}
+  {#if !chapters.some((c) => c.id === 'ahead')}{@render now()}{/if}
+</div>
