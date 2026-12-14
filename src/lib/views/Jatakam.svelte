@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { castJatakam, janmaNakshatraDay, longDate, RASHIS, shraddhaDay, type Place } from '../engine';
+  import { castJatakam, emptyRoots, longDate, memberEvents, RASHIS, ROOT_FIELDS, type Place } from '../engine';
   import type { Person } from '../db';
   import Info from '../Info.svelte';
   import ProfilePicker from '../ProfilePicker.svelte';
@@ -9,49 +9,59 @@
   import Term from '../Term.svelte';
   import PlacePicker from '../PlacePicker.svelte';
   import ReadingCard from '../ReadingCard.svelte';
-  import vedic from '../../data/vedic.json';
+  import RootsList from '../RootsList.svelte';
+  import { takeFocus } from '../kula-import';
 
   let { place, today }: { place: Place; today: string } = $props();
   const people = $derived([...(session.profile?.people ?? [])].sort((a, b) => a.name.localeCompare(b.name)));
 
-  const blank = () => ({ id: '', name: '', gender: '', birthDate: '', birthTime: '', timeKnown: true, gotra: '', veda: '', sutra: '', kulaDevata: '', deathDate: '' });
-  let selected = $state('');
+  const blank = () => ({ ...emptyRoots(), id: '', name: '', gender: '', birthDate: '', birthTime: '', timeKnown: true, deathDate: '', deathTime: '', deceased: false });
+  let selected = $state(takeFocus());
   let form = $state(blank());
   let birthPlace = $state<Place | null>(null);
   let editing = $state(false);
   let error = $state('');
 
   const person = $derived(people.find((p) => p.id === selected));
-  const chart = $derived(person ? castJatakam(person.birthDate, person.birthTime, person.place) : null);
-  const plain = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '').replace(/gotra$/, '');
-  const gotra = $derived(person?.gotra ? Object.entries(vedic.gotras).find(([key, g]) => [key, g.display, ...g.aliases].map(plain).includes(plain(person.gotra)))?.[1] : undefined);
+  const chart = $derived(person?.birthDate ? castJatakam(person.birthDate, person.birthTime, person.place) : null);
+  /** This year's days that are still to come, else next year's. */
   const yearly = $derived.by(() => {
     if (!person) return [];
+    const who = $state.snapshot(person);
     const year = Number(today.slice(0, 4));
-    const next = (find: (y: number) => ReturnType<typeof shraddhaDay>) => {
-      const first = find(year);
-      return first && first.date >= today ? first : find(year + 1);
-    };
-    return [
-      person.deathDate
-        ? next((y) => shraddhaDay(person.name, { date: person.deathDate }, place, y, place))
-        : next((y) => janmaNakshatraDay(person.name, { date: person.birthDate, time: person.birthTime }, person.place, y, place)),
-    ].filter((e) => e !== null);
+    const found = [year, year + 1].flatMap((y) => memberEvents(who, y, place)).filter((e) => e.date >= today);
+    return found.filter((e, i) => found.findIndex((o) => o.kind === e.kind) === i).sort((a, b) => a.date.localeCompare(b.date));
   });
 
+  /** Copy the lineage of another family member into the form. */
+  function copyRoots(event: Event) {
+    const from = people.find((p) => p.id === (event.currentTarget as HTMLSelectElement).value);
+    if (from) for (const field of ROOT_FIELDS) form[field.key] = from[field.key];
+  }
+
   function edit(p?: Person) {
-    form = p ? { ...blank(), ...p } : blank();
-    birthPlace = p?.place ?? null;
+    form = p ? { ...blank(), ...p, birthTime: p.timeKnown ? p.birthTime : '', deceased: p.deceased || Boolean(p.deathDate) } : blank();
+    birthPlace = p && p.placeKnown !== false ? p.place : null;
     error = '';
     editing = true;
   }
 
   async function submit(event: SubmitEvent) {
     event.preventDefault();
-    if (!birthPlace) { error = 'Choose the place of birth from the list.'; return; }
-    const saved: Person = { ...$state.snapshot(form), id: form.id || crypto.randomUUID(), birthTime: form.timeKnown ? form.birthTime : '12:00', place: $state.snapshot(birthPlace) };
+    if (form.birthDate && !birthPlace) { error = 'Choose the place of birth from the list.'; return; }
+    if (!form.birthDate && !(form.deceased && form.deathDate)) { error = 'Give a date of birth, or the date of passing.'; return; }
+    const timeKnown = form.timeKnown && Boolean(form.birthTime);
+    const saved: Person = {
+      ...$state.snapshot(form), id: form.id || crypto.randomUUID(), timeKnown, birthTime: timeKnown ? form.birthTime : '12:00',
+      deathDate: form.deceased ? form.deathDate : '', deathTime: form.deceased ? form.deathTime : '',
+      place: $state.snapshot(birthPlace) ?? place, placeKnown: Boolean(birthPlace),
+    };
     try {
-      await change(session.profile!.id, (p) => (p.people = [...p.people.filter((x) => x.id !== saved.id), saved]));
+      await change(session.profile!.id, (p) => {
+        // Keep what the form does not edit, such as recorded ritual dates.
+        const old = p.people.find((x) => x.id === saved.id);
+        p.people = [...p.people.filter((x) => x.id !== saved.id), { ...old, ...saved }];
+      });
       selected = saved.id;
       editing = false;
     } catch {
@@ -83,18 +93,30 @@
     <label class="field"><span>Gender</span>
       <select bind:value={form.gender}><option value="">Not stated</option><option>Female</option><option>Male</option><option>Other</option></select>
     </label>
-    <label class="field"><span>Date of birth</span><input type="date" bind:value={form.birthDate} required /></label>
+    <label class="field"><span>Date of birth</span><input type="date" bind:value={form.birthDate} required={!form.deceased} /></label>
     <label class="flex min-h-11 items-center gap-3"><input type="checkbox" class="!w-auto" bind:checked={form.timeKnown} /> I know the time of birth</label>
-    {#if form.timeKnown}<label class="field"><span>Time of birth (local)</span><input type="time" bind:value={form.birthTime} required /></label>{/if}
+    {#if form.timeKnown}<label class="field"><span>Time of birth (local)</span><input type="time" bind:value={form.birthTime} required={Boolean(form.birthDate)} /></label>{/if}
     <PlacePicker bind:place={birthPlace} label="Place of birth" />
-    <details>
-      <summary class="min-h-11 py-2 font-medium text-maroon">Family lineage (optional)</summary>
+    <label class="flex min-h-11 items-center gap-3"><input type="checkbox" class="!w-auto" bind:checked={form.deceased} /> Has passed away</label>
+    {#if form.deceased}
+      <label class="field"><span>Date of passing (for the annual thithi)</span><input type="date" bind:value={form.deathDate} /></label>
+      <label class="field"><span>Time of passing, if known</span><input type="time" bind:value={form.deathTime} /></label>
+    {/if}
+    <details open={ROOT_FIELDS.some((f) => form[f.key])}>
+      <summary class="min-h-11 py-2 font-medium text-maroon">Vedic roots (optional)</summary>
       <div class="space-y-4 pt-2">
-        <label class="field"><span>Gotra</span><input bind:value={form.gotra} /></label>
-        <label class="field"><span>Veda</span><input bind:value={form.veda} /></label>
-        <label class="field"><span>Sutra</span><input bind:value={form.sutra} /></label>
-        <label class="field"><span>Kula devata</span><input bind:value={form.kulaDevata} /></label>
-        <label class="field"><span>Date of passing (for the annual thithi)</span><input type="date" bind:value={form.deathDate} /></label>
+        {#if people.some((p) => p.id !== form.id && p.gotra)}
+          <label class="field"><span>Same lineage as</span>
+            <select onchange={copyRoots}><option value="">Choose to copy</option>{#each people.filter((p) => p.id !== form.id && p.gotra) as p}<option value={p.id}>{p.name}</option>{/each}</select>
+          </label>
+        {/if}
+        {#each ROOT_FIELDS as field (field.key)}
+          <label class="field"><span>{field.label}</span>
+            <input bind:value={form[field.key]} list={field.suggestions.length ? `roots-${field.key}` : undefined} />
+          </label>
+          {#if field.suggestions.length}<datalist id="roots-{field.key}">{#each field.suggestions as value}<option {value}></option>{/each}</datalist>{/if}
+        {/each}
+        <p class="hint">The pravara follows from the gotra, so there is nothing to type for it.</p>
       </div>
     </details>
     {#if error}<p class="text-vermilion">{error}</p>{/if}
@@ -111,7 +133,7 @@
     <button class="btn shrink-0" onclick={() => edit()}>Add</button>
   </div>
 
-  {#if person && chart}
+  {#if person}
     <div class="print-only letterhead">
       <img src="{import.meta.env.BASE_URL}brand/surya-vadyaar.png" alt="" />
       <div><p class="letterhead-name">SURYA VADYAAR</p><p>BY CLARITYPATH</p></div>
@@ -121,14 +143,16 @@
     <section class="hero">
       <p class="text-sm tracking-widest text-sandal uppercase">Jatakam</p>
       <h2>{person.name}</h2>
-      <p>{longDate(person.birthDate)}{person.timeKnown ? `, ${person.birthTime}` : ''}<br />{person.place.name}</p>
-      <div class="grid grid-cols-2 gap-2 pt-3 sm:grid-cols-3 print:grid-cols-5">
+      {#if person.birthDate}<p>{longDate(person.birthDate)}{person.timeKnown ? `, ${person.birthTime}` : ''}<br />{person.placeKnown === false ? 'Birthplace not known' : person.place.name}</p>{/if}
+      {#if person.deathDate}<p>Passed away {longDate(person.deathDate)}</p>{/if}
+      {#if chart}<div class="grid grid-cols-2 gap-2 pt-3 sm:grid-cols-3 print:grid-cols-5">
         {#each [['Nakshatra', chart.nakshatra, 'nakshatra'], ['Pada', String(chart.pada), 'pada'], ['Rashi', chart.rashi, 'rashi'], ['Lagna', person.timeKnown ? RASHIS[chart.lagna.rashi] : 'Unknown', 'lagna'], ['Tithi', chart.tithi, 'tithi']] as [label, value, term]}
           <div class="tile"><span>{label} <Term id={term!} /></span><strong>{value}</strong></div>
         {/each}
-      </div>
+      </div>{/if}
     </section>
-    {#if !person.timeKnown}<p class="hint">Birth time unknown: noon assumed <Info title="Unknown birth time" text="Noon is assumed and the lagna is hidden. The star or rashi may be off by one." /></p>{/if}
+    {#if chart && person.placeKnown === false}<p class="hint">Birthplace not recognised, so {person.place.name} is assumed. Edit to choose it.</p>{/if}
+    {#if chart && !person.timeKnown}<p class="hint">Birth time unknown: noon assumed <Info title="Unknown birth time" text="Noon is assumed and the lagna is hidden. The star or rashi may be off by one." /></p>{/if}
 
     <div class="no-print flex flex-wrap gap-3">
       <button class="btn" onclick={() => print(person)}>Print or save as PDF</button>
@@ -136,6 +160,7 @@
       <button class="btn-quiet" onclick={() => remove(person)}>Delete</button>
     </div>
 
+    {#if chart}
     <section class="card report space-y-4">
       <h2 class="report-title">The chart <Term id="chart" /></h2>
       <Chart {chart} showLagna={person.timeKnown} />
@@ -153,22 +178,15 @@
         </tbody>
       </table>
     </section>
+    {/if}
 
     <section class="card report">
       <h2 class="report-title">Vedic roots {#if !person.gotra && !person.veda}<Info title="Vedic roots" text="Edit this person and add the family gotra and Veda to see the pravara." />{/if}</h2>
-      {#if person.gotra || person.veda || person.sutra || person.kulaDevata}
-        <dl>
-          {#if person.gotra}<div class="row"><dt>Gotra <Term id="gotra" /></dt><dd>{gotra?.display ?? person.gotra}</dd></div>{/if}
-          {#if gotra}<div class="row"><dt>Pravara <Term id="pravara" /></dt><dd>{gotra.pravara.join(', ')} ({gotra.type})</dd></div>{/if}
-          {#if person.veda}<div class="row"><dt>Veda <Term id="veda" /></dt><dd>{person.veda}</dd></div>{/if}
-          {#if person.sutra}<div class="row"><dt>Sutra <Term id="sutra" /></dt><dd>{person.sutra}</dd></div>{/if}
-          {#if person.kulaDevata}<div class="row"><dt>Kula devata <Term id="kulaDevata" /></dt><dd>{person.kulaDevata}</dd></div>{/if}
-        </dl>
-      {/if}
-      {#each yearly as event}<p class="pt-3"><strong>{event.name}</strong>: {longDate(event.date)}<span class="hint block">{event.detail}, reckoned for {place.name}</span></p>{/each}
+      <RootsList roots={person} />
+      {#each yearly as event}<p class="pt-3"><strong>{event.name}</strong>: {longDate(event.date)}<span class="hint block">{event.detail}, reckoned for {person.ritual?.place?.name ?? place.name}</span></p>{/each}
     </section>
 
-    <ReadingCard {person} {chart} />
+    {#if chart}<ReadingCard {person} {chart} />{/if}
     <p class="print-only hint">Drik ganita, Lahiri ayanamsha. claritypath.us/surya-vadyaar</p>
   {/if}
 {/if}

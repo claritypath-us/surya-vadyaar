@@ -14,7 +14,7 @@
   let log = $state<Entry[]>([]);
 
   const person = $derived(session.profile?.people.find((p) => p.id === about));
-  const chart = $derived(person ? `Chart of the person asked about:\n${chartFacts(castJatakam(person.birthDate, person.birthTime, person.place), { gender: person.gender, timeKnown: person.timeKnown })}` : '');
+  const chart = $derived(person?.birthDate ? `Chart of the person asked about:\n${chartFacts(castJatakam(person.birthDate, person.birthTime, person.place), { gender: person.gender, timeKnown: person.timeKnown })}` : '');
   const facts = $derived.by(() => {
     if (!asked) return '';
     try {
@@ -63,7 +63,7 @@
       <label class="field"><span>Include someone’s chart</span>
         <select bind:value={about}>
           <option value="">No one</option>
-          {#each session.profile.people as p}<option value={p.id}>{p.name}</option>{/each}
+          {#each session.profile.people.filter((x) => x.birthDate) as p}<option value={p.id}>{p.name}</option>{/each}
         </select>
       </label>
     {/if}

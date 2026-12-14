@@ -15,8 +15,8 @@
   <article class="card report">
     <h2 class="report-title">Jatakam reading</h2>
     <Markdown text={reading.text} />
-    <p class="hint pt-4">Written by AI ({reading.model}), {reading.date}. It can be wrong.</p>
-    {#if reading.source !== facts}<p class="text-vermilion">The birth details have changed since this was written.</p>{/if}
+    <p class="hint pt-4">Written by AI{reading.model ? ` (${reading.model})` : ''}{reading.date ? `, ${reading.date}` : ''}. It can be wrong.</p>
+    {#if reading.source && reading.source !== facts}<p class="text-vermilion">The birth details have changed since this was written.</p>{/if}
   </article>
 {/if}
 

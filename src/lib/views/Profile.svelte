@@ -4,6 +4,7 @@
   import { parseTemplates, parseTimeline } from '../engine';
   import { download } from '../format';
   import Info from '../Info.svelte';
+  import KulaImport from '../KulaImport.svelte';
   import ProfilePicker from '../ProfilePicker.svelte';
   import ProviderSettings from '../ProviderSettings.svelte';
   import { change, deleteOpenProfile, openProfile, session } from '../session.svelte';
@@ -90,5 +91,6 @@
     <button class="btn-quiet" onclick={erase}>Delete everything</button>
   </section>
 {/if}
+<KulaImport />
 {#if message}<p role="status">{message}</p>{/if}
 <p class="hint">City data from <a class="underline" href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).</p>

@@ -1,17 +1,78 @@
-# Festival rules (Drik). Each names the tithi and the instant of the day that decides it.
+# Festival rules (Drik). Add a test with a published date for every rule changed.
 # at: sunrise | madhyahna | aparahna | sunset | midnight
 # lunarMonth is amanta (new moon to new moon); tamilMonth is the solar month.
+
+# A tithi in a lunar or a solar month.
 festivals:
-  - { name: Vinayaka Chaturthi, lunarMonth: Bhadrapada, tithi: 4, at: madhyahna }
-  - { name: Garuda Panchami (Naga Panchami), lunarMonth: Shravana, tithi: 5, at: sunrise }
-  - { name: Krishna Janmashtami, lunarMonth: Shravana, tithi: 23, at: midnight }
-  - { name: Mahalaya Amavasai, lunarMonth: Bhadrapada, tithi: 30, at: aparahna }
-  - { name: Deepavali (Naraka Chaturdashi), lunarMonth: Ashwina, tithi: 29, at: sunrise }
+  - { name: Ugadi (Gudi Padwa), lunarMonth: Chaitra, tithi: 1, at: sunrise }
+  - { name: Sri Rama Navami, lunarMonth: Chaitra, tithi: 9, at: madhyahna }
+  - { name: Mahavir Jayanti, lunarMonth: Chaitra, tithi: 13, at: sunrise }
+  - { name: Chitra Pournami, tamilMonth: Chithirai, tithi: 15, at: sunset }
+  - { name: Akshaya Tritiya, lunarMonth: Vaisakha, tithi: 3, at: sunrise }
+  - { name: Buddha Purnima, lunarMonth: Vaisakha, tithi: 15, at: sunrise }
+  - { name: Guru Purnima, lunarMonth: Ashadha, tithi: 15, at: sunrise }
   - { name: Aadi Amavasai, tamilMonth: Aadi, tithi: 30, at: aparahna }
+  - { name: Garuda Panchami (Naga Panchami), lunarMonth: Shravana, tithi: 5, at: sunrise }
+  - { name: Raksha Bandhan, lunarMonth: Shravana, tithi: 15, at: sunrise }
+  - { name: Avani Avittam (Yajur Upakarma), lunarMonth: Shravana, tithi: 15, at: sunrise }
+  - { name: Krishna Janmashtami, lunarMonth: Shravana, tithi: 23, at: sunrise }
+  - { name: Vinayaka Chaturthi, lunarMonth: Bhadrapada, tithi: 4, at: madhyahna }
+  - { name: Mahalaya Amavasai, lunarMonth: Bhadrapada, tithi: 30, at: aparahna }
+  - { name: Navaratri begins, lunarMonth: Ashwina, tithi: 1, at: sunrise }
+  - { name: Saraswati Puja (Ayudha Puja), lunarMonth: Ashwina, tithi: 9, at: aparahna }
+  - { name: Vijayadasami (Dussehra), lunarMonth: Ashwina, tithi: 10, at: aparahna }
+  - { name: Deepavali (Naraka Chaturdashi), lunarMonth: Ashwina, tithi: 29, at: sunrise }
+  - { name: Skanda Sashti, tamilMonth: Aippasi, tithi: 6, at: sunset }
+  - { name: Guru Nanak Jayanti, lunarMonth: Kartika, tithi: 15, at: sunrise }
+  - { name: Vaikunta Ekadasi, tamilMonth: Margazhi, tithi: 11, at: sunrise }
+  - { name: Hanumath Jayanthi (Tamil), tamilMonth: Margazhi, tithi: 30, at: sunrise }
   - { name: Thai Amavasai, tamilMonth: Thai, tithi: 30, at: aparahna }
-solar:
-  - { name: Thai Pongal, tamilMonth: Thai }
-  - { name: Puthandu (Tamil New Year), tamilMonth: Chithirai }
+  - { name: Maha Shivaratri, lunarMonth: Magha, tithi: 29, at: midnight }
+  - { name: Holika Dahan, lunarMonth: Phalguna, tithi: 15, at: sunset }
+
+# A nakshatra in a solar month.
+stars:
+  - { name: Thaipusam, tamilMonth: Thai, nakshatra: Pushya, at: sunset }
+  - { name: Masi Magam, tamilMonth: Maasi, nakshatra: Magha, at: sunrise }
+  - { name: Panguni Uthiram, tamilMonth: Panguni, nakshatra: Uttara Phalguni, at: sunrise }
+  - { name: Vaikasi Visakam, tamilMonth: Vaikasi, nakshatra: Vishakha, at: sunrise }
+  - { name: Aadi Pooram, tamilMonth: Aadi, nakshatra: Purva Phalguni, at: sunrise }
+  - { name: Onam, tamilMonth: Avani, nakshatra: Shravana, at: madhyahna }
+  - { name: Karthigai Deepam, tamilMonth: Karthigai, nakshatra: Krittika, at: sunset }
+  - { name: Arudra Darisanam, tamilMonth: Margazhi, nakshatra: Ardra, at: sunrise }
+
+# A fixed day of a solar month.
+days:
+  - { name: Thai Pongal, tamilMonth: Thai, day: 1 }
+  - { name: Puthandu (Tamil New Year), tamilMonth: Chithirai, day: 1 }
+  - { name: Aadi Perukku, tamilMonth: Aadi, day: 18 }
+
+# Years where published almanacs depart from the rule.
+exceptions:
+  # The tritiya began late in the forenoon and was kept that day.
+  - { name: Akshaya Tritiya, date: '2026-04-19' }
+  # A lunar eclipse on the full moon moved Holika Dahan.
+  - { name: Holika Dahan, date: '2026-03-03' }
+
+# Days counted from another festival. weekdayBefore: 0 is Sunday.
+relative:
+  - { name: Bhogi, of: Thai Pongal, days: -1 }
+  - { name: Mattu Pongal, of: Thai Pongal, days: 1 }
+  - { name: Kaanum Pongal, of: Thai Pongal, days: 2 }
+  - { name: Varalakshmi Vratam, of: Raksha Bandhan, weekdayBefore: 5 }
+  - { name: Gayatri Japam, of: Avani Avittam (Yajur Upakarma), days: 1 }
+  - { name: Holi, of: Holika Dahan, days: 1 }
+
+# Civil holidays and fixed dates (MM-DD).
+civil:
+  - { name: New Year's Day, on: '01-01' }
+  - { name: Republic Day, on: '01-26' }
+  - { name: Ambedkar Jayanti, on: '04-14' }
+  - { name: May Day, on: '05-01' }
+  - { name: Independence Day, on: '08-15' }
+  - { name: Gandhi Jayanti, on: '10-02' }
+  - { name: Christmas, on: '12-25' }
+
 monthly:
   - { name: Amavasai, kind: amavasya, tithis: [30], at: aparahna }
   - { name: Pournami, kind: purnima, tithis: [15], at: sunset }

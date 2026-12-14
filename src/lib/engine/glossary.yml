@@ -14,11 +14,6 @@ yamagandam: { title: Yamagandam, text: "Another eighth of the daytime traditiona
 gulika: { title: Gulika kalam, text: "The eighth of the daytime ruled by Gulika. Customs differ on what it suits." }
 abhijit: { title: Abhijit muhurta, text: "The midday muhurta, considered favourable for most undertakings." }
 aparahna: { title: Aparahna, text: "The fourth fifth of the daytime, the usual time for ancestral rites." }
-gotra: { title: Gotra, text: "A paternal lineage traced to a founding rishi, used in ritual and in marriage rules. It is inherited and cannot be worked out from a birth time." }
-pravara: { title: Pravara, text: "The rishis of a gotra lineage, recited in rituals. A Tryarsheya pravara names three, a Pancharsheya five." }
-veda: { title: Veda, text: "The Veda the family follows: Rig, Yajur, Sama or Atharva." }
-sutra: { title: Sutra, text: "The household ritual manual followed, such as Apastamba, Bodhayana or Ashvalayana." }
-kulaDevata: { title: Kula devata, text: "The family deity." }
 samvatsara: { title: Samvatsara, text: "The name of the year in a cycle of 60. It turns at Puthandu in mid April." }
 tamilDate: { title: Tamil date, text: "The solar calendar. A month begins when the Sun changes sign before sunset." }
 lunarMonth: { title: Lunar month, text: "Runs from new moon to new moon. An extra (adhika) month keeps it in step with the Sun." }

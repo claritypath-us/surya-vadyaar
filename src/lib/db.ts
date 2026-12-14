@@ -3,11 +3,19 @@
  * profiles. A profile holds its people, AI providers and keys, readings and
  * the user's own YAML, so it can be exported and imported as one thing.
  */
-import type { Place, Provider } from './engine';
+import { emptyRoots, type Anniversary, type Place, type Provider, type Ritual, type VedicRoots } from './engine';
 
-export interface Person {
+/** A family member. `birthDate` is empty when only the death anniversary is known. */
+export interface Person extends VedicRoots {
   id: string; name: string; gender: string; birthDate: string; birthTime: string; timeKnown: boolean; place: Place;
-  gotra: string; veda: string; sutra: string; kulaDevata: string; deathDate: string;
+  deathDate: string;
+  deathTime?: string;
+  /** Passed away, even if the date is not known. */
+  deceased?: boolean;
+  /** False when the birthplace is a stand-in for one that is unknown. */
+  placeKnown?: boolean;
+  /** Dates and tithis the family has recorded, used instead of computed ones. */
+  ritual?: Ritual | null;
 }
 /** A saved AI narrative; `source` identifies the chart it was written from. */
 export interface Reading { text: string; model: string; provider: string; date: string; source: string }
@@ -18,10 +26,14 @@ export interface Profile {
   readings: Record<string, Reading>;
   templatesYaml: string; eventsYaml: string;
   place: Place | null;
+  anniversaries?: Anniversary[];
 }
 
 /** A profile with nothing in it. */
-export const newProfile = (name: string): Profile => ({ id: crypto.randomUUID(), name, people: [], providers: [], providerId: '', readings: {}, templatesYaml: '', eventsYaml: '', place: null });
+export const newProfile = (name: string): Profile => ({ id: crypto.randomUUID(), name, people: [], providers: [], providerId: '', readings: {}, templatesYaml: '', eventsYaml: '', place: null, anniversaries: [] });
+
+/** Profiles saved before a lineage field existed get it blank. */
+export const complete = (profile: Profile): Profile => ({ ...profile, anniversaries: profile.anniversaries ?? [], people: profile.people.map((p) => ({ ...emptyRoots(), ...p })) });
 
 let opened: Promise<IDBDatabase> | undefined;
 
@@ -54,7 +66,7 @@ async function run<T>(store: string, mode: IDBTransactionMode, action: (s: IDBOb
 const setting = <T>(key: string): Promise<T | undefined> => run('settings', 'readonly', (s) => s.get(key) as IDBRequest<T | undefined>);
 
 export const listProfiles = (): Promise<Profile[]> => run('households', 'readonly', (s) => s.getAll() as IDBRequest<Profile[]>);
-export const getProfile = (id: string): Promise<Profile | undefined> => run('households', 'readonly', (s) => s.get(id) as IDBRequest<Profile | undefined>);
+export const getProfile = (id: string): Promise<Profile | undefined> => run('households', 'readonly', (s) => s.get(id) as IDBRequest<Profile | undefined>).then((p) => p && complete(p));
 export const putProfile = (profile: Profile): Promise<IDBValidKey> => run('households', 'readwrite', (s) => s.put(profile));
 export const removeProfile = (id: string): Promise<undefined> => run('households', 'readwrite', (s) => s.delete(id));
 export const loadPlace = async (): Promise<Place | null> => (await setting<Place>('place')) ?? null;

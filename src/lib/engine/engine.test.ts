@@ -33,26 +33,80 @@ describe('time zones', () => {
 });
 
 describe('festivals in Chennai', () => {
-  const dates = (year: number): Record<string, string> => Object.fromEntries(yearEvents(year, chennai).filter((e) => e.kind === 'festival').map((e) => [e.name, e.date]));
+  const dates = (year: number): Record<string, string> => Object.fromEntries(yearEvents(year, chennai).filter((e) => e.kind === 'festival' || e.kind === 'holiday').map((e) => [e.name, e.date]));
 
   it('matches published Drik dates for 2026', () => {
     expect(dates(2026)).toMatchObject({
+      'Bhogi': '2026-01-13',
       'Thai Pongal': '2026-01-14',
+      'Mattu Pongal': '2026-01-15',
+      'Kaanum Pongal': '2026-01-16',
+      'Thai Amavasai': '2026-01-18',
+      'Thaipusam': '2026-02-01',
+      'Maha Shivaratri': '2026-02-15',
+      'Holika Dahan': '2026-03-03',
+      'Holi': '2026-03-04',
+      'Ugadi (Gudi Padwa)': '2026-03-19',
+      'Sri Rama Navami': '2026-03-26',
+      'Mahavir Jayanti': '2026-03-31',
+      'Panguni Uthiram': '2026-04-01',
       'Puthandu (Tamil New Year)': '2026-04-14',
+      'Akshaya Tritiya': '2026-04-19',
+      'Buddha Purnima': '2026-05-01',
+      'Vaikasi Visakam': '2026-05-30',
+      'Guru Purnima': '2026-07-29',
+      'Onam': '2026-08-26',
+      'Raksha Bandhan': '2026-08-28',
+      'Varalakshmi Vratam': '2026-08-21',
       'Garuda Panchami (Naga Panchami)': '2026-08-17',
       'Krishna Janmashtami': '2026-09-04',
       'Vinayaka Chaturthi': '2026-09-14',
       'Mahalaya Amavasai': '2026-10-10',
+      'Navaratri begins': '2026-10-11',
+      'Saraswati Puja (Ayudha Puja)': '2026-10-19',
+      'Vijayadasami (Dussehra)': '2026-10-20',
       'Deepavali (Naraka Chaturdashi)': '2026-11-08',
+      'Guru Nanak Jayanti': '2026-11-24',
+      'Karthigai Deepam': '2026-11-24',
+      'Vaikunta Ekadasi': '2026-12-20',
+      'Republic Day': '2026-01-26',
+      'Independence Day': '2026-08-15',
+      'Christmas': '2026-12-25',
     });
   });
 
   it('matches published Drik dates for 2027', () => {
     expect(dates(2027)).toMatchObject({
       'Thai Pongal': '2027-01-15',
+      'Thaipusam': '2027-01-22',
+      'Thai Amavasai': '2027-02-06',
+      'Maha Shivaratri': '2027-03-06',
+      'Holi': '2027-03-22',
+      'Panguni Uthiram': '2027-03-22',
+      'Ugadi (Gudi Padwa)': '2027-04-07',
+      'Sri Rama Navami': '2027-04-15',
+      'Mahavir Jayanti': '2027-04-19',
+      'Chitra Pournami': '2027-04-20',
+      'Akshaya Tritiya': '2027-05-09',
+      'Buddha Purnima': '2027-05-20',
+      'Vaikasi Visakam': '2027-05-20',
+      'Guru Purnima': '2027-07-18',
+      'Aadi Amavasai': '2027-08-02',
+      'Aadi Perukku': '2027-08-03',
+      'Aadi Pooram': '2027-08-05',
+      'Varalakshmi Vratam': '2027-08-13',
+      'Raksha Bandhan': '2027-08-17',
+      'Avani Avittam (Yajur Upakarma)': '2027-08-17',
+      'Krishna Janmashtami': '2027-08-25',
       'Vinayaka Chaturthi': '2027-09-04',
+      'Onam': '2027-09-12',
       'Mahalaya Amavasai': '2027-09-29',
+      'Navaratri begins': '2027-09-30',
+      'Vijayadasami (Dussehra)': '2027-10-09',
       'Deepavali (Naraka Chaturdashi)': '2027-10-28',
+      'Skanda Sashti': '2027-11-04',
+      'Guru Nanak Jayanti': '2027-11-14',
+      'Karthigai Deepam': '2027-12-11',
     });
   });
 

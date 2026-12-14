@@ -18,7 +18,7 @@
 
   const data = $derived.by(() => {
     const built = builtInTimeline(present);
-    const family: TimelineEvent[] = (session.profile?.people ?? []).map((p) => ({ name: `${p.name} is born`, kind: 'family', year: yearOfDate(p.birthDate), date: p.birthDate }));
+    const family: TimelineEvent[] = (session.profile?.people ?? []).filter((p) => p.birthDate).map((p) => ({ name: `${p.name} is born`, kind: 'family', year: yearOfDate(p.birthDate), date: p.birthDate }));
     let custom: TimelineEvent[] = [];
     let problem = '';
     try {

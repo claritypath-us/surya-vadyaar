@@ -1,4 +1,4 @@
-/** iCalendar (RFC 5545) export for Google, Apple and Outlook calendars. */
+/** iCalendar (RFC 5545) export for any calendar app. */
 import type { CalendarEvent } from './calendar';
 import { addDays } from './time';
 

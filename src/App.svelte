@@ -74,7 +74,7 @@
   </nav>
 </header>
 
-<main class="mx-auto max-w-2xl space-y-5 px-4 py-6">
+<main class="mx-auto space-y-5 px-4 py-6 {tab === 'calendar' ? 'max-w-6xl' : 'max-w-2xl'}">
   {#if storageError}<p class="card text-vermilion">Storage problem: {storageError} Nothing you enter may be kept.</p>{/if}
   {#if ready}
     {#if tab !== 'profile'}
