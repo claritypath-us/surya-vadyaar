@@ -10,6 +10,7 @@
   import Ask from './lib/views/Ask.svelte';
   import CosmosTab from './lib/views/CosmosTab.svelte';
   import Profile from './lib/views/Profile.svelte';
+  import Poster from './lib/views/Poster.svelte';
 
   const DEFAULT_PLACE: Place = { name: 'Chennai, Tamil Nadu, India', lat: 13.0878, lon: 80.2785, elevation: 0, timeZone: 'Asia/Kolkata' };
   const TABS = [['calendar', 'Calendar'], ['jatakam', 'Jatakam'], ['cosmos', 'Cosmos'], ['ask', 'Ask']] as const;
@@ -17,7 +18,7 @@
   /** The page named by the address; the calendar when it names none. */
   const routed = () => {
     const name = location.hash.slice(2);
-    return ['jatakam', 'cosmos', 'timeline', 'ask', 'profile'].includes(name) ? name : 'calendar';
+    return ['jatakam', 'cosmos', 'timeline', 'ask', 'profile', 'poster'].includes(name) ? name : 'calendar';
   };
 
   let tab = $state(routed());
@@ -106,6 +107,7 @@
       {:else if tab === 'cosmos' || tab === 'timeline'}<CosmosTab view={tab} {place} {today} />
       {:else if tab === 'ask'}<Ask {place} {today} />
       {:else if tab === 'profile'}<Profile />
+      {:else if tab === 'poster'}<Poster />
       {:else}<Calendar {place} {today} onplace={changePlace} />{/if}
     {/key}
   {/if}

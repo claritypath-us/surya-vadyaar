@@ -163,7 +163,7 @@
     {#if chart}
     <section class="card report space-y-4">
       <h2 class="report-title">The chart <Term id="chart" /></h2>
-      <Chart {chart} showLagna={person.timeKnown} />
+      <Chart {chart} showLagna={person.timeKnown} name={person.name} />
       <dl>
         <div class="row"><dt>Star in Tamil</dt><dd>{chart.nakshatraTamil}</dd></div>
         <div class="row"><dt>Vara <Term id="vara" /></dt><dd>{chart.vara}</dd></div>
