@@ -3,7 +3,7 @@
  * whole file can be locked with a passphrase (PBKDF2 and AES-GCM).
  */
 import { checkBaseUrl, type Place, type Provider } from './engine';
-import { complete, newProfile, type Person, type Profile, type Reading } from './db';
+import { complete, newProfile, type Person, type Profile } from './db';
 
 const APP = 'surya-vadyaar';
 const ROUNDS = 310_000;
@@ -83,9 +83,8 @@ export async function importProfile(file: string, passphrase: string): Promise<P
   }
   const p = data.profile as Partial<Profile> | undefined;
   if (!p || typeof p.id !== 'string' || typeof p.name !== 'string' || !Array.isArray(p.people) || !p.people.every(isPerson) || !Array.isArray(p.providers) || !p.providers.every(isProvider)) throw bad;
-  const readings = Object.fromEntries(Object.entries(p.readings ?? {}).filter(([, r]) => typeof (r as Reading)?.text === 'string'));
   const anniversaries = Array.isArray(p.anniversaries) ? p.anniversaries.filter((a) => typeof a?.id === 'string' && typeof a.name === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(a.date ?? '')) : [];
-  return complete({ id: p.id, name: p.name, people: p.people, providers: p.providers, providerId: text(p.providerId), readings, templatesYaml: text(p.templatesYaml), eventsYaml: text(p.eventsYaml), place: p.place ?? null, anniversaries });
+  return complete({ id: p.id, name: p.name, people: p.people, providers: p.providers, providerId: text(p.providerId), readings: p.readings ?? {}, templatesYaml: text(p.templatesYaml), eventsYaml: text(p.eventsYaml), place: p.place ?? null, anniversaries });
 }
 
 const address = (url: string): string => {

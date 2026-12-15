@@ -32,3 +32,20 @@ describe('profile files', () => {
     expect(keepKeys(incoming('https://elsewhere.example/v1'), profile).providers[0]!.apiKey).toBe('');
   });
 });
+
+describe('readings', () => {
+  const r = (text: string) => ({ text, model: 'm', provider: 'p', date: '2026-01-01', source: '' });
+
+  it('keeps the newest three, without repeats', async () => {
+    const { addReading } = await import('./db');
+    let list = addReading(undefined, r('a'));
+    for (const t of ['b', 'c', 'd', 'c']) list = addReading(list, r(t));
+    expect(list.map((x) => x.text)).toEqual(['c', 'd', 'b']);
+  });
+
+  it('turns a single saved reading into a list', async () => {
+    const { complete } = await import('./db');
+    const old = { ...newProfile('x'), readings: { a: r('old') } } as unknown as Profile;
+    expect(complete(old).readings['a']?.map((x) => x.text)).toEqual(['old']);
+  });
+});

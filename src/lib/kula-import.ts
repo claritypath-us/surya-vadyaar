@@ -68,7 +68,7 @@ export function mergeTree(profile: Profile | null, tree: KulaTree): Profile {
   for (const member of tree.members) {
     people.set(member.id, toPerson(member, people.get(member.id)));
     // An empty source marks a reading written from a chart this app did not cast.
-    if (member.reading && !readings[member.id]) readings[member.id] = { ...member.reading, provider: 'KULA', source: '' };
+    if (member.reading && !readings[member.id]?.length) readings[member.id] = [{ ...member.reading, provider: 'KULA', source: '' }];
   }
   const anniversaries = new Map([...(base.anniversaries ?? []), ...tree.anniversaries].map((a) => [a.id, a]));
   return complete({ ...base, people: [...people.values()], readings, anniversaries: [...anniversaries.values()] });

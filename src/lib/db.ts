@@ -22,18 +22,34 @@ export interface Reading { text: string; model: string; provider: string; date: 
 export interface Profile {
   id: string; name: string; people: Person[];
   providers: Provider[]; providerId: string;
-  /** Saved readings by person id. */
-  readings: Record<string, Reading>;
+  /** Saved readings by person id, newest first, at most `MAX_READINGS` each. */
+  readings: Record<string, Reading[]>;
   templatesYaml: string; eventsYaml: string;
   place: Place | null;
   anniversaries?: Anniversary[];
 }
 
+/** How many AI narratives are kept for each person. */
+export const MAX_READINGS = 3;
+
+/**
+ * `list` with `reading` first, dropping an older copy of the same text and
+ * anything past `MAX_READINGS`.
+ */
+export const addReading = (list: Reading[] | undefined, reading: Reading): Reading[] =>
+  [reading, ...(list ?? []).filter((r) => r.text !== reading.text)].slice(0, MAX_READINGS);
+
 /** A profile with nothing in it. */
 export const newProfile = (name: string): Profile => ({ id: crypto.randomUUID(), name, people: [], providers: [], providerId: '', readings: {}, templatesYaml: '', eventsYaml: '', place: null, anniversaries: [] });
 
+/** Readings as lists: a profile saved with one reading per person gets a list of one. */
+const keptReadings = (saved: unknown): Record<string, Reading[]> =>
+  Object.fromEntries(Object.entries((saved ?? {}) as Record<string, Reading | Reading[]>)
+    .map(([id, r]) => [id, (Array.isArray(r) ? r : [r]).filter((x) => typeof x?.text === 'string').slice(0, MAX_READINGS)] as const)
+    .filter(([, list]) => list.length));
+
 /** Profiles saved before a lineage field existed get it blank. */
-export const complete = (profile: Profile): Profile => ({ ...profile, anniversaries: profile.anniversaries ?? [], people: profile.people.map((p) => ({ ...emptyRoots(), ...p })) });
+export const complete = (profile: Profile): Profile => ({ ...profile, readings: keptReadings(profile.readings), anniversaries: profile.anniversaries ?? [], people: profile.people.map((p) => ({ ...emptyRoots(), ...p })) });
 
 let opened: Promise<IDBDatabase> | undefined;
 
@@ -65,7 +81,7 @@ async function run<T>(store: string, mode: IDBTransactionMode, action: (s: IDBOb
 
 const setting = <T>(key: string): Promise<T | undefined> => run('settings', 'readonly', (s) => s.get(key) as IDBRequest<T | undefined>);
 
-export const listProfiles = (): Promise<Profile[]> => run('households', 'readonly', (s) => s.getAll() as IDBRequest<Profile[]>);
+export const listProfiles = (): Promise<Profile[]> => run('households', 'readonly', (s) => s.getAll() as IDBRequest<Profile[]>).then((all) => all.map(complete));
 export const getProfile = (id: string): Promise<Profile | undefined> => run('households', 'readonly', (s) => s.get(id) as IDBRequest<Profile | undefined>).then((p) => p && complete(p));
 export const putProfile = (profile: Profile): Promise<IDBValidKey> => run('households', 'readwrite', (s) => s.put(profile));
 export const removeProfile = (id: string): Promise<undefined> => run('households', 'readwrite', (s) => s.delete(id));
@@ -84,7 +100,7 @@ export async function migrate(): Promise<void> {
   profile.place = await loadPlace();
   for (const person of people) {
     const reading = await setting<Reading>(`reading:${person.id}`);
-    if (reading) profile.readings[person.id] = reading;
+    if (reading) profile.readings[person.id] = [reading];
   }
   await putProfile(profile);
   for (const person of people) await run('settings', 'readwrite', (s) => s.delete(`reading:${person.id}`));
