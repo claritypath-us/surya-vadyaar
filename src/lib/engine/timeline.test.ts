@@ -21,7 +21,7 @@ describe('vedic moment', () => {
     }
     expect(at('Vaivasvata').manvantara).toMatchObject({ number: 7, mahayuga: 1, yearInYuga: 0 });
     expect(at('Next Manvantara').manvantara).toMatchObject({ number: 8, mahayuga: 1, yearInYuga: 0 });
-    expect(at('The present kalpa ends').inNight).toBe(true);
+    expect(at('Present Kalpa ends').inNight).toBe(true);
   });
 
   it('places the formation of the Earth in the night before this kalpa', () => {
