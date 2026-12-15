@@ -28,34 +28,34 @@
     {#if name}<span class="block text-lg font-bold text-maroon">{name}</span>{/if}
   </figcaption>
 
-  <div class="rashi-chart mx-auto grid w-full max-w-lg auto-rows-fr grid-cols-4 gap-0.5 rounded-lg border-2 border-saffron bg-maroon p-0.5">
+  <div class="rashi-chart -mx-2 sm:mx-auto grid w-[calc(100%+1rem)] max-w-2xl auto-rows-fr sm:w-full grid-cols-4 gap-0.5 rounded-lg border-2 border-saffron bg-maroon p-0.5">
     {#each cells as rashi}
       {#if rashi >= 0}
         {@const lagna = isLagna(rashi)}
-        <div class="rashi-cell relative min-h-[6.5rem] min-w-0 p-1.5 {lagna ? 'bg-[#fdebc8]' : 'bg-[#fffdf7]'}">
+        <div class="rashi-cell relative min-h-[7.5rem] min-w-0 p-1 sm:min-h-[9rem] sm:p-2 {lagna ? 'bg-[#fdebc8]' : 'bg-[#fffdf7]'}">
           {#if lagna}<span class="lagna-mark" aria-hidden="true"></span>{/if}
-          <div class="flex items-baseline justify-between gap-1 text-[10px] leading-tight tracking-wide uppercase">
-            <span class="font-bold text-maroon">{#if showLagna}{String(house(rashi)).padStart(2, '0')} {HOUSES[house(rashi) - 1]}{:else}{RASHIS[rashi]}{/if}</span>
-            {#if showLagna}<span class="text-muted normal-case">{RASHIS[rashi]}</span>{/if}
+          <div class="leading-tight uppercase">
+            <span class="block text-[9px] font-bold tracking-normal break-words text-maroon sm:text-xs sm:tracking-wide">{#if showLagna}{String(house(rashi)).padStart(2, '0')} {HOUSES[house(rashi) - 1]}{:else}{RASHIS[rashi]}{/if}</span>
+            {#if showLagna}<span class="block text-[9px] text-muted normal-case sm:text-[11px]">{RASHIS[rashi]}</span>{/if}
           </div>
           <div class="mt-1 flex flex-wrap items-center justify-center gap-0.5">
             {#if lagna}<span class="rounded-full bg-vermilion px-2 text-sm font-medium text-cream" title="Lagna, the ascendant">Asc</span>{/if}
-            {#each chart.grahas.filter((p) => p.rashi === rashi) as graha}<GrahaInfo {graha} size={30} code />{/each}
+            {#each chart.grahas.filter((p) => p.rashi === rashi) as graha}<GrahaInfo {graha} size={34} code />{/each}
           </div>
         </div>
       {/if}
     {/each}
     <div class="col-span-2 col-start-2 row-span-2 row-start-2 grid place-items-center bg-cream p-2 text-center">
       <p class="font-medium text-maroon">
-        <img src="{import.meta.env.BASE_URL}brand/surya-vadyaar.png" alt="" class="mx-auto mb-1 size-12 rounded-full ring-2 ring-saffron" />
-        {#if name}<span class="block text-sm font-bold tracking-wide uppercase">{name}</span>{/if}
-        <span class="block text-sm">{chart.nakshatra} <span class="text-sandal">|</span> {chart.rashi}{showLagna ? ` | ${RASHIS[chart.lagna.rashi]}` : ''}</span>
+        <img src="{import.meta.env.BASE_URL}brand/surya-vadyaar.png" alt="" class="mx-auto mb-1 size-10 sm:size-14 rounded-full ring-2 ring-saffron" />
+        {#if name}<span class="block text-xs font-bold tracking-wide uppercase sm:text-base">{name}</span>{/if}
+        <span class="block text-xs sm:text-base">{chart.nakshatra} <span class="text-sandal">|</span> {chart.rashi}{showLagna ? ` | ${RASHIS[chart.lagna.rashi]}` : ''}</span>
         <span class="block text-xs font-normal text-muted">Star | Moon sign{showLagna ? ' | Lagna' : ''}</span>
       </p>
     </div>
   </div>
 
-  <ul class="graha-key mx-auto grid max-w-lg grid-cols-3 gap-x-1 gap-y-2 text-center sm:grid-cols-9" aria-label="Key to the grahas">
+  <ul class="graha-key mx-auto grid max-w-2xl grid-cols-3 gap-x-1 gap-y-2 text-center sm:grid-cols-9" aria-label="Key to the grahas">
     {#each chart.grahas as g}
       {@const hasta = NAVAGRAHA[g.code]}
       <li class="min-w-0">
