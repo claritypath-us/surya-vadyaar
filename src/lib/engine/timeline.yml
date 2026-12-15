@@ -1,9 +1,15 @@
 
+
+
 # The interactive timeline. Edit freely.
 # Each event takes exactly one time: ago (years before now), ahead, bce, ce,
 # date ('YYYY-MM-DD'), or kalpaYear (years since the present kalpa began, traditional count).
 # kind: earth, life, people, history, tradition or future.
-# Geological figures are rounded scientific estimates; traditional ones are Puranic reckoning.
+# Geological figures are rounded scientific estimates; traditional dates are Puranic reckoning.
+#
+# Normalized focus: cosmology, Vedic thought, Vedanta, Hindu spiritual lineages,
+# South Indian devotional traditions, Carnatic music, and Tamil Iyer/Iyengar history.
+# Traditional dates and uncertain historical chronologies are explicitly labelled.
 
 stages:
   - { name: Hadean, fromAgo: 4540000000, toAgo: 4000000000, text: A young, molten and heavily bombarded Earth. }
@@ -17,255 +23,77 @@ events:
   # --------------------------------------------------
   # PURANIC COSMOLOGY AND YUGA TIMELINE
   # --------------------------------------------------
-
-  - { name: The present kalpa (day of Brahma) begins, kind: tradition, kalpaYear: 0, text: The Shvetavaraha kalpa opens with its first twilight. }
-  - { name: Vaivasvata Manvantara begins, kind: tradition, kalpaYear: 1852416000, text: The seventh Manu, whose age we are in. }
-  - { name: Krita Yuga of this Mahayuga begins, kind: tradition, kalpaYear: 1969056000 }
-  - { name: Treta Yuga begins, kind: tradition, kalpaYear: 1970784000, text: Tradition places Sri Rama's avatara in a Treta Yuga. }
-  - { name: Dvapara Yuga begins, kind: tradition, kalpaYear: 1972080000, text: It closes with Sri Krishna's departure. }
-  - { name: Kali Yuga begins, kind: tradition, bce: 3102, text: Traditional epoch of the Kali era. }
-  - { name: Kali Yuga ends, kind: future, kalpaYear: 1973376000, text: A new Krita Yuga follows. }
-  - { name: Next Manvantara (Savarni) begins, kind: future, kalpaYear: 2160864000 }
-  - { name: The present kalpa ends, kind: future, kalpaYear: 4320000000, text: The night of Brahma begins. }
+  - { name: Present Shvetavaraha Kalpa begins, kind: tradition, kalpaYear: 0, text: Present day of Brahma in the Puranic cosmological cycle. }
+  - { name: Vaivasvata Manvantara begins, kind: tradition, kalpaYear: 1852416000, text: Seventh Manvantara; the present age of Manu in this traditional reckoning. }
+  - { name: Krita Yuga of the present Mahayuga begins, kind: tradition, kalpaYear: 1969056000, text: First yuga of the current four-yuga cycle. }
+  - { name: Treta Yuga begins, kind: tradition, kalpaYear: 1970784000, text: Tradition places Sri Rama's avatara in Treta Yuga. }
+  - { name: Dvapara Yuga begins, kind: tradition, kalpaYear: 1972080000, text: Tradition places Sri Krishna's avatara in Dvapara Yuga. }
+  - { name: Kali Yuga begins, kind: tradition, bce: 3102, text: Traditional epoch of Kali Yuga; not a scholarly date for the composition of the epics. }
+  - { name: Kali Yuga ends, kind: future, kalpaYear: 1973376000, text: A new Krita Yuga follows in the traditional cycle. }
+  - { name: Next Manvantara, Savarni, begins, kind: future, kalpaYear: 2160864000, text: Eighth Manvantara in the present Kalpa. }
+  - { name: Present Kalpa ends, kind: future, kalpaYear: 4320000000, text: End of Brahma's day; followed by the night of Brahma. }
 
   # --------------------------------------------------
-  # EARTH AND HUMAN EVOLUTION
+  # EARTH AND LIFE: SELECTED SCIENTIFIC ANCHORS
   # --------------------------------------------------
-
   - { name: Earth forms, kind: earth, ago: 4540000000 }
   - { name: The Moon forms, kind: earth, ago: 4500000000 }
   - { name: Oceans exist, kind: earth, ago: 4400000000 }
-  - { name: Early evidence of life, kind: life, ago: 3500000000 }
+  - { name: Earliest evidence of life, kind: life, ago: 3500000000 }
   - { name: Oxygen rises in the atmosphere, kind: earth, ago: 2400000000 }
   - { name: Complex cells appear, kind: life, ago: 1800000000 }
-  - { name: Cambrian explosion of animals, kind: life, ago: 538800000 }
-  - { name: Plants spread onto land, kind: life, ago: 470000000 }
-  - { name: First dinosaurs, kind: life, ago: 230000000 }
-  - { name: Pangaea breaks apart, kind: earth, ago: 200000000 }
-  - { name: Dinosaurs (except birds) die out, kind: life, ago: 66000000 }
-  - { name: India meets Asia and the Himalaya begin to rise, kind: earth, ago: 50000000 }
-  - { name: Earliest humans (genus Homo), kind: people, ago: 2800000 }
   - { name: Homo sapiens appear, kind: people, ago: 300000 }
-  - { name: Peak of the last ice age, kind: earth, ago: 21000 }
-  - { name: The present warm epoch begins, kind: earth, ago: 11700 }
-  - { name: Oceans expected to boil away, kind: future, ahead: 1000000000, text: As the Sun brightens. }
+  - { name: Oceans expected to boil away, kind: future, ahead: 1000000000, text: Long-term solar brightening is expected eventually to make Earth uninhabitable; this is a broad estimate. }
 
   # --------------------------------------------------
-  # ANCIENT CIVILIZATIONS AND VEDIC PERIOD
+  # VEDIC LITERATURE, UPANISHADS AND PHILOSOPHY
   # --------------------------------------------------
-
-  - { name: Farming village at Mehrgarh, kind: history, bce: 7000 }
-  - { name: Early Indus Valley cultural period, kind: history, bce: 3300 }
-  - { name: Mature Indus Valley Civilization, kind: history, bce: 2600, text: Mature Harappan urban civilization flourishes approximately 2600-1900 BCE. }
-  - { name: Dholavira and Harappan urban centers flourish, kind: history, bce: 2500 }
-  - { name: Decline of mature Harappan urban centers, kind: history, bce: 1900 }
-  - { name: Rig Veda hymns composed, kind: history, bce: 1500, text: Approximate scholarly dating of early Rigvedic layers; traditional belief regards the Veda as beginningless. }
-  - { name: Later Vedic period, kind: history, bce: 1200, text: Development of later Vedic literature and ritual traditions, approximately 1200-800 BCE. }
-  - { name: Yajurveda and Samaveda traditions develop, kind: history, bce: 1000 }
-  - { name: Atharvaveda traditions develop, kind: history, bce: 1000 }
-  - { name: Brahmana texts develop, kind: history, bce: 1000 }
-  - { name: Aranyaka texts develop, kind: history, bce: 900 }
-  - { name: Early Upanishads, kind: history, bce: 700, text: Brihadaranyaka, Chandogya and other early philosophical texts. }
-  - { name: Yajnavalkya, kind: people, bce: 700, text: Traditional sage associated with the Brihadaranyaka Upanishad. }
-  - { name: Development of Vedanta philosophy, kind: history, bce: 600 }
-  - { name: Development of Samkhya philosophy, kind: history, bce: 600 }
-  - { name: Development of Yoga philosophy, kind: history, bce: 500 }
-
-  # --------------------------------------------------
-  # ITIHASA AND CLASSICAL SCRIPTURES
-  # --------------------------------------------------
-
-  - { name: Traditional beginning of Kali Yuga, kind: tradition, bce: 3102, text: Traditional epoch of Kali Yuga; distinct from the dating of epic compositions. }
-  - { name: Ramayana composition begins, kind: history, bce: 500, text: Scholarly estimate for early layers; the epic developed over several centuries. }
-  - { name: Mahabharata composition begins, kind: history, bce: 400, text: Scholarly estimate; the epic evolved over several centuries. }
-  - { name: Bhagavad Gita composition, kind: history, bce: 200, text: Approximate scholarly dating of the text within the Mahabharata. }
-  - { name: Manusmriti composition, kind: history, bce: 200, text: Approximate period of composition and development. }
-  - { name: Development of Nyaya philosophy, kind: history, bce: 200 }
-  - { name: Development of Vaisheshika philosophy, kind: history, bce: 200 }
-  - { name: Development of Mimamsa philosophy, kind: history, bce: 200 }
-  - { name: Patanjali and Yoga Sutras, kind: history, bce: 200, text: Traditional attribution; scholarly dating is debated and may extend into the early CE centuries. }
+  - { name: Rigveda composition, kind: history, bce: 1500, text: Approximate scholarly dating for early Rigvedic layers; Vedic tradition regards the Veda as apaurusheya, not authored by a human. }
+  - { name: Later Vedic literature develops, kind: history, bce: 1200, text: Approximate period for later Vedic layers, ritual schools and associated literature. }
+  - { name: Yajurveda and Samaveda traditions develop, kind: history, bce: 1000, text: Broad scholarly period; the Vedic shakhas developed over time. }
+  - { name: Atharvaveda traditions develop, kind: history, bce: 1000, text: Broad scholarly period; textual layers and transmission span generations. }
+  - { name: Brahmana and Aranyaka literature develops, kind: history, bce: 1000, text: Prose explanations of ritual and contemplative literature associated with forest settings. }
+  - { name: Early Upanishads, kind: history, bce: 700, text: Brihadaranyaka and Chandogya are among the earliest; dates and layers are approximate. }
+  - { name: Yajnavalkya, kind: people, bce: 700, text: Sage and teacher associated with the Brihadaranyaka Upanishad; historical dating is uncertain. }
+  - { name: Upanishadic inquiry and Vedanta foundations, kind: history, bce: 600, text: Teachings on Brahman, Atman, knowledge and liberation develop across multiple texts and generations. }
+  - { name: Samkhya and Yoga traditions develop, kind: history, bce: 500, text: Long-form philosophical traditions; later classical formulations are not all this early. }
+  - { name: Ramayana composition and development, kind: history, bce: 500, text: Approximate scholarly range for early layers; the epic developed over centuries. }
+  - { name: Mahabharata composition and development, kind: history, bce: 400, text: Approximate scholarly range; the text grew over many centuries. }
+  - { name: Bhagavad Gita composition, kind: history, bce: 200, text: Approximate scholarly dating of this section of the Mahabharata; traditional accounts place its teaching in Dvapara Yuga. }
+  - { name: Brahma Sutra tradition, kind: history, bce: 200, text: Traditionally attributed to Badarayana; date and textual history are debated. }
+  - { name: Nyaya, Vaisheshika and Mimamsa traditions develop, kind: history, bce: 200, text: Approximate period for early systematization; schools developed over time. }
+  - { name: Patanjali's Yoga Sutras, kind: history, ce: 200, text: Traditional attribution to Patanjali; scholarly dating is debated and may span the early centuries CE. }
+  - { name: Major Puranic traditions develop, kind: history, ce: 500, text: Puranas are layered works composed, transmitted and redacted over many centuries. }
+  - { name: Bhagavata Purana takes shape, kind: history, ce: 800, text: Approximate scholarly dating; proposed dates vary. }
 
   # --------------------------------------------------
-  # ANCIENT INDIAN KINGDOMS AND CLASSICAL PERIOD
+  # VEDANTA ACHARYAS AND SPIRITUAL LINEAGES
   # --------------------------------------------------
-
-  - { name: Mahajanapada period, kind: history, bce: 600 }
-  - { name: Life of Gautama Buddha, kind: history, bce: 480, text: Approximate traditional-historical chronology; dates are debated. }
-  - { name: Mahavira, kind: history, bce: 599, text: Traditional Jain chronology; academic dates are debated. }
-  - { name: Nanda dynasty, kind: history, bce: 345 }
-  - { name: Chandragupta Maurya establishes Maurya Empire, kind: history, bce: 322 }
-  - { name: Ashoka becomes emperor, kind: history, bce: 268 }
-  - { name: Ashoka's Buddhist missions, kind: history, bce: 250 }
-  - { name: Shunga dynasty, kind: history, bce: 185 }
-  - { name: Satavahana dynasty, kind: history, bce: 100 }
-  - { name: Early Puranic traditions develop, kind: history, ce: 200, text: Major Puranic compositions and traditions develop over many centuries. }
-  - { name: Gupta Empire begins, kind: history, ce: 320 }
-  - { name: Kalidasa, kind: people, ce: 400, text: Approximate period of the classical Sanskrit poet and dramatist. }
-  - { name: Aryabhata writes the Aryabhatiya, kind: history, ce: 499 }
-  - { name: Development of major Puranas, kind: history, ce: 500 }
-  - { name: Classical Hindu temple architecture flourishes, kind: history, ce: 500 }
-  - { name: Bhagavata Purana development, kind: history, ce: 800, text: Approximate period; scholarly dating remains debated. }
+  - { name: Adi Shankaracharya, kind: people, ce: 788, text: Commonly cited chronology is 788–820 CE; alternative scholarly and traditional matha chronologies exist. }
+  - { name: Advaita Vedanta becomes influential, kind: history, ce: 800, text: Shankara's commentaries and teaching lineage become foundational to later Advaita institutions; exact dates of individual events are uncertain. }
+  - { name: Sringeri Sharada Peetham traditional foundation, kind: tradition, ce: 800, text: Traditionally attributed to Adi Shankaracharya; exact foundation date is not securely established. }
+  - { name: Four Amnaya Mathas tradition, kind: tradition, ce: 800, text: Tradition associates Shankara with Sringeri, Puri, Dwarka and Jyotirmath; institutional histories and foundation dates differ. }
+  - { name: Abhinavagupta, kind: people, ce: 975, text: Major Kashmir Shaiva philosopher and theologian, active around the turn of the first millennium. }
+  - { name: Ramanujacharya, kind: people, ce: 1017, text: Traditional birth year; life commonly dated 1017–1137. Major teacher of Vishishtadvaita and Sri Vaishnavism. }
+  - { name: Vishishtadvaita Vedanta flourishes, kind: history, ce: 1100, text: Ramanuja's Sri Bhashya and institutional legacy shape Sri Vaishnava theology. }
+  - { name: Nimbarka and Dvaitadvaita tradition, kind: people, ce: 1150, text: Traditional dates vary; chronology and attribution remain debated. }
+  - { name: Madhvacharya, kind: people, ce: 1238, text: Commonly dated 1238–1317; systematizer of Dvaita Vedanta. }
+  - { name: Vedanta Desika, kind: people, ce: 1268, text: Major Sri Vaishnava theologian, poet and philosopher; commonly dated 1268–1369. }
+  - { name: Manavala Mamunigal, kind: people, ce: 1370, text: Major Thenkalai Sri Vaishnava acharya; commonly dated 1370–1443. }
+  - { name: Vallabhacharya, kind: people, ce: 1479, text: Founder and major teacher of the Pushtimarg tradition; associated with Shuddhadvaita Vedanta. }
+  - { name: Chaitanya Mahaprabhu, kind: people, ce: 1486, text: Bengali Vaishnava saint whose movement shaped Gaudiya Vaishnavism. }
+  - { name: Gaudiya Vaishnavism expands, kind: history, ce: 1500, text: Chaitanya's devotional movement and its theological lineages develop. }
 
   # --------------------------------------------------
-  # HINDU KINGDOMS, TEMPLES AND BHAKTI
+  # TAMIL BHAKTI, SRI VAISHNAVA AND SHAIVA TRADITIONS
   # --------------------------------------------------
-
-  - { name: Pallava dynasty, kind: history, ce: 275 }
-  - { name: Early Chalukya dynasty, kind: history, ce: 543 }
-  - { name: Alvar Bhakti movement, kind: history, ce: 600, text: Tamil Vaishnava saints flourish approximately 6th-9th centuries. }
-  - { name: Nayanmar Bhakti movement, kind: history, ce: 600, text: Tamil Shaiva saints flourish approximately 6th-9th centuries. }
-  - { name: Rashtrakuta dynasty, kind: history, ce: 753 }
-  - { name: Kailasa Temple at Ellora, kind: history, ce: 756, text: Construction associated with the Rashtrakuta king Krishna I. }
-  - { name: Adi Shankaracharya is born, kind: history, ce: 788, text: Commonly cited academic chronology; traditional matha chronologies differ. }
-  - { name: Advaita Vedanta systematization, kind: history, ce: 800 }
-  - { name: Kashmir Shaivism flourishes, kind: history, ce: 850 }
-  - { name: Chola Empire rises, kind: history, ce: 850 }
-  - { name: Abhinavagupta, kind: people, ce: 950, text: Major philosopher of Kashmir Shaivism. }
-  - { name: Brihadisvara temple completed at Thanjavur, kind: history, ce: 1010 }
-  - { name: Ramanujacharya is born, kind: history, ce: 1017 }
-  - { name: Vishishtadvaita Vedanta flourishes, kind: history, ce: 1050 }
-  - { name: Basavanna, kind: people, ce: 1105, text: Important figure in the Virashaiva and Lingayat traditions. }
-  - { name: Virashaiva Lingayat movement, kind: history, ce: 1150 }
-  - { name: Nimbarkacharya, kind: people, ce: 1150, text: Traditional dates vary; associated with Dvaitadvaita Vedanta. }
-  - { name: Varkari Bhakti movement flourishes, kind: history, ce: 1200 }
-  - { name: Sant Jnaneshwar, kind: people, ce: 1275 }
-  - { name: Madhvacharya is born, kind: history, ce: 1238 }
-  - { name: Sant Namdev, kind: people, ce: 1270 }
-  - { name: Vijayanagara Empire begins, kind: history, ce: 1336 }
-  - { name: Sant Kabir, kind: people, ce: 1398, text: Traditional birth date; historical dates are debated. }
-  - { name: Vallabhacharya is born, kind: history, ce: 1479 }
-  - { name: Chaitanya Mahaprabhu is born, kind: history, ce: 1486 }
-  - { name: Gaudiya Vaishnavism develops, kind: history, ce: 1500 }
-  - { name: Shuddhadvaita Vedanta develops, kind: history, ce: 1500 }
-  - { name: Eknath, kind: people, ce: 1533 }
-  - { name: Tulsidas is born, kind: people, ce: 1532 }
-  - { name: Ramcharitmanas composition, kind: history, ce: 1574 }
-  - { name: Tukaram, kind: people, ce: 1608 }
-  - { name: Samarth Ramdas, kind: people, ce: 1608 }
-
-  # --------------------------------------------------
-  # LATER KINGDOMS AND MODERN HISTORY
-  # --------------------------------------------------
-
-  - { name: Maratha Empire established, kind: history, ce: 1674 }
-  - { name: British East India Company gains Bengal, kind: history, ce: 1757 }
-  - { name: Raja Ram Mohan Roy is born, kind: people, ce: 1772 }
-  - { name: Brahmo Samaj founded, kind: history, ce: 1828 }
-  - { name: Swami Dayananda Saraswati is born, kind: people, ce: 1824 }
-  - { name: Ramakrishna Paramahamsa is born, kind: people, ce: 1836 }
-  - { name: Swami Vivekananda is born, kind: people, ce: 1863 }
-  - { name: Sri Aurobindo is born, kind: people, ce: 1872 }
-  - { name: Ramana Maharshi is born, kind: people, ce: 1879 }
-  - { name: Arya Samaj founded, kind: history, ce: 1875 }
-  - { name: Parliament of the World's Religions in Chicago, kind: history, ce: 1893, text: Swami Vivekananda presents Vedanta and Hindu philosophy to an international audience. }
-  - { name: Swami Sivananda is born, kind: people, ce: 1887 }
-  - { name: Anandamayi Ma is born, kind: people, ce: 1896 }
-  - { name: Ramakrishna Mission founded, kind: history, ce: 1897 }
-  - { name: Indian independence movement gains momentum, kind: history, ce: 1905 }
-  - { name: Sri Aurobindo establishes the Sri Aurobindo Ashram, kind: history, ce: 1926 }
-  - { name: India becomes independent, kind: history, date: '1947-08-15' }
-  - { name: The Constitution of India takes effect, kind: history, date: '1950-01-26' }
-  - { name: People walk on the Moon, kind: history, date: '1969-07-20' }
-  - { name: International Yoga Day established, kind: history, date: '2015-06-21' }
-
-
-  # --------------------------------------------------
-  # ADI SHANKARACHARYA: LIFE, TRAVELS AND ADVAITA
-  # --------------------------------------------------
-
-  - { name: Adi Shankaracharya born at Kalady, kind: tradition, ce: 788, text: Traditional birthplace on the banks of the Periyar river; commonly cited academic chronology is 788-820 CE, while traditional matha chronologies differ. }
-  - { name: Shankara takes Sannyasa at Kalady, kind: tradition, ce: 796, text: Traditional account describes his renunciation with his mother's permission following the crocodile incident. Exact year unknown. }
-  - { name: Shankara meets Govinda Bhagavatpada, kind: tradition, ce: 797, text: Traditional account places his initiation under Govinda Bhagavatpada near the Narmada river, often associated with Omkareshwar. }
-  - { name: Shankara travels to Kashi, kind: tradition, ce: 798, text: Traditional biographies describe his journey to Varanasi, where he studied, taught and composed philosophical works. Exact year unknown. }
-  - { name: Shankara and the Chandala encounter in Kashi, kind: tradition, ce: 798, text: Traditional account associated with the Manisha Panchakam and the Advaitic teaching that the same Atman exists in all beings. }
-  - { name: Shankara composes Brahma Sutra Bhashya, kind: history, ce: 800, text: Approximate scholarly period of his major commentary establishing the Advaita interpretation of Vedanta. }
-  - { name: Shankara writes commentaries on the principal Upanishads, kind: history, ce: 800, text: Commentaries on the Upanishads form a central part of his Vedantic legacy. }
-  - { name: Shankara writes Bhagavad Gita Bhashya, kind: history, ce: 800, text: Advaita interpretation of the Bhagavad Gita. }
-  - { name: Shankara visits Mandana Mishra, kind: tradition, ce: 800, text: Traditional account of the philosophical debate with Mandana Mishra and Ubhaya Bharati. }
-  - { name: Shankara establishes Sringeri Sharada Peetham, kind: tradition, ce: 800, text: Traditionally attributed to Adi Shankaracharya; exact foundation date is uncertain. }
-  - { name: Shankara establishes the four Amnaya Mathas, kind: tradition, ce: 800, text: Traditional association with Sringeri, Puri, Dwarka and Jyotirmath; historical details and foundation dates are debated. }
-  - { name: Shankara returns to Kalady and performs mother's last rites, kind: tradition, ce: 810, text: Traditional biography describes his return to fulfill his promise to his mother Aryamba. Exact year unknown. }
-  - { name: Shankara visits Kanchipuram, kind: tradition, ce: 810, text: Associated with the Kanchi tradition of his travels and establishment of the Kamakoti Peetham; historical chronology is disputed. }
-  - { name: Shankara attains Mahasamadhi, kind: tradition, ce: 820, text: Commonly cited chronology places his death at approximately age 32. Kedarnath is prominent in some traditions; Kanchipuram and Thrissur are associated with other accounts. }
-
-  # --------------------------------------------------
-  # KERALA: KALADY, PERUMBAVOOR AND SURROUNDING REGION
-  # --------------------------------------------------
-
-  - { name: Kalady becomes associated with Adi Shankaracharya, kind: tradition, ce: 788, text: Birthplace tradition associated with Shankara, his mother Aryamba and the Periyar river. }
-  - { name: Sreekrishna Swamy Temple at Kalady, kind: history, ce: 800, text: Traditionally associated with Shankara's family and believed to have been consecrated by him. Exact construction date unknown. }
-  - { name: Aryamba Samadhi at Kalady, kind: tradition, ce: 810, text: Traditional memorial associated with Shankara's mother and her cremation. }
-  - { name: Iringole Bhagavathy Temple near Perumbavoor, kind: tradition, ce: 800, text: Sacred forest shrine dedicated to Devi; local tradition associates the site with ancient origins. Precise historical foundation date unknown. }
-  - { name: Perumbavoor and Kalady become centers of Shankara pilgrimage, kind: history, ce: 1910, text: Sringeri Sharada Peetham establishes and consecrates the Kalady shrines in the modern period. }
-  - { name: Shankara Janmabhoomi Temple established at Kalady, kind: history, ce: 1910, text: Shrines dedicated to Shankara and Sharada consecrated on February 21, 1910 by the Sringeri Jagadguru. }
-  - { name: Shankara Keerthi Sthambha at Kalady, kind: history, ce: 1978, text: Modern memorial monument depicting the life and teachings of Adi Shankaracharya. Approximate date. }
-
-  # --------------------------------------------------
-  # CHIDAMBARAM AND THE SHAIVA TRADITION
-  # --------------------------------------------------
-
-  - { name: Early Chidambaram Nataraja worship, kind: tradition, ce: 600, text: Ancient Tillai Nataraja tradition; Appar and Sambandar sing of Shiva's cosmic dance in this period. }
-  - { name: Appar and Sambandar sing of Chidambaram, kind: history, ce: 650, text: Tevaram devotional tradition establishes Chidambaram as a major Shaiva sacred center. }
-  - { name: Chidambaram Nataraja Temple expanded under Cholas, kind: history, ce: 900, text: Early Chola structural development; later inscriptions document extensive royal patronage. }
-  - { name: Chidambaram Nataraja Temple inscription of Rajendra Chola I, kind: history, ce: 1036, text: ASI records inscriptions from the reign of Rajendra I at the temple. }
-  - { name: Chidambaram temple expansions under Kulottunga Chola I, kind: history, ce: 1100, text: Major additions, mandapas, shrines and temple infrastructure under Chola patronage. }
-  - { name: Chidambaram eastern gopuram expanded under Pandyas, kind: history, ce: 1250, text: Major late Chola and Pandya period architectural development. }
-  - { name: Chidambaram becomes a major center of Shaiva Siddhanta, kind: history, ce: 1200, text: Important center for Shaiva devotional literature, temple worship and philosophical traditions. }
-
-  # --------------------------------------------------
-  # THANJAVUR AND THE GREAT CHOLA TEMPLES
-  # --------------------------------------------------
-
-  - { name: Imperial Chola dynasty rises, kind: history, ce: 850, text: Expansion of Chola power in the Kaveri delta and surrounding Tamil regions. }
-  - { name: Thanjavur becomes the Chola imperial capital, kind: history, ce: 985, text: Rajaraja Chola I establishes Thanjavur as a major imperial center. }
-  - { name: Brihadisvara Temple construction begins at Thanjavur, kind: history, ce: 1003, text: Monumental Shiva temple commissioned by Rajaraja Chola I. }
-  - { name: Brihadisvara Temple consecrated at Thanjavur, kind: history, ce: 1010, text: Also known as Peruvudaiyar Kovil and Rajarajeswaram; a masterpiece of Chola architecture. }
-  - { name: Rajendra Chola I establishes Gangaikonda Cholapuram, kind: history, ce: 1023, text: New imperial capital commemorating northern military campaigns. }
-  - { name: Brihadisvara Temple at Gangaikonda Cholapuram completed, kind: history, ce: 1035, text: Monumental Shiva temple built by Rajendra Chola I. }
-  - { name: Airavatesvara Temple at Darasuram constructed, kind: history, ce: 1150, text: Great Living Chola Temple commissioned by Rajaraja Chola II during the 12th century. }
-  - { name: Chola bronze sculpture tradition flourishes, kind: history, ce: 1000, text: Major period of bronze casting, including iconic representations of Shiva Nataraja. }
-  - { name: Thanjavur Maratha kingdom established, kind: history, ce: 1674, text: Maratha rule introduces further patronage of temples, music and Sanskrit and Tamil scholarship. }
-
-  # --------------------------------------------------
-  # TRICHY, SRIRANGAM AND TIRUVANAIKAVAL
-  # --------------------------------------------------
-
-  - { name: Srirangam Ranganathaswamy Temple early inscriptions, kind: history, ce: 900, text: Early Chola period inscriptions document temple endowments and institutional activity. }
-  - { name: Nathamuni and the Nalayira Divya Prabandham tradition, kind: history, ce: 900, text: Traditional association with the recovery and organization of the Tamil Vaishnava hymns. }
-  - { name: Ramanujacharya at Srirangam, kind: history, ce: 1100, text: Srirangam becomes a major center of Sri Vaishnava theology and Vishishtadvaita. }
-  - { name: Jambukeswarar Temple at Tiruvanaikaval, kind: history, ce: 900, text: Major Chola-period structural temple representing the water element among the Pancha Bhoota Sthalams. The sacred site has older traditional origins. }
-  - { name: Srirangam temple receives Pandya royal patronage, kind: history, ce: 1250, text: Major expansions and endowments under the Pandya rulers. }
-  - { name: Rockfort Ucchi Pillayar Temple at Trichy, kind: history, ce: 600, text: Ancient rock-cut Pallava period religious architecture at Tiruchirappalli; later Ganesha shrine and fort complex developed over time. }
-  - { name: Samayapuram Mariamman Temple tradition, kind: history, ce: 1700, text: Major Devi worship center near Trichy; present temple's historical development is associated with later Nayak and regional patronage. }
-
-  # --------------------------------------------------
-  # SOUTHERN TAMIL NADU: VALLIYUR AND TIRUNELVELI
-  # --------------------------------------------------
-
-  - { name: Valliyur Subramanya Swamy Temple tradition, kind: tradition, ce: 1200, text: Ancient Murugan worship center associated with the southern Tamil Nadu hill and cave-shrine traditions; precise foundation date is uncertain. }
-  - { name: Tiruchendur Murugan Temple develops as a major pilgrimage center, kind: history, ce: 1200, text: Important coastal Arupadai Veedu shrine dedicated to Subramanya; its history spans multiple periods. }
-  - { name: Nellaiappar Temple at Tirunelveli receives major Pandya patronage, kind: history, ce: 1200, text: Major Shaiva temple complex with earlier traditions and substantial medieval development. }
-
-  # --------------------------------------------------
-  # KERALA-TAMIL REGION: THIRUVATTAR AND TRIVANDRUM
-  # --------------------------------------------------
-
-  - { name: Thiruvattar Adikesava Perumal Temple, kind: history, ce: 800, text: Ancient Vaishnava shrine and Divya Desam; early structural history is uncertain. }
-  - { name: Rajendra Chola I inscription at Thiruvattar, kind: history, ce: 1035, text: Inscriptional evidence records the deity of Thiruvattar during the Chola period. }
-  - { name: Thiruvattar Ottakkal Mandapam constructed, kind: history, ce: 1603, text: Single-stone mandapa associated with Venad ruler Veera Ravi Varma Kulasekhara. }
-  - { name: Padmanabhaswamy Temple early historical records, kind: history, ce: 1200, text: The temple's origin is uncertain; inscriptions and administrative records document its medieval institutional history. }
-  - { name: Nammalvar's hymns to Padmanabhaswamy, kind: history, ce: 900, text: Padmanabha is praised in the Tamil Vaishnava Divya Prabandham tradition. }
-  - { name: Travancore royal patronage of Padmanabhaswamy Temple, kind: history, ce: 1700, text: Major expansion and royal support during the Travancore period. }
-  - { name: Anizham Thirunal Marthanda Varma dedicates Travancore to Padmanabha, kind: history, ce: 1750, text: Thrippadidanam; the kingdom is dedicated to Sri Padmanabhaswamy and the ruler assumes the role of Padmanabha Dasa. }
-  - { name: Padmanabhaswamy Temple reconstruction, kind: history, ce: 1733, text: Major reconstruction and expansion under Marthanda Varma; the present temple complex reflects multiple periods. }
-
-  # --------------------------------------------------
-  # KANCHIPURAM AND OTHER IMPORTANT VEDANTA CENTERS
-  # --------------------------------------------------
-
-  - { name: Kanchipuram Ekambareswarar Temple early development, kind: history, ce: 600, text: Pallava-period origins and later Chola and Vijayanagara expansions; Pancha Bhoota Sthalam representing Earth. }
-  - { name: Kanchipuram Kamakshi Amman Temple tradition, kind: tradition, ce: 800, text: Major Shakta center traditionally associated with Adi Shankaracharya and the Sri Chakra. Exact early foundation date uncertain. }
-  - { name: Kanchi Kamakoti Peetham tradition, kind: tradition, ce: 482, text: Traditional institutional chronology associates its foundation with Adi Shankaracharya; this predates the commonly cited academic chronology and is disputed. }
-  - { name: Kanchipuram Varadaraja Perumal Temple develops, kind: history, ce: 1000, text: Major Vaishnava Divya Desam with substantial Chola and Vijayanagara period patronage. }
-  - { name: Thiruvannamalai Arunachaleswarar Temple expands, kind: history, ce: 1000, text: Major Shaiva center and Pancha Bhoota Sthalam representing Fire; substantial Chola and later Vijayanagara development. }
-  - { name: Tiruvanaikkaval and Chidambaram become major Shaiva pilgrimage centers, kind: history, ce: 1000, text: Growth of temple institutions and devotional traditions across the Tamil region. }
+  - { name: Alvar devotional tradition, kind: history, ce: 700, text: Tamil Vaishnava poet-saints are traditionally placed across a broad early-medieval period, approximately 6th–9th centuries. }
+  - { name: Nayanmar devotional tradition, kind: history, ce: 700, text: Tamil Shaiva poet-saints, including Appar, Sambandar and Sundarar, flourish approximately 6th–9th centuries. }
+  - { name: Nathamuni and the Divya Prabandham tradition, kind: people, ce: 900, text: Traditionally credited with recovering and organizing the Alvar hymns; exact biographical details are uncertain. }
+  - { name: Tamil Shaiva Siddhanta develops, kind: history, ce: 1200, text: Theological, devotional and institutional traditions develop over several centuries. }
+  - { name: Basavanna, kind: people, ce: 1105, text: Major 12th-century figure in the Virashaiva and Lingayat traditions. }
+  - { name: Jnaneshwar, kind: people, ce: 1275, text: Marathi Bhakti poet and teacher; commonly dated 1275–1296. }
+  - { name: Namdev, kind: people, ce: 1270, text: Marathi Varkari saint and devotional poet; dates are approximate. }
+  - { name: Kabir, kind: people, ce: 1440, text: North Indian Bhakti poet; birth and death dates are disputed. }
+  - { name: Eknath, kind: people, ce: 1533, text: Marathi Bhakti saint and poet. }
+  - { name: Tulsidas, kind: people, ce: 1532, text: Author of the Ramcharitmanas; dates are approximate. }
