@@ -11,6 +11,7 @@
   import CosmosTab from './lib/views/CosmosTab.svelte';
   import Profile from './lib/views/Profile.svelte';
   import Poster from './lib/views/Poster.svelte';
+  import Paths from './lib/views/Paths.svelte';
 
   const DEFAULT_PLACE: Place = { name: 'Chennai, Tamil Nadu, India', lat: 13.0878, lon: 80.2785, elevation: 0, timeZone: 'Asia/Kolkata' };
   const TABS = [['calendar', 'Calendar'], ['jatakam', 'Jatakam'], ['cosmos', 'Cosmos'], ['ask', 'Ask']] as const;
@@ -93,7 +94,7 @@
   </nav>
 </header>
 
-<main class="mx-auto space-y-3 px-3 py-3 pb-20 sm:pb-6 {tab === 'calendar' || tab === 'tree' || tab === 'paths' ? 'max-w-6xl' : 'max-w-2xl'}">
+<main class="mx-auto space-y-3 px-3 py-3 pb-20 sm:pb-6 {tab === 'paths' ? 'max-w-screen-2xl' : tab === 'calendar' || tab === 'tree' ? 'max-w-6xl' : 'max-w-2xl'}">
   {#if storageError}<p class="card text-vermilion">Storage problem: {storageError} Nothing you enter may be kept.</p>{/if}
   {#if ready}
     {#if changingPlace}
@@ -113,9 +114,7 @@
           <Poster art={TREE} title="Sanātana Dharma literature" name="Tree of Sanātana Dharma literature" printable fitWidth />
         {/await}
       {:else if tab === 'paths'}
-        {#await import('./lib/art') then { PATHS }}
-          <Poster art={PATHS} title="Paths of Sanātana Dharma" name="Route map of the paths of Sanātana Dharma" printable />
-        {/await}
+      <Paths />
       {:else}<Calendar {place} {today} onplace={changePlace} />{/if}
     {/key}
   {/if}

@@ -3,7 +3,6 @@
  * styles, links to public sources) exported from a design tool, with the size it
  * was drawn at. Fonts for them are in `public/fonts/`.
  */
-import paths from './paths.html?raw';
 import tree from './tree.html?raw';
 
 /** An HTML artboard: its markup, drawn size in CSS pixels, and how it prints. */
@@ -22,6 +21,3 @@ export interface Art {
 
 /** The tree of Sanātana Dharma literature, with its page break between the Smṛti and Vedāṅga sections. */
 export const TREE: Art = { html: tree, w: 1600, h: 3310, splitAt: 1907 };
-
-/** The route map of the paths of Sanātana Dharma. */
-export const PATHS: Art = { html: paths, w: 2816, h: 2060, landscape: true };
