@@ -18,7 +18,7 @@
   /** The page named by the address; the calendar when it names none. */
   const routed = () => {
     const name = location.hash.slice(2);
-    return ['jatakam', 'cosmos', 'timeline', 'ask', 'profile', 'poster', 'tree'].includes(name) ? name : 'calendar';
+    return ['jatakam', 'cosmos', 'timeline', 'ask', 'profile', 'poster', 'tree', 'paths'].includes(name) ? name : 'calendar';
   };
 
   let tab = $state(routed());
@@ -93,7 +93,7 @@
   </nav>
 </header>
 
-<main class="mx-auto space-y-3 px-3 py-3 pb-20 sm:pb-6 {tab === 'calendar' ? 'max-w-6xl' : 'max-w-2xl'}">
+<main class="mx-auto space-y-3 px-3 py-3 pb-20 sm:pb-6 {tab === 'calendar' || tab === 'tree' || tab === 'paths' ? 'max-w-6xl' : 'max-w-2xl'}">
   {#if storageError}<p class="card text-vermilion">Storage problem: {storageError} Nothing you enter may be kept.</p>{/if}
   {#if ready}
     {#if changingPlace}
@@ -108,7 +108,14 @@
       {:else if tab === 'ask'}<Ask {place} {today} />
       {:else if tab === 'profile'}<Profile />
       {:else if tab === 'poster'}<Poster file="kala-chakra-poster.png" title="Kāla Chakra" name="Kāla Chakra poster" />
-      {:else if tab === 'tree'}<Poster file="sanatana-dharma-tree.png" title="Sanātana Dharma literature" name="Tree of Sanātana Dharma literature" printable printSplit={0.579} fitWidth />
+      {:else if tab === 'tree'}
+        {#await import('./lib/art') then { TREE }}
+          <Poster art={TREE} title="Sanātana Dharma literature" name="Tree of Sanātana Dharma literature" printable fitWidth />
+        {/await}
+      {:else if tab === 'paths'}
+        {#await import('./lib/art') then { PATHS }}
+          <Poster art={PATHS} title="Paths of Sanātana Dharma" name="Route map of the paths of Sanātana Dharma" printable />
+        {/await}
       {:else}<Calendar {place} {today} onplace={changePlace} />{/if}
     {/key}
   {/if}

@@ -33,5 +33,6 @@
   <button type="button" class="menu-item border-t border-line" onclick={() => choose(onplace)}><span>City</span><span class="hint">{placeName}</span></button>
   <a class="menu-item" href="#/poster" onclick={() => choose()}>Kāla Chakra poster</a>
   <a class="menu-item" href="#/tree" onclick={() => choose()}>Sanātana Dharma literature tree</a>
+  <a class="menu-item" href="#/paths" onclick={() => choose()}>Paths of Sanātana Dharma</a>
   <a class="menu-item" href="https://claritypath.us">claritypath.us</a>
 </div>
