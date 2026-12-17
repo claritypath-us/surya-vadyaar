@@ -18,7 +18,7 @@
   /** The page named by the address; the calendar when it names none. */
   const routed = () => {
     const name = location.hash.slice(2);
-    return ['jatakam', 'cosmos', 'timeline', 'ask', 'profile', 'poster'].includes(name) ? name : 'calendar';
+    return ['jatakam', 'cosmos', 'timeline', 'ask', 'profile', 'poster', 'tree'].includes(name) ? name : 'calendar';
   };
 
   let tab = $state(routed());
@@ -107,7 +107,8 @@
       {:else if tab === 'cosmos' || tab === 'timeline'}<CosmosTab view={tab} {place} {today} />
       {:else if tab === 'ask'}<Ask {place} {today} />
       {:else if tab === 'profile'}<Profile />
-      {:else if tab === 'poster'}<Poster />
+      {:else if tab === 'poster'}<Poster file="kala-chakra-poster.png" title="Kāla Chakra" name="Kāla Chakra poster" />
+      {:else if tab === 'tree'}<Poster file="vedic-tree.jpg" title="Vedic literature" name="Tree of Vedic literature and philosophy" printable />
       {:else}<Calendar {place} {today} onplace={changePlace} />{/if}
     {/key}
   {/if}

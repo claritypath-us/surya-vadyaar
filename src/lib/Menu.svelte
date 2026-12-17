@@ -32,5 +32,6 @@
   <a class="menu-item" href="#/profile" onclick={() => choose()}>{session.profile ? 'Manage, import or export' : 'New or imported profile'}</a>
   <button type="button" class="menu-item border-t border-line" onclick={() => choose(onplace)}><span>City</span><span class="hint">{placeName}</span></button>
   <a class="menu-item" href="#/poster" onclick={() => choose()}>Kāla Chakra poster</a>
+  <a class="menu-item" href="#/tree" onclick={() => choose()}>Vedic literature tree</a>
   <a class="menu-item" href="https://claritypath.us">claritypath.us</a>
 </div>

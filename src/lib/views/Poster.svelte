@@ -1,12 +1,17 @@
 <script lang="ts">
   /**
-   * Kāla Chakra poster viewer: view only, with zoom and pan.
+   * Poster viewer with zoom, pan and tilt (left/right and up/down).
    * Wheel or pinch zooms about the pointer, drag pans, double-tap toggles
    * fit and 2.5× zoom, +/−/arrow keys work from the keyboard. The image has no
    * save control and its context menu and drag are off; a browser can still
    * reach anything it displays, so this discourages copying but cannot prevent it.
+   * With `printable`, a Print button prints the whole image on one portrait page.
+   *
+   * `file` is the image's name in `public/brand/`, `title` the heading and
+   * `name` what messages and screen readers call it.
    */
-  const SRC = `${import.meta.env.BASE_URL}brand/kala-chakra-poster.png`;
+  let { file, title, name, printable = false }: { file: string; title: string; name: string; printable?: boolean } = $props();
+  const src = $derived(`${import.meta.env.BASE_URL}brand/${file}`);
   const MAX_SCALE = 8;
 
   let box = $state<HTMLDivElement>();
@@ -53,6 +58,9 @@
     const r = box!.getBoundingClientRect();
     return [e.clientX - r.left, e.clientY - r.top] as const;
   };
+
+  /** Move the view by (dx, dy) viewer pixels; positive values reveal what is left or above. */
+  const shift = (dx: number, dy: number) => ([x, y] = clamp(x + dx, y + dy, scale));
 
   function onload(e: Event) {
     const img = e.currentTarget as HTMLImageElement;
@@ -108,12 +116,14 @@
 
   function key(e: KeyboardEvent) {
     const pan = 60;
+    // Leave browser shortcuts such as Ctrl+P and Ctrl+plus alone.
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     const moves: Record<string, () => void> = {
       '+': () => step(1.4), '=': () => step(1.4), '-': () => step(1 / 1.4), '0': reset,
-      ArrowLeft: () => ([x, y] = clamp(x + pan, y, scale)),
-      ArrowRight: () => ([x, y] = clamp(x - pan, y, scale)),
-      ArrowUp: () => ([x, y] = clamp(x, y + pan, scale)),
-      ArrowDown: () => ([x, y] = clamp(x, y - pan, scale)),
+      ArrowLeft: () => shift(pan, 0),
+      ArrowRight: () => shift(-pan, 0),
+      ArrowUp: () => shift(0, pan),
+      ArrowDown: () => shift(0, -pan),
     };
     const act = moves[e.key];
     if (act) {
@@ -125,13 +135,20 @@
 
 <svelte:window onresize={reset} />
 
-<section class="no-print space-y-2" aria-label="Kāla Chakra poster">
+<section class="no-print space-y-2" aria-label={name}>
   <div class="flex flex-wrap items-center gap-2">
-    <h1 class="mr-auto text-lg font-bold text-maroon">Kāla Chakra</h1>
+    <h1 class="mr-auto text-lg font-bold text-maroon">{title}</h1>
     <button type="button" class="btn-quiet" onclick={() => step(1 / 1.4)} aria-label="Zoom out">−</button>
     <output class="min-w-12 text-center text-sm" aria-live="polite">{zoomPercent}%</output>
     <button type="button" class="btn-quiet" onclick={() => step(1.4)} aria-label="Zoom in">+</button>
     <button type="button" class="btn-quiet" onclick={reset}>Fit</button>
+    {#if printable}<button type="button" class="btn-quiet" onclick={() => window.print()} disabled={!natural.w}>Print</button>{/if}
+  </div>
+  <div class="flex justify-center gap-2" role="group" aria-label="Pan and tilt">
+    <button type="button" class="btn-quiet" onclick={() => shift(120, 0)} aria-label="Pan left">←</button>
+    <button type="button" class="btn-quiet" onclick={() => shift(0, 120)} aria-label="Tilt up">↑</button>
+    <button type="button" class="btn-quiet" onclick={() => shift(0, -120)} aria-label="Tilt down">↓</button>
+    <button type="button" class="btn-quiet" onclick={() => shift(-120, 0)} aria-label="Pan right">→</button>
   </div>
 
   <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
@@ -139,7 +156,7 @@
     bind:this={box}
     class="poster"
     role="img"
-    aria-label="Kāla Chakra poster. Use plus and minus to zoom and the arrow keys to move."
+    aria-label="{name}. Use plus and minus to zoom and the arrow keys to move."
     tabindex="0"
     onwheel={wheel}
     onpointerdown={down}
@@ -150,10 +167,10 @@
     oncontextmenu={(e) => e.preventDefault()}
   >
     {#if failed}
-      <p class="m-4 text-vermilion">The poster could not be loaded. Check your connection and try again.</p>
+      <p class="m-4 text-vermilion">{name} could not be loaded. Check your connection and try again.</p>
     {:else}
       <img
-        src={SRC}
+        {src}
         alt=""
         draggable="false"
         {onload}
@@ -167,10 +184,21 @@
   <p class="text-center text-xs text-ink/70">Pinch or scroll to zoom · drag to move · double-tap to zoom in or out</p>
 </section>
 
+{#if printable}<img class="print-only sheet" {src} alt={name} />{/if}
+
 <style>
+  @media print {
+    @page poster { size: portrait; margin: 8mm; }
+    .sheet {
+      page: poster;
+      width: 100%;
+      height: 96vh;
+      object-fit: contain;
+    }
+  }
   .poster {
     position: relative;
-    height: calc(100dvh - 15rem);
+    height: calc(100dvh - 18rem);
     min-height: 22rem;
     overflow: hidden;
     border: 1px solid var(--color-line);
