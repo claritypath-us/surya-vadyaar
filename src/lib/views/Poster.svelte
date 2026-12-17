@@ -5,12 +5,18 @@
    * fit and 2.5× zoom, +/−/arrow keys work from the keyboard. The image has no
    * save control and its context menu and drag are off; a browser can still
    * reach anything it displays, so this discourages copying but cannot prevent it.
-   * With `printable`, a Print button prints the whole image on one portrait page.
+   * With `printable`, a Print button prints the whole image across portrait
+   * pages: `printSplit` (0 to 1) is the fraction of the height where the page
+   * break falls, chosen at a gap in the artwork; 0 prints one page. With
+   * `fitWidth` a tall image opens as wide as the viewer, so its text is
+   * readable; Fit still shows all of it.
    *
    * `file` is the image's name in `public/brand/`, `title` the heading and
    * `name` what messages and screen readers call it.
    */
-  let { file, title, name, printable = false }: { file: string; title: string; name: string; printable?: boolean } = $props();
+  let { file, title, name, printable = false, printSplit = 0, fitWidth = false }: {
+    file: string; title: string; name: string; printable?: boolean; printSplit?: number; fitWidth?: boolean;
+  } = $props();
   const src = $derived(`${import.meta.env.BASE_URL}brand/${file}`);
   const MAX_SCALE = 8;
 
@@ -26,6 +32,8 @@
   let moved = false;
   let lastTap = 0;
 
+  /** Print pages as [from, to] fractions of the image height. */
+  const pages = $derived<[number, number][]>(printSplit > 0 && printSplit < 1 ? [[0, printSplit], [printSplit, 1]] : [[0, 1]]);
   const zoomPercent = $derived(Math.round((scale / (fit || 1)) * 100));
 
   /** Keep the image from being lost off-screen: it must always cover or be centred. */
@@ -41,6 +49,14 @@
     if (!box || !natural.w) return;
     fit = Math.min(box.clientWidth / natural.w, box.clientHeight / natural.h);
     scale = fit;
+    [x, y] = clamp(0, 0, scale);
+  }
+
+  /** The opening view: the whole poster, or its full width from the top when `fitWidth`. */
+  function start() {
+    reset();
+    if (!fitWidth || !box) return;
+    scale = box.clientWidth / natural.w;
     [x, y] = clamp(0, 0, scale);
   }
 
@@ -65,7 +81,7 @@
   function onload(e: Event) {
     const img = e.currentTarget as HTMLImageElement;
     natural = { w: img.naturalWidth, h: img.naturalHeight };
-    reset();
+    start();
   }
 
   function wheel(e: WheelEvent) {
@@ -133,7 +149,7 @@
   }
 </script>
 
-<svelte:window onresize={reset} />
+<svelte:window onresize={start} />
 
 <section class="no-print space-y-2" aria-label={name}>
   <div class="flex flex-wrap items-center gap-2">
@@ -184,7 +200,19 @@
   <p class="text-center text-xs text-ink/70">Pinch or scroll to zoom · drag to move · double-tap to zoom in or out</p>
 </section>
 
-{#if printable}<img class="print-only sheet" {src} alt={name} />{/if}
+{#if printable && natural.w}
+  {#each pages as [from, to], i}
+    <div
+      class="print-only sheet"
+      role="img"
+      aria-label="{name}, page {i + 1}"
+      style:aspect-ratio="{natural.w} / {(to - from) * natural.h}"
+      style:background-image="url({src})"
+      style:background-size="100% auto"
+      style:background-position="0 {to === 1 && from === 0 ? 0 : (from / (1 - (to - from))) * 100}%"
+    ></div>
+  {/each}
+{/if}
 
 <style>
   @media print {
@@ -192,9 +220,12 @@
     .sheet {
       page: poster;
       width: 100%;
-      height: 96vh;
-      object-fit: contain;
+      max-height: 100%;
+      background-repeat: no-repeat;
+      break-after: page;
+      break-inside: avoid;
     }
+    .sheet:last-child { break-after: auto; }
   }
   .poster {
     position: relative;

@@ -108,7 +108,7 @@
       {:else if tab === 'ask'}<Ask {place} {today} />
       {:else if tab === 'profile'}<Profile />
       {:else if tab === 'poster'}<Poster file="kala-chakra-poster.png" title="Kāla Chakra" name="Kāla Chakra poster" />
-      {:else if tab === 'tree'}<Poster file="vedic-tree.jpg" title="Vedic literature" name="Tree of Vedic literature and philosophy" printable />
+      {:else if tab === 'tree'}<Poster file="sanatana-dharma-tree.png" title="Sanātana Dharma literature" name="Tree of Sanātana Dharma literature" printable printSplit={0.579} fitWidth />
       {:else}<Calendar {place} {today} onplace={changePlace} />{/if}
     {/key}
   {/if}
