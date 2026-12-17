@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kāla Chakra — the Vedic wheel of time</title>
+<meta name="description" content="An interactive Vedic cosmic calendar: navagrahas, nāzhigai, tithis, nakṣatras, rāśis, Tamil months, ṛtus, the 60-year cycle, yugas, manvantaras and the life of Brahmā, around Brahman.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="fonts/kala-fonts.css">
+<style>
+:root{
+  --saf-d:#B5541A; --saf:#E08A3C; --saf-l:#F6D9B8; --saf-p:#FCEFE0;
+  --grn-d:#3E6A38; --grn:#7FA56E; --grn-l:#DCE8D2; --grn-p:#EEF4E8;
+  --ink:#2E2E2E; --mute:#5F5F5F; --line:#E7E5E0; --paper:#FFFFFF; --kum:#8A2E25;
+  --serif:'Cormorant Garamond', Georgia, serif; --sans:'Inter', system-ui, sans-serif;
+  --ta:'Noto Serif Tamil', serif; --dv:'Noto Serif Devanagari', serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--saf-d)} a:hover{color:var(--kum)}
+.ta{font-family:var(--ta)} .dv{font-family:var(--dv)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:0 16px}
+
+/* header */
+header.top{text-align:center;padding:20px 16px 8px;border-bottom:1px solid var(--saf-l)}
+.top .script{font-family:var(--dv);color:var(--saf-d);font-size:15px;letter-spacing:.5px}
+.top .script .ta{font-size:14px}
+.top h1{font-family:var(--serif);font-weight:600;font-size:44px;line-height:1;margin:6px 0 4px}
+.top p{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--mute);margin:0}
+
+/* today strip */
+.today{margin:14px 0 0;padding:10px 12px;border:1px solid var(--saf-l);background:var(--saf-p);border-radius:10px;font-size:14px}
+.today b{font-weight:600}
+.today .lbl{font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--saf-d);display:block;margin-bottom:2px}
+.today .chips{display:flex;flex-wrap:wrap;gap:6px 10px}
+.today .note{display:block;margin-top:4px;font-size:12px;color:var(--mute)}
+
+/* wheel */
+.wheel-box{position:relative;margin:12px 0 0}
+#wheel{display:block;width:100%;height:auto;aspect-ratio:1/1;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:default}
+#wheel.zoomed{touch-action:none;cursor:grab}
+#wheel text{pointer-events:none}
+#wheel .seg{cursor:pointer;transition:opacity .15s}
+#wheel .seg:hover{filter:brightness(.96)}
+#wheel.focus .ring{opacity:.28}
+#wheel.focus .ring.on{opacity:1}
+#wheel .sel{fill:none;stroke:var(--kum);stroke-width:3;pointer-events:none}
+#wheel .now{fill:none;stroke:var(--kum);stroke-width:2.2;stroke-dasharray:5 3;pointer-events:none}
+.zoom{position:absolute;right:4px;bottom:4px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:50%;border:1px solid var(--saf-l);background:rgba(255,255,255,.94);font-size:22px;line-height:1;color:var(--saf-d);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.zoom button:focus-visible,.chip:focus-visible,.row:focus-visible,.term:focus-visible{outline:2px solid var(--saf-d);outline-offset:2px}
+.hint{font-size:12.5px;color:var(--mute);text-align:center;margin:6px 0 0}
+
+/* ring explorer */
+h2{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.15;margin:28px 0 8px}
+.chips-row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.chip{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px 6px 6px;border-radius:22px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px;white-space:nowrap}
+.chip .n{width:24px;height:24px;border-radius:50%;background:var(--saf-d);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.chip[aria-pressed="true"]{background:var(--saf-p);border-color:var(--saf)}
+.ring-intro{font-size:14.5px;color:var(--mute);margin:2px 0 10px}
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 4px;min-height:48px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer}
+.row:hover{background:var(--saf-p)}
+.row.is-now{background:#FBF3EA;box-shadow:inset 3px 0 0 var(--kum)}
+.row .i{font-size:12px;color:var(--mute);text-align:right}
+.row .m{min-width:0}
+.row .m .ta{font-weight:700;font-size:15px}
+.row .m .en{font-size:13.5px;color:var(--mute)}
+.row .r{font-size:12.5px;color:var(--mute);text-align:right;max-width:42vw}
+.row .badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.8px;color:#fff;background:var(--kum);border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;border:1px solid rgba(0,0,0,.18)}
+
+/* term buttons */
+.term{border:0;background:none;padding:0;color:var(--saf-d);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer;font:inherit}
+.term:hover{color:var(--kum)}
+
+/* text panels */
+.sankalpa{margin:30px 0 0;padding:16px;background:var(--saf-p);border:1px solid var(--saf-l);border-radius:10px;text-align:center}
+.sankalpa .k{font-size:11px;font-weight:700;letter-spacing:1.6px;color:var(--saf-d)}
+.sankalpa .dv{font-size:19px;line-height:1.7;margin:6px 0}
+.sankalpa .iast{font-size:13.5px;color:var(--mute);font-style:italic;margin:0 0 6px}
+.sankalpa .en{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink);margin:0}
+.panels{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.ladder div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.ladder div span:last-child{color:var(--mute);text-align:right}
+.ladder b{font-weight:600}
+.graha-list div{display:grid;grid-template-columns:16px 92px 90px minmax(0,1fr);gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.graha-list .d{color:var(--mute);font-size:13.5px}
+.prose p{margin:0 0 10px;font-size:15.5px}
+.sources ol{padding-left:22px;margin:0;font-size:14.5px}
+.sources li{margin:0 0 8px}
+.sources .w{color:var(--mute);font-size:13px}
+footer{margin:36px 0 0;padding:18px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--saf-l);font-size:12.5px;color:var(--mute);text-align:center}
+
+/* detail sheet: bottom sheet on phones */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:62vh;overflow:auto;background:#fff;border-top:2px solid var(--saf);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.14);padding:10px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .22s ease;visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 8px}
+.sheet .close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--mute);cursor:pointer}
+.sheet .kicker{font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--saf-d);text-transform:uppercase;padding-right:40px}
+.sheet h3{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.1;margin:4px 40px 2px 0}
+.sheet .names{font-size:15px;color:var(--mute);margin:0 0 8px}
+.sheet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:8px 0 10px;font-size:14.5px}
+.sheet dt{color:var(--mute)} .sheet dd{margin:0}
+.sheet .def{font-size:15px;margin:6px 0 10px}
+.sheet .src{font-size:13.5px;border-top:1px solid var(--line);padding-top:8px}
+.sheet .src b{display:block;font-size:11px;letter-spacing:1.3px;color:var(--mute);margin-bottom:2px}
+.sheet .src a{display:block;padding:4px 0}
+
+/* tablets */
+@media (min-width:640px){
+  .top h1{font-size:60px}
+  .panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px}
+  .panels .prose{grid-column:1 / -1}
+  .sheet{left:auto;right:20px;bottom:20px;width:420px;border-radius:14px;border:1px solid var(--saf-l);border-top:3px solid var(--saf);max-height:min(76vh,720px)}
+  .sheet .grab{display:none}
+}
+/* desktop: wheel left (sticky), reading column right */
+@media (min-width:1024px){
+  .wrap{padding:0 32px}
+  .top h1{font-size:76px}
+  .layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(380px,.85fr);gap:40px;align-items:start}
+  .stage{position:sticky;top:12px}
+  #wheel{width:min(100%, max(520px, calc(100vh - 215px)));margin:0 auto}
+  .today{font-size:13.5px}
+  .panels{grid-template-columns:minmax(0,1fr)}
+  .panels .prose{grid-column:auto}
+  h2:first-child{margin-top:16px}
+}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+
+/* print: one clean page of wheel, then reference pages */
+@media print{
+  @page{size:A3 portrait;margin:12mm}
+  body{font-size:11pt}
+  .zoom,.hint,.chips-row,.sheet,.ring-intro,.today .note{display:none !important}
+  .layout{display:block}
+  .stage{position:static}
+  #wheel{width:100%;max-height:none}
+  .term{color:inherit;text-decoration:none}
+  .explorer{display:none}
+  .sankalpa,.panels,.sources{break-inside:avoid}
+  .sources a::after{content:" — " attr(href);font-size:9pt;color:#555;word-break:break-all}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="script">॥ कालचक्रम् ॥ &nbsp;<span class="ta">காலச் சக்கரம்</span></div>
+  <h1>Kāla Chakra</h1>
+  <p>The Vedic wheel of time — from a single breath to the life of Brahmā</p>
+</header>
+
+<div class="wrap">
+<div class="layout">
+  <section class="stage" aria-label="The wheel">
+    <div class="today" id="today" aria-live="polite"></div>
+    <div class="wheel-box">
+      <svg id="wheel" viewBox="-750 -750 1500 1500" role="img" aria-label="Kāla Chakra: twelve concentric rings of Vedic time around Brahman. Tap a ring segment for details; the lists below hold the same information."></svg>
+      <div class="zoom">
+        <button type="button" id="zin" aria-label="Zoom in">+</button>
+        <button type="button" id="zout" aria-label="Zoom out">−</button>
+        <button type="button" id="zreset" aria-label="Reset zoom" style="font-size:15px">⟲</button>
+      </div>
+    </div>
+    <p class="hint">Tap any segment for details · pinch or use + to zoom, drag to move</p>
+  </section>
+
+  <main>
+    <section class="explorer" aria-labelledby="h-rings">
+      <h2 id="h-rings">The rings, from the centre</h2>
+      <div class="chips-row" id="chips" role="toolbar" aria-label="Choose a ring"></div>
+      <p class="ring-intro" id="ring-intro"></p>
+      <div class="list" id="list"></div>
+    </section>
+
+    <section class="sankalpa" aria-labelledby="h-sank">
+      <div class="k" id="h-sank">SAṄKALPAM — WHERE WE STAND IN TIME</div>
+      <p class="dv">अद्य ब्रह्मणः द्वितीयपरार्धे श्वेतवराहकल्पे वैवस्वतमन्वन्तरे अष्टाविंशतितमे कलियुगे प्रथमे पादे जम्बूद्वीपे भारतवर्षे भरतखण्डे …</p>
+      <p class="iast">adya brahmaṇaḥ dvitīya-parārdhe śveta-varāha-kalpe vaivasvata-manvantare aṣṭāviṁśatitame kali-yuge prathame pāde jambū-dvīpe bhārata-varṣe bharata-khaṇḍe …</p>
+      <p class="en">“Today — in the <button class="term" data-g="parardha">second half of Brahmā’s life</button>, in the <button class="term" data-g="kalpa">Śveta-Varāha Kalpa</button>, in the <button class="term" data-g="manvantara">Manvantara of Vaivasvata</button>, in the first quarter of the <button class="term" data-g="kali">Kali Yuga</button> of the 28th <button class="term" data-g="mahayuga">Mahāyuga</button> …”</p>
+    </section>
+
+    <div class="panels">
+      <section class="ladder" aria-labelledby="h-kala">
+        <h2 id="h-kala" style="color:var(--saf-d)">Kāla-māna · the measure of time</h2>
+        <div><b>1 <button class="term" data-g="prana">Prāṇa</button> (asu)</b><span>one breath · 4 seconds</span></div>
+        <div><b>6 Prāṇa = 1 <button class="term" data-g="vinadi">Vināḍi</button></b><span>Vināzhigai · 24 seconds</span></div>
+        <div><b>60 Vināḍi = 1 <button class="term" data-g="nadi">Nāḍi</button></b><span>Nāzhigai / Ghaṭikā · 24 min</span></div>
+        <div><b>2 Nāḍi = 1 <button class="term" data-g="muhurta">Muhūrta</button></b><span>48 min · 30 in a day</span></div>
+        <div><b>7½ Nāzhigai = 1 <button class="term" data-g="jamam">Jāmam</button></b><span>Yāma · 3 hours · 8 in a day</span></div>
+        <div><b>60 Nāḍi = 1 <button class="term" data-g="ahoratra">Ahorātra</button></b><span>a day and night · 24 h</span></div>
+        <div><b>15 <button class="term" data-g="tithi">Tithi</button> = 1 Pakṣa</b><span>2 Pakṣa = 1 lunar Māsa</span></div>
+        <div><b>2 Māsa = 1 <button class="term" data-g="ritu">Ṛtu</button> · 3 Ṛtu = 1 <button class="term" data-g="ayana">Ayana</button></b><span>2 Ayana = 1 year = 1 day of the Devas</span></div>
+        <div><b>60 years = 1 <button class="term" data-g="samvatsara">Samvatsara</button> cycle</b><span>Prabhava … Akshaya</span></div>
+        <div><b>12,000 Deva-years = 1 <button class="term" data-g="mahayuga">Mahāyuga</button></b><span>43,20,000 human years</span></div>
+        <div><b>71 Mahāyugas = 1 <button class="term" data-g="manvantara">Manvantara</button></b><span>≈ 30.67 crore yrs, plus its sandhi</span></div>
+        <div><b>1,000 Mahāyugas = 1 <button class="term" data-g="kalpa">Kalpa</button></b><span>432 crore yrs · a day of Brahmā</span></div>
+        <div><b>100 Brahmā-years = <button class="term" data-g="mahakalpa">Mahākalpa</button></b><span>≈ 311 trillion yrs · Brahmā’s life</span></div>
+      </section>
+
+      <section aria-labelledby="h-graha">
+        <h2 id="h-graha" style="color:var(--grn-d)"><button class="term" data-g="navagraha" style="color:inherit">Navagrahas</button> · the nine grahas</h2>
+        <div class="graha-list" id="graha-list"></div>
+        <p style="font-size:14px;color:var(--mute);margin:8px 0 0">Seven grahas lend their names to the seven days; Rāhu and Ketu, the lunar nodes, govern the eclipses and the daily periods of Rāhu-kālam and Yamagaṇḍam.</p>
+      </section>
+
+      <section class="prose" aria-labelledby="h-cyc">
+        <h2 id="h-cyc">Brahman &amp; the cosmic cycles</h2>
+        <p>At the centre stands <button class="term" data-g="brahman">Brahman</button> — <button class="term" data-g="satcitananda"><i>sat-cit-ānanda</i></button>, the one reality beyond time, in whom every cycle arises and dissolves.</p>
+        <p>Each day of Brahmā is a <button class="term" data-g="kalpa">Kalpa</button> of creation (<i>sṛṣṭi</i>) and sustenance (<i>sthiti</i>); each night is <button class="term" data-g="pralaya">Naimittika Pralaya</button>, when the worlds rest. At the end of his hundred years comes <button class="term" data-g="pralaya">Prākṛta Pralaya</button>: all returns to the Unmanifest, and a new Brahmā arises.</p>
+        <p style="color:var(--mute)">The Supreme from whom it flows is honoured as Parabrahman — as Śrīman Nārāyaṇa in the Śrī Vaiṣṇava tradition, and as Śiva-Brahman by Smārtas.</p>
+      </section>
+    </div>
+
+    <section class="sources" aria-labelledby="h-src">
+      <h2 id="h-src">Sources &amp; further reading</h2>
+      <ol id="src-list"></ol>
+    </section>
+  </main>
+</div>
+<footer>Tamil solar (Sauramāna) reckoning · Yuga and Manvantara arcs drawn to scale · “Today” values are computed in your browser and are approximate — confirm with your panchāṅgam.</footer>
+</div>
+
+<aside class="sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="sheet-title">
+  <div class="grab"></div>
+  <button type="button" class="close" id="sheet-close" aria-label="Close details">×</button>
+  <div id="sheet-body"></div>
+</aside>
+
+<script>
+"use strict";
+const D = {"manus": ["Svāyambhuva", "Svārociṣa", "Auttama", "Tāmasa", "Raivata", "Cākṣuṣa", "Vaivasvata", "Sāvarṇi", "Dakṣa-sāvarṇi", "Brahma-sāvarṇi", "Dharma-sāvarṇi", "Rudra-sāvarṇi", "Deva-sāvarṇi", "Indra-sāvarṇi"], "yugas": [["Kṛta (Satya) Yuga", "கிருத யுகம்", "17,28,000 yrs", 4, "#DCE8D2", "●●●●"], ["Tretā Yuga", "திரேதா யுகம்", "12,96,000 yrs", 3, "#EEF4E8", "●●●○"], ["Dvāpara Yuga", "துவாபர யுகம்", "8,64,000 yrs", 2, "#FCEFE0", "●●○○"], ["Kali Yuga", "கலி யுகம்", "4,32,000 yrs", 1, "#F6D9B8", "●○○○"]], "samv_en": ["Prabhava", "Vibhava", "Shukla", "Pramodhoota", "Prajorpatti", "Angirasa", "Srimukha", "Bhava", "Yuva", "Dhatu", "Eswara", "Vehudhanya", "Pramathi", "Vikrama", "Vishu", "Chitrabhanu", "Subhanu", "Tharana", "Parthiba", "Viya", "Sarvajith", "Sarvadhari", "Virodhi", "Vikruthi", "Kara", "Nandana", "Vijaya", "Jaya", "Manmatha", "Dhunmuki", "Hevilambi", "Vilambi", "Vikari", "Sarvari", "Plava", "Subhakruthu", "Sobhakruthu", "Krodhi", "Visvavasu", "Parabhava", "Plavanga", "Keelaka", "Saumya", "Sadharana", "Virodhikruthu", "Paridhabi", "Pramadhisa", "Ananda", "Rakshasa", "Nala", "Pingala", "Kalayukthi", "Siddharthi", "Raudhri", "Dhunmathi", "Dhundubhi", "Rudhirodhgari", "Raktakshi", "Krodhana", "Akshaya"], "samv_ta": ["பிரபவ", "விபவ", "சுக்ல", "பிரமோதூத", "பிரசோற்பத்தி", "ஆங்கீரச", "ஸ்ரீமுக", "பவ", "யுவ", "தாது", "ஈஸ்வர", "வெகுதானிய", "பிரமாதி", "விக்கிரம", "விஷு", "சித்திரபானு", "சுபானு", "தாரண", "பார்த்திப", "விய", "சர்வசித்து", "சர்வதாரி", "விரோதி", "விக்ருதி", "கர", "நந்தன", "விஜய", "ஜய", "மன்மத", "துன்முகி", "ஹேவிளம்பி", "விளம்பி", "விகாரி", "சார்வரி", "பிலவ", "சுபகிருது", "சோபகிருது", "குரோதி", "விசுவாவசு", "பராபவ", "பிலவங்க", "கீலக", "சௌமிய", "சாதாரண", "விரோதகிருது", "பரிதாபி", "பிரமாதீச", "ஆனந்த", "ராட்சச", "நள", "பிங்கள", "காளயுக்தி", "சித்தார்த்தி", "ரௌத்திரி", "துன்மதி", "துந்துபி", "ருத்ரோத்காரி", "ரக்தாட்சி", "குரோதன", "அட்சய"], "ritus": [["Vasanta", "இளவேனில்", "Spring"], ["Grīṣma", "முதுவேனில்", "Summer"], ["Varṣa", "கார்", "Rains"], ["Śarad", "கூதிர்", "Autumn"], ["Hemanta", "முன்பனி", "Early dew"], ["Śiśira", "பின்பனி", "Late dew"]], "months": [["சித்திரை", "Chithirai", "Chaitra", "Apr–May"], ["வைகாசி", "Vaikasi", "Vaiśākha", "May–Jun"], ["ஆனி", "Aani", "Jyeṣṭha", "Jun–Jul"], ["ஆடி", "Aadi", "Āṣāḍha", "Jul–Aug"], ["ஆவணி", "Aavani", "Śrāvaṇa", "Aug–Sep"], ["புரட்டாசி", "Purattasi", "Bhādrapada", "Sep–Oct"], ["ஐப்பசி", "Aippasi", "Āśvayuja", "Oct–Nov"], ["கார்த்திகை", "Karthigai", "Kārtika", "Nov–Dec"], ["மார்கழி", "Margazhi", "Mārgaśīrṣa", "Dec–Jan"], ["தை", "Thai", "Pauṣa", "Jan–Feb"], ["மாசி", "Maasi", "Māgha", "Feb–Mar"], ["பங்குனி", "Panguni", "Phālguna", "Mar–Apr"]], "rasis": [["♈", "மேஷம்", "Meṣa", "Aries", "Sevvai"], ["♉", "ரிஷபம்", "Vṛṣabha", "Taurus", "Sukran"], ["♊", "மிதுனம்", "Mithuna", "Gemini", "Budhan"], ["♋", "கடகம்", "Karkaṭaka", "Cancer", "Chandran"], ["♌", "சிம்மம்", "Siṁha", "Leo", "Suriyan"], ["♍", "கன்னி", "Kanyā", "Virgo", "Budhan"], ["♎", "துலாம்", "Tulā", "Libra", "Sukran"], ["♏", "விருச்சிகம்", "Vṛścika", "Scorpio", "Sevvai"], ["♐", "தனுசு", "Dhanus", "Sagittarius", "Guru"], ["♑", "மகரம்", "Makara", "Capricorn", "Sani"], ["♒", "கும்பம்", "Kumbha", "Aquarius", "Sani"], ["♓", "மீனம்", "Mīna", "Pisces", "Guru"]], "naks": [["அசுவினி", "Aswini", "Aśvinī"], ["பரணி", "Bharani", "Bharaṇī"], ["கார்த்திகை", "Karthigai", "Kṛttikā"], ["ரோகிணி", "Rohini", "Rohiṇī"], ["மிருகசீரிடம்", "Mirugasirisham", "Mṛgaśīrṣa"], ["திருவாதிரை", "Thiruvathirai", "Ārdrā"], ["புனர்பூசம்", "Punarpoosam", "Punarvasu"], ["பூசம்", "Poosam", "Puṣya"], ["ஆயில்யம்", "Ayilyam", "Āśleṣā"], ["மகம்", "Magam", "Maghā"], ["பூரம்", "Pooram", "Pūrva Phalgunī"], ["உத்திரம்", "Uthiram", "Uttara Phalgunī"], ["அஸ்தம்", "Hastham", "Hasta"], ["சித்திரை", "Chithirai", "Citrā"], ["சுவாதி", "Swathi", "Svātī"], ["விசாகம்", "Visakam", "Viśākhā"], ["அனுஷம்", "Anusham", "Anurādhā"], ["கேட்டை", "Kettai", "Jyeṣṭhā"], ["மூலம்", "Moolam", "Mūla"], ["பூராடம்", "Pooradam", "Pūrvāṣāḍhā"], ["உத்திராடம்", "Uthiradam", "Uttarāṣāḍhā"], ["திருவோணம்", "Thiruvonam", "Śravaṇa"], ["அவிட்டம்", "Avittam", "Dhaniṣṭhā"], ["சதயம்", "Sadhayam", "Śatabhiṣaj"], ["பூரட்டாதி", "Poorattathi", "Pūrva Bhādrapadā"], ["உத்திரட்டாதி", "Uthirattathi", "Uttara Bhādrapadā"], ["ரேவதி", "Revathi", "Revatī"]], "tithi_ta": ["பிரதமை", "துவிதியை", "திருதியை", "சதுர்த்தி", "பஞ்சமி", "சஷ்டி", "சப்தமி", "அஷ்டமி", "நவமி", "தசமி", "ஏகாதசி", "துவாதசி", "திரயோதசி", "சதுர்த்தசி"], "tithi_en": ["Prathamai", "Dvitiyai", "Tritiyai", "Chaturthi", "Panchami", "Shashti", "Saptami", "Ashtami", "Navami", "Dasami", "Ekadasi", "Dvadasi", "Trayodasi", "Chaturdasi"], "grahas": [["சூரியன்", "Sūrya · Sun", "#C0532B", null], ["சந்திரன்", "Chandra · Moon", "#F5F2EA", "#A8A6A1"], ["செவ்வாய்", "Aṅgāraka · Mars", "#A8382A", null], ["புதன்", "Budha · Mercury", "#4E7D45", null], ["குரு", "Guru · Jupiter", "#D9A426", null], ["சுக்கிரன்", "Śukra · Venus", "#FFFFFF", "#A8A6A1"], ["சனி", "Śani · Saturn", "#36414F", null], ["ராகு", "Rāhu · node", "#77736D", null], ["கேது", "Ketu · node", "#9A7B5B", null]]};
+
+/* ---------- authoritative sources ---------- */
+const SRC = {
+  vp13:  {t:"Viṣṇu Purāṇa, Book I, ch. 3 — Measure of time (H. H. Wilson tr., 1840)", u:"https://sacred-texts.com/hin/vp/vp037.htm", w:"sacred-texts.com"},
+  vp63:  {t:"Viṣṇu Purāṇa, Book VI, ch. 3 — Parārdha and the dissolutions (Wilson tr.)", u:"https://www.wisdomlib.org/hinduism/book/vishnu-purana-wilson/d/doc116064.html", w:"wisdomlib.org"},
+  vp:    {t:"Viṣṇu Purāṇa — full text incl. Book III on the Manus (Wilson tr.)", u:"https://sacred-texts.com/hin/vp/index.htm", w:"sacred-texts.com"},
+  bg817: {t:"Bhagavad Gītā 8.17 — the day and night of Brahmā", u:"https://www.holy-bhagavad-gita.org/chapter/8/verse/17/", w:"holy-bhagavad-gita.org"},
+  bg817r:{t:"Bhagavad Gītā 8.17 with Śrī Rāmānuja’s commentary (Śrī Vaiṣṇava)", u:"https://githa.koyil.org/index.php/8-17", w:"githa.koyil.org"},
+  ss1:   {t:"Sūrya Siddhānta, ch. 1 — units of time and the ages (E. Burgess tr., 1860)", u:"https://www.swaveda.com/texts/surya-siddhanta/1/", w:"swaveda.com"},
+  w_units:{t:"Hindu units of time", u:"https://en.wikipedia.org/wiki/Hindu_units_of_time", w:"Wikipedia"},
+  w_ghati:{t:"Ghaṭi (Nāzhigai)", u:"https://en.wikipedia.org/wiki/Ghati", w:"Wikipedia"},
+  w_muh: {t:"Muhūrta", u:"https://en.wikipedia.org/wiki/Muhurta", w:"Wikipedia"},
+  w_bm:  {t:"Brahma muhūrta", u:"https://en.wikipedia.org/wiki/Brahmamuhurta", w:"Wikipedia"},
+  w_tithi:{t:"Tithi", u:"https://en.wikipedia.org/wiki/Tithi", w:"Wikipedia"},
+  w_pan: {t:"Pañcāṅgam", u:"https://en.wikipedia.org/wiki/Panchangam", w:"Wikipedia"},
+  w_nak: {t:"Nakṣatra", u:"https://en.wikipedia.org/wiki/Nakshatra", w:"Wikipedia"},
+  w_rasi:{t:"Rāśi", u:"https://en.wikipedia.org/wiki/Rashi", w:"Wikipedia"},
+  w_tcal:{t:"Tamil calendar", u:"https://en.wikipedia.org/wiki/Tamil_calendar", w:"Wikipedia"},
+  w_ritu:{t:"Ṛtu (Indian season)", u:"https://en.wikipedia.org/wiki/Ritu_(Indian_season)", w:"Wikipedia"},
+  w_utt: {t:"Uttarāyaṇa", u:"https://en.wikipedia.org/wiki/Uttarayana", w:"Wikipedia"},
+  w_dak: {t:"Dakṣiṇāyana", u:"https://en.wikipedia.org/wiki/Dakshinayana", w:"Wikipedia"},
+  w_samv:{t:"Samvatsara (60-year cycle)", u:"https://en.wikipedia.org/wiki/Samvatsara", w:"Wikipedia"},
+  w_yuga:{t:"Yuga cycle", u:"https://en.wikipedia.org/wiki/Yuga_cycle", w:"Wikipedia"},
+  w_kali:{t:"Kali Yuga", u:"https://en.wikipedia.org/wiki/Kali_Yuga", w:"Wikipedia"},
+  w_manv:{t:"Manvantara", u:"https://en.wikipedia.org/wiki/Manvantara", w:"Wikipedia"},
+  w_kalpa:{t:"Kalpa (day of Brahmā)", u:"https://en.wikipedia.org/wiki/Kalpa_(aeon)", w:"Wikipedia"},
+  w_pral:{t:"Pralaya", u:"https://en.wikipedia.org/wiki/Pralaya", w:"Wikipedia"},
+  w_nava:{t:"Navagraha", u:"https://en.wikipedia.org/wiki/Navagraha", w:"Wikipedia"},
+  w_brah:{t:"Brahman", u:"https://en.wikipedia.org/wiki/Brahman", w:"Wikipedia"},
+  w_sat: {t:"Saccidānanda", u:"https://en.wikipedia.org/wiki/Satcitananda", w:"Wikipedia"},
+  w_sandhya:{t:"Sandhyāvandanam (where the saṅkalpa is recited daily)", u:"https://en.wikipedia.org/wiki/Sandhyavandanam", w:"Wikipedia"},
+  w_ss:  {t:"Sūrya Siddhānta", u:"https://en.wikipedia.org/wiki/Surya_Siddhanta", w:"Wikipedia"}
+};
+
+/* ---------- glossary (term → definition + sources) ---------- */
+const G = {
+  prana:{t:"Prāṇa (asu)", n:"प्राण", d:"The smallest unit of ‘real’ time in the Sūrya Siddhānta: the span of one breath, about four seconds — ten long syllables spoken aloud.", s:["ss1","w_units"]},
+  vinadi:{t:"Vināḍi · Vināzhigai", n:"विनाडी · விநாழிகை", d:"Six prāṇas, or 24 seconds. Sixty vināḍis make one nāḍi.", s:["ss1","w_units"]},
+  nadi:{t:"Nāḍi · Nāzhigai · Ghaṭikā", n:"नाडी · நாழிகை", d:"The traditional ‘hour’ of 24 minutes; sixty make a full day reckoned from sunrise. The Viṣṇu Purāṇa describes measuring it with a water-clock.", s:["vp63","w_ghati","ss1"]},
+  muhurta:{t:"Muhūrta", n:"मुहूर्त · முகூர்த்தம்", d:"Two nāḍis — 48 minutes. Thirty muhūrtas make a day and night; auspicious muhūrtas are chosen for rites and ceremonies.", s:["vp13","w_muh"]},
+  jamam:{t:"Jāmam · Yāma", n:"याम · ஜாமம்", d:"A watch of about three hours (7½ nāzhigai). The day and the night each have four.", s:["w_units"]},
+  ahoratra:{t:"Ahorātra", n:"अहोरात्र", d:"A full day and night, sunrise to sunrise: 60 nāḍis or 30 muhūrtas.", s:["vp13","w_units"]},
+  brahmamuhurta:{t:"Brahma muhūrtam", n:"ब्राह्ममुहूर्त · பிரம்ம முகூர்த்தம்", d:"The muhūrta before dawn — roughly 96 to 48 minutes before sunrise — prized for prayer, study and sandhyāvandanam.", s:["w_bm","w_muh"]},
+  tithi:{t:"Tithi", n:"तिथि · திதி", d:"A lunar day: the time the Moon takes to gain 12° on the Sun. Fifteen tithis wax to Pournami (Śukla pakṣa, valarpirai) and fifteen wane to Amāvāsai (Kṛṣṇa pakṣa, theipirai).", s:["w_tithi","w_pan"]},
+  nakshatra:{t:"Nakṣatra", n:"नक्षत्र · நட்சத்திரம்", d:"One of the 27 lunar mansions, each 13°20′ of the sidereal zodiac and divided into four pādas. The Moon’s nakṣatra is ‘the star’ of the day and of one’s birth.", s:["w_nak","w_pan"]},
+  rasi:{t:"Rāśi", n:"राशि · ராசி", d:"One of the twelve 30° signs of the sidereal zodiac, each ruled by a graha. The Sun’s entry into a rāśi (saṅkramaṇa) begins each Tamil month.", s:["w_rasi","w_tcal"]},
+  month:{t:"Tamil solar months", n:"தமிழ் மாதங்கள்", d:"Tamil Nadu follows the solar (sauramāna) calendar: each month runs while the Sun stays in one rāśi, so Chithirai begins as the Sun enters Meṣa around 14 April.", s:["w_tcal","w_pan"]},
+  ritu:{t:"Ṛtu", n:"ऋतु · பருவம்", d:"The six seasons, two months each: Vasanta, Grīṣma, Varṣa, Śarad, Hemanta and Śiśira.", s:["w_ritu"]},
+  ayana:{t:"Ayana", n:"अयन", d:"The Sun’s half-yearly journey. Uttarāyaṇam (from Thai, at Makara saṅkrānti) is the day of the Devas; Dakṣiṇāyanam (from Aadi) is their night. One human year is one day and night of the Devas.", s:["w_utt","w_dak","vp13"]},
+  samvatsara:{t:"Samvatsara cycle", n:"संवत्सर · வருடம்", d:"The sixty named years, Prabhava to Akshaya, tied to the cycles of Jupiter. The Tamil year changes on Chithirai 1, around 14 April.", s:["w_samv","w_tcal"]},
+  mahayuga:{t:"Mahāyuga · Chaturyuga", n:"महायुग", d:"The four ages together — Kṛta, Tretā, Dvāpara and Kali, in the ratio 4 : 3 : 2 : 1 — lasting 12,000 divine years, or 43,20,000 human years. Dharma stands on four feet in Kṛta and on one in Kali.", s:["vp13","ss1","w_yuga"]},
+  kali:{t:"Kali Yuga", n:"कलियुग · கலியுகம்", d:"The present age, 4,32,000 years long. By tradition it began in 3102 BCE, so a little over 5,100 years have passed — still its ‘first quarter’ (prathame pāde).", s:["w_kali","w_yuga","vp13"]},
+  manvantara:{t:"Manvantara", n:"मन्वन्तर", d:"The reign of a Manu: 71 mahāyugas. Fourteen Manus reign in each kalpa, with a sandhi (junction period) before the first, between each pair and after the last. We live in the seventh, of Vaivasvata Manu, in its 28th mahāyuga.", s:["vp","w_manv"]},
+  kalpa:{t:"Kalpa — a day of Brahmā", n:"कल्प", d:"A thousand mahāyugas, 432 crore years; Brahmā’s night is as long. The present day is the Śveta-Varāha Kalpa, the first day of Brahmā’s 51st year.", s:["bg817","bg817r","vp13","w_kalpa"]},
+  parardha:{t:"Parārdha", n:"परार्ध", d:"Half of Brahmā’s life of 100 years. The first parārdha closed with the Pādma Kalpa; we are at the very start of the second (dvitīya parārdha).", s:["vp13","vp63","w_kalpa"]},
+  mahakalpa:{t:"Mahākalpa — the life of Brahmā", n:"महाकल्प", d:"A hundred years of Brahmā, each of 360 days and nights: about 311 trillion human years. Then all returns to the Unmanifest.", s:["vp13","bg817","w_kalpa"]},
+  pralaya:{t:"Pralaya", n:"प्रलय", d:"Dissolution. Naimittika pralaya follows each day of Brahmā; Prākṛta pralaya ends his life; nitya pralaya is the daily passing of beings; ātyantika pralaya is final liberation.", s:["vp63","w_pral"]},
+  navagraha:{t:"Navagrahas", n:"नवग्रह · நவக்கிரகங்கள்", d:"The nine ‘seizers’ that shape a horoscope: Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn and the two lunar nodes, Rāhu and Ketu.", s:["w_nava","ss1"]},
+  brahman:{t:"Brahman", n:"ब्रह्मन् · பிரம்மம்", d:"The one, infinite reality of the Upaniṣads — the ground from which all time and every cycle arise and into which they return. Not to be confused with Brahmā, the creator whose life the outer ring measures.", s:["w_brah"]},
+  satcitananda:{t:"Saccidānanda", n:"सच्चिदानन्द", d:"Being, consciousness and bliss — the classic description of Brahman.", s:["w_sat","w_brah"]},
+  sankalpa:{t:"Saṅkalpam", n:"सङ्कल्प", d:"The statement of intent recited before every rite. It locates the moment in cosmic time — parārdha, kalpa, manvantara, yuga, samvatsara, ayana, ṛtu, māsa, pakṣa, tithi — exactly the rings of this wheel.", s:["w_sandhya","w_units"]}
+};
+
+/* ---------- ring definitions ---------- */
+const GAP = 8, SPAN = 360 - GAP;
+const RINGS = [
+  {k:"graha", n:"Navagrahas & the weekdays", r:[96,156], g:"navagraha"},
+  {k:"day",   n:"Ahorātra — 60 nāzhigai, 8 jāmams", r:[156,214], g:"ahoratra"},
+  {k:"tithi", n:"30 tithis", r:[214,276], g:"tithi"},
+  {k:"naks",  n:"27 nakṣatras", r:[276,352], g:"nakshatra"},
+  {k:"rasi",  n:"12 rāśis", r:[352,418], g:"rasi"},
+  {k:"month", n:"12 Tamil months", r:[418,474], g:"month"},
+  {k:"ritu",  n:"6 ṛtus", r:[474,506], g:"ritu"},
+  {k:"ayana", n:"2 ayanas", r:[506,528], g:"ayana"},
+  {k:"samv",  n:"60 samvatsaras", r:[528,594], g:"samvatsara"},
+  {k:"yuga",  n:"4 yugas", r:[594,646], g:"mahayuga"},
+  {k:"manu",  n:"14 manvantaras", r:[646,692], g:"manvantara"},
+  {k:"brahma",n:"Life of Brahmā", r:[692,730], g:"mahakalpa"}
+];
+const C = {safD:"#B5541A",saf:"#E08A3C",safL:"#F6D9B8",safP:"#FCEFE0",grnD:"#3E6A38",grn:"#7FA56E",grnL:"#DCE8D2",grnP:"#EEF4E8",
+  ink:"#2E2E2E",gry:"#6B6B6B",gryM:"#A8A6A1",gryL:"#E7E5E0",gryP:"#F4F3F0",kum:"#8A2E25",gold:"#B07A1E",line:"#C9C4BA",w:"#FFFFFF"};
+const F = {lat:"Inter, sans-serif", ta:"'Noto Serif Tamil', serif", dv:"'Noto Serif Devanagari', serif", sym:"'Noto Sans Symbols', sans-serif"};
+
+const GRAHA_LORD = ["Suriyan","Chandran","Sevvai","Budhan","Guru","Sukran","Sani","Rahu","Ketu"];
+const WEEKDAY = ["Sunday · Nyāyiru","Monday · Thingaḷ","Tuesday · Sevvāi","Wednesday · Budhan","Thursday · Viyāzhan","Friday · Veḷḷi","Saturday · Sani","—","—"];
+const GRAHA_SA = ["Sūrya","Chandra","Aṅgāraka","Budha","Bṛhaspati (Guru)","Śukra","Śani","Rāhu","Ketu"];
+const NAK_LORD = ["Ketu","Sukran","Suriyan","Chandran","Sevvai","Rahu","Guru","Sani","Budhan"];
+const PAKSHA_SA = ["Pratipad","Dvitīyā","Tṛtīyā","Caturthī","Pañcamī","Ṣaṣṭhī","Saptamī","Aṣṭamī","Navamī","Daśamī","Ekādaśī","Dvādaśī","Trayodaśī","Caturdaśī"];
+const MONTH_START = [[4,14],[5,15],[6,15],[7,17],[8,17],[9,17],[10,18],[11,16],[12,16],[1,14],[2,13],[3,15]];
+const MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+/* ---------- geometry ---------- */
+const th = t => GAP/2 + t*SPAN;
+const pt = (r,a) => { const x = a*Math.PI/180; return [r*Math.sin(x), -r*Math.cos(x)]; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const f2 = n => n.toFixed(2);
+
+function sectorD(r1,r2,a1,a2){
+  const L = (a2-a1)>180?1:0, [x1,y1]=pt(r2,a1),[x2,y2]=pt(r2,a2),[x3,y3]=pt(r1,a2),[x4,y4]=pt(r1,a1);
+  return `M${f2(x1)} ${f2(y1)}A${r2} ${r2} 0 ${L} 1 ${f2(x2)} ${f2(y2)}L${f2(x3)} ${f2(y3)}A${r1} ${r1} 0 ${L} 0 ${f2(x4)} ${f2(y4)}Z`;
+}
+function est(s,size,font){ const k = font===F.ta?0.78:font===F.dv?0.62:0.54; return [...s].length*size*k; }
+function T(x,y,s,size,o={}){
+  const font=o.font||F.lat, a=[`x="${f2(x)}"`,`y="${f2(y)}"`,`font-size="${size}"`,`font-family="${font}"`,`fill="${o.fill||C.ink}"`,`text-anchor="${o.anchor||"middle"}"`,`dominant-baseline="central"`];
+  if(o.weight) a.push(`font-weight="${o.weight}"`); if(o.italic) a.push(`font-style="italic"`); if(o.ls) a.push(`letter-spacing="${o.ls}"`);
+  if(o.maxw && est(s,size,font)>o.maxw) a.push(`textLength="${o.maxw}" lengthAdjust="spacingAndGlyphs"`);
+  if(o.rot) a.push(`transform="rotate(${f2(o.rot)} ${f2(x)} ${f2(y)})"`);
+  return `<text ${a.join(" ")}>${esc(s)}</text>`;
+}
+function tT(r,a,s,size,o={}){ const [x,y]=pt(r,a); const m=((a%360)+360)%360; return T(x,y,s,size,{...o,rot:(m>90&&m<270)?a+180:a}); }
+function rT(r,a,s,size,o={}){ const [x,y]=pt(r,a); const m=((a%360)+360)%360; return T(x,y,s,size,{...o,rot:m<=180?a-90:a+90}); }
+function rLines(rm,a,lines,step){
+  const n=lines.length, flip=(((a%360)+360)%360)>180; let out="";
+  lines.forEach(([s,size,o],i)=>{ let da=((i-(n-1)/2)*step)/rm*180/Math.PI; if(flip) da=-da; out+=rT(rm,a+da,s,size,o); });
+  return out;
+}
+const tick=(r1,r2,a,col=C.gryM,w=1)=>{const[x1,y1]=pt(r1,a),[x2,y2]=pt(r2,a);return `<line x1="${f2(x1)}" y1="${f2(y1)}" x2="${f2(x2)}" y2="${f2(y2)}" stroke="${col}" stroke-width="${w}"/>`;};
+const dot=(r,a,rad,fill,st,sw=1.2)=>{const[x,y]=pt(r,a);return `<circle cx="${f2(x)}" cy="${f2(y)}" r="${rad}" fill="${fill}" stroke="${st||fill}" stroke-width="${sw}"/>`;};
+const seg=(ring,i,r1,r2,a1,a2,fill)=>`<path class="seg" data-ring="${ring}" data-i="${i}" d="${sectorD(r1,r2,a1,a2)}" fill="${fill}" stroke="${C.line}" stroke-width="0.8"/>`;
+
+/* item spans per ring (fractions of the frame) */
+function spans(k){
+  const eq = n => Array.from({length:n},(_,i)=>[i/n,(i+1)/n]);
+  switch(k){
+    case "graha": return eq(9); case "day": return eq(8); case "tithi": return eq(30); case "naks": return eq(27);
+    case "rasi": case "month": return eq(12); case "ritu": return eq(6); case "samv": return eq(60);
+    case "ayana": return [[3/12,9/12],[9/12,1],[0,3/12]]; // 0 Dakṣiṇa, 1-2 Uttara (two arcs)
+    case "yuga": return [[0,.4],[.4,.7],[.7,.9],[.9,1]];
+    case "manu": { const u=1/1000, out=[]; let t=0; for(let i=0;i<14;i++){ t+=0.4*u; out.push([t,t+71*u]); t+=71*u; } return out; }
+    case "brahma": return [[0,.5],[.5,1]];
+  }
+}
+
+/* ---------- draw ---------- */
+function draw(){
+  let s = "";
+  const ring = (k,body)=>`<g class="ring" data-ring-g="${k}">${body}</g>`;
+  // outer border
+  s += `<circle r="744" fill="none" stroke="${C.saf}" stroke-width="1.2"/><circle r="738" fill="none" stroke="${C.safL}" stroke-width="3"/>`;
+  for(let i=0;i<108;i++) s += dot(741,i*360/108,1.3,C.saf);
+
+  // 12 Brahma
+  { let b=""; const [r1,r2]=[692,730]; const sp=spans("brahma");
+    b+=seg("brahma",0,r1,r2,th(sp[0][0]),th(sp[0][1]),C.gryL)+seg("brahma",1,r1,r2,th(sp[1][0]),th(sp[1][1]),C.safL);
+    for(let y=0;y<=100;y++){ const a=th(y/100); b+= y%10===0?tick(r2-9,r2,a,C.gry,1.2):tick(r2-4,r2,a,C.gryM,.7); }
+    b+=tT(711,th(.25),"PRATHAMA PARĀRDHA · Brahmā's years 1 – 50 · closed with the Pādma Kalpa",12,{weight:600,ls:.6});
+    b+=tT(711,th(.76),"DVITĪYA PARĀRDHA · Brahmā's years 51 – 100",12,{fill:C.safD,weight:600,ls:.6});
+    b+=dot(711,th(.5)+.6,7,C.kum,"#fff",2)+tT(711,th(.5)+6.5,"Now · 51st year, 1st day",11.5,{fill:C.kum,weight:700});
+    s+=ring("brahma",b); }
+
+  // 11 Manvantaras
+  { let b=""; const [r1,r2]=[646,692];
+    spans("manu").forEach(([t0,t1],i)=>{ const fill=i<6?C.gryL:i===6?C.saf:C.grnP; b+=seg("manu",i,r1,r2,th(t0),th(t1),fill);
+      const am=th((t0+t1)/2), cur=i===6;
+      b+=tT(675,am,`${i+1} · ${D.manus[i]}`,12.5,{fill:cur?"#fff":C.ink,weight:cur?600:500});
+      b+=tT(659,am,cur?"now · 28th of 71 Mahāyugas":(i<6?"past":"yet to come"),10,{fill:cur?"#fff":C.gry,italic:true}); });
+    s+=ring("manu",b); }
+
+  // 10 Yugas
+  { let b=""; const [r1,r2]=[594,646];
+    spans("yuga").forEach(([t0,t1],i)=>{ const [name,ta,yrs,q,fill,feet]=D.yugas[i]; b+=seg("yuga",i,r1,r2,th(t0),th(t1),fill);
+      const am=th((t0+t1)/2); b+=tT(631,am,ta,13,{font:F.ta,weight:600});
+      b+=tT(614,am,q>1?`${name} · ${yrs} · Dharma ${feet}`:`${name} · ${yrs}`,10.5); });
+    const a=th(.9+.1*kaliElapsed()/432000); b+=tick(594,646,a,C.kum,3)+dot(646,a,4,C.kum)+tT(603,a+6,`now ≈ ${kaliElapsed().toLocaleString("en-IN")} yrs in`,9.5,{fill:C.kum,weight:700});
+    s+=ring("yuga",b); }
+
+  // 9 Samvatsaras
+  { let b=""; const [r1,r2]=[528,594];
+    spans("samv").forEach(([t0,t1],i)=>{ b+=seg("samv",i,r1,r2,th(t0),th(t1),i%2?C.w:C.gryP);
+      b+=rLines(561,th((t0+t1)/2),[[D.samv_ta[i],10,{font:F.ta,weight:600,maxw:58}],[`${i+1} ${D.samv_en[i]}`,9,{fill:C.gry,maxw:58}]],12.5); });
+    s+=ring("samv",b); }
+
+  // 8 Ayana
+  { let b=""; const [r1,r2]=[506,528]; const sp=spans("ayana");
+    b+=seg("ayana",0,r1,r2,th(sp[0][0]),th(sp[0][1]),C.gryL)+seg("ayana",1,r1,r2,th(sp[1][0]),th(sp[1][1]),C.grnL)+seg("ayana",1,r1,r2,th(sp[2][0]),th(sp[2][1]),C.grnL);
+    b+=tT(517,th(10.5/12),"UTTARĀYAṆAM  உத்தராயணம் — Thai → Aani",9.5,{fill:C.grnD,weight:700,ls:.5});
+    b+=tT(517,th(1.5/12),"UTTARĀYAṆAM — day of the Devas",9.5,{fill:C.grnD,weight:700,ls:.5});
+    b+=tT(517,th(6/12),"DAKṢIṆĀYANAM  தட்சிணாயனம் — Aadi → Margazhi · night of the Devas",9.5,{weight:700,ls:.5});
+    s+=ring("ayana",b); }
+
+  // 7 Ritu
+  { let b=""; const [r1,r2]=[474,506];
+    spans("ritu").forEach(([t0,t1],i)=>{ const [sa,ta,en]=D.ritus[i]; b+=seg("ritu",i,r1,r2,th(t0),th(t1),i%2?C.w:C.safP);
+      const am=th((t0+t1)/2); b+=tT(497,am,ta,11,{font:F.ta,fill:C.safD,weight:600})+tT(483,am,`${sa} Ṛtu · ${en}`,10); });
+    s+=ring("ritu",b); }
+
+  // 6 Months
+  { let b=""; const [r1,r2]=[418,474];
+    spans("month").forEach(([t0,t1],i)=>{ const [ta,tr,sk,gr]=D.months[i]; b+=seg("month",i,r1,r2,th(t0),th(t1),i%2?C.safP:C.safL);
+      const am=th((t0+t1)/2); b+=tT(458,am,ta,14,{font:F.ta,weight:700})+tT(440,am,`${tr} · ${sk}`,10.5)+tT(427,am,gr,9,{fill:C.gry}); });
+    s+=ring("month",b); }
+
+  // 5 Rasis
+  { let b=""; const [r1,r2]=[352,418];
+    spans("rasi").forEach(([t0,t1],i)=>{ const [g,ta,sk,en,lord]=D.rasis[i]; b+=seg("rasi",i,r1,r2,th(t0),th(t1),i%2?C.grnP:C.grnL);
+      const am=th((t0+t1)/2);
+      b+=tT(403,am,g+"\uFE0E",17,{font:F.sym,fill:C.grnD})+tT(385,am,ta,12.5,{font:F.ta,weight:700})+tT(369,am,`${sk} · ${en}`,10)+tT(358,am,`lord: ${lord}`,8.5,{fill:C.gry,italic:true}); });
+    s+=ring("rasi",b); }
+
+  // 4 Nakshatras
+  { let b=""; const [r1,r2]=[276,352];
+    spans("naks").forEach(([t0,t1],i)=>{ const [ta,tr,sk]=D.naks[i]; b+=seg("naks",i,r1,r2,th(t0),th(t1),i%2?C.w:C.safP);
+      b+=rLines(314,th((t0+t1)/2),[[ta,11,{font:F.ta,weight:700,maxw:70}],[tr,9.5,{maxw:70}],[sk,8.5,{fill:C.gry,italic:true,maxw:70}]],13.5);
+      for(let p=1;p<4;p++) b+=tick(r2-5,r2,th(t0+p*(t1-t0)/4),C.gryM,.6); });
+    s+=ring("naks",b); }
+
+  // 3 Tithis
+  { let b=""; const [r1,r2]=[214,276];
+    spans("tithi").forEach(([t0,t1],i)=>{ const [ta,en]=tithiName(i); let fill=i<15?C.safP:C.gryL; if(i===14) fill=C.w; if(i===29) fill=C.gry;
+      b+=seg("tithi",i,r1,r2,th(t0),th(t1),fill);
+      const c1=i===29?"#fff":C.ink, c2=i===29?"#fff":C.gry;
+      b+=rLines(250,th((t0+t1)/2),[[ta,9.5,{font:F.ta,fill:c1,weight:700,maxw:56}],[en,8.5,{fill:c2,maxw:56}]],11.5); });
+    b+=dot(276,th(14.5/30),6,"#fff",C.gold,1.5)+dot(276,th(29.5/30),6,C.ink,"#fff",1.5);
+    b+=tT(218.5,th(7.5/30),"VALARPIRAI · ŚUKLA PAKṢA · waxing",7.5,{fill:C.safD,weight:700,ls:.6});
+    b+=tT(218.5,th(22.5/30),"THEIPIRAI · KṚṢṆA PAKṢA · waning",7.5,{weight:700,ls:.6});
+    s+=ring("tithi",b); }
+
+  // 2 Day
+  { let b=""; const r1=156,rm=178,r2=214;
+    spans("day").forEach(([t0,t1],j)=>{ b+=seg("day",j,r1,rm,th(t0),th(t1),j<4?C.safL:C.gryL);
+      b+=tT(167,th((t0+t1)/2),`${j<4?"Day":"Night"} Jāmam ${j%4+1}`,8.5,{fill:j<4?C.safD:C.ink,weight:600}); });
+    b+=`<path d="${sectorD(rm,r2,th(0),th(1))}" fill="#fff" stroke="${C.line}" stroke-width=".8"/>`;
+    const arc=(r,a1,a2,col,w)=>{const[x1,y1]=pt(r,a1),[x2,y2]=pt(r,a2);return `<path d="M${f2(x1)} ${f2(y1)}A${r} ${r} 0 0 1 ${f2(x2)} ${f2(y2)}" fill="none" stroke="${col}" stroke-width="${w}"/>`;};
+    b+=`<g class="seg" data-ring="day" data-i="bm">${arc(r2-3,th(56/60),th(58/60),C.grn,7)}</g><g class="seg" data-ring="day" data-i="ab">${arc(r2-3,th(14/60),th(16/60),C.saf,7)}</g>`;
+    for(let n=0;n<60;n++) b+= n%5===0?tick(rm,rm+9,th(n/60),C.gry,1.2):tick(rm,rm+5,th(n/60),C.gryM,.7);
+    const lab={0:"Sunrise",15:"Noon",30:"Sunset",45:"Midnight"};
+    for(let n=0;n<60;n+=5) b+= lab[n]!==undefined?tT(197,th(n/60),`${lab[n]} · ${n}`,8.5,{fill:C.kum,weight:700}):tT(197,th(n/60),String(n),8.5,{fill:C.gry});
+    b+=tT(204.5,th(57/60)-9,"Brahma Muhūrtam",7.5,{fill:C.grnD,weight:700})+tT(204.5,th(15/60)+9.5,"Abhijit",7.5,{fill:C.safD,weight:700});
+    b+=`<g id="hand"></g>`;
+    s+=ring("day",b); }
+
+  // 1 Grahas
+  { let b=""; const [r1,r2]=[96,156];
+    spans("graha").forEach(([t0,t1],i)=>{ const [ta,en,col,st]=D.grahas[i]; b+=seg("graha",i,r1,r2,th(t0),th(t1),i%2?C.w:C.gryP);
+      const am=th((t0+t1)/2); b+=dot(144,am,6.5,col,st||col)+tT(127,am,ta,11.5,{font:F.ta,weight:700})+tT(111,am,en,8,{fill:C.gry,maxw:64}); });
+    s+=ring("graha",b); }
+
+  // lotus + centre
+  for(let i=0;i<16;i++){ const a=i*22.5, tip=pt(94,a), l=pt(64,a-9), r=pt(64,a+9), c1=pt(84,a-12), c2=pt(84,a+12);
+    s+=`<path d="M${f2(l[0])} ${f2(l[1])}Q${f2(c1[0])} ${f2(c1[1])} ${f2(tip[0])} ${f2(tip[1])}Q${f2(c2[0])} ${f2(c2[1])} ${f2(r[0])} ${f2(r[1])}Z" fill="${C.safP}" stroke="${C.saf}" stroke-width="1"/>`; }
+  s+=`<g class="seg" data-ring="brahman" data-i="0"><circle r="62" fill="#FFFDF8" stroke="${C.saf}" stroke-width="1.5"/><circle r="57" fill="none" stroke="${C.safL}"/></g>`;
+  s+=T(0,-10,"ॐ",54,{font:F.dv,fill:C.safD,weight:600})+T(0,30,"BRAHMAN",9,{weight:700,ls:1.5})+T(0,42,"beyond time",7.5,{fill:C.gry,italic:true});
+
+  RINGS.forEach(R=>{ s+=`<circle r="${R.r[0]}" fill="none" stroke="${C.gryM}" stroke-width=".9" pointer-events="none"/><circle r="${R.r[1]}" fill="none" stroke="${C.gryM}" stroke-width=".9" pointer-events="none"/>`; });
+  // key badges in the top gap
+  RINGS.forEach((R,n)=>{ const [x,y]=pt((R.r[0]+R.r[1])/2,0);
+    s+=`<g class="seg" data-ring="${R.k}" data-i="key"><circle cx="${f2(x)}" cy="${f2(y)}" r="${R.k==="ayana"?7.5:8}" fill="${C.safD}"/>${T(x,y+.5,String(n+1),n<9?9:8,{fill:"#fff",weight:700})}</g>`; });
+  s+=`<g id="marks"></g>`;
+  document.getElementById("wheel").innerHTML = s;
+}
+
+function tithiName(i){
+  if(i===14) return ["பௌர்ணமி","Pournami"]; if(i===29) return ["அமாவாசை","Amavasai"];
+  return [D.tithi_ta[i%15], D.tithi_en[i%15]];
+}
+
+/* ---------- approximate sky for "today" (low-precision formulas, ~1°) ---------- */
+function sky(date){
+  const d = date.getTime()/86400000 + 2440587.5 - 2451545.0, rad=Math.PI/180, n=x=>((x%360)+360)%360;
+  const g=n(357.528+0.9856003*d), Ls=n(280.460+0.9856474*d);
+  const sun=n(Ls+1.915*Math.sin(g*rad)+0.020*Math.sin(2*g*rad));
+  const L=n(218.316+13.176396*d), Mm=n(134.963+13.064993*d), Fm=n(93.272+13.229350*d), Dm=n(297.850+12.190749*d);
+  const moon=n(L+6.289*Math.sin(Mm*rad)+1.274*Math.sin((2*Dm-Mm)*rad)+0.658*Math.sin(2*Dm*rad)-0.186*Math.sin(g*rad)-0.114*Math.sin(2*Fm*rad)+0.059*Math.sin((2*Dm-2*Mm)*rad)+0.057*Math.sin((2*Dm-g-Mm)*rad));
+  const ayan = 23.853 + 0.0139693*(d/365.25);   // Lahiri (Chitrapakṣa), approx.
+  const sSun=n(sun-ayan), sMoon=n(moon-ayan);
+  return { tithi:Math.floor(n(moon-sun)/12), naks:Math.floor(sMoon/(360/27)), sunRasi:Math.floor(sSun/30), moonRasi:Math.floor(sMoon/30) };
+}
+function tamilYearStart(date){ const y=date.getFullYear(); return (date.getMonth()>3||(date.getMonth()===3&&date.getDate()>=14))?y:y-1; }
+function samvIndex(date){ return (((tamilYearStart(date)-1987)%60)+60)%60; }
+function kaliElapsed(){ return tamilYearStart(new Date())+3101; }
+
+let NOW = {};
+function computeNow(){
+  const dt=new Date(), s=sky(dt);
+  const mins=(dt.getHours()*60+dt.getMinutes()-360+1440)%1440; // from a nominal 6:00 sunrise
+  NOW = { graha:dt.getDay(), day:Math.floor(mins/180), nadi:mins/24, tithi:s.tithi, naks:s.naks, rasi:s.sunRasi, moonRasi:s.moonRasi,
+          month:s.sunRasi, ritu:Math.floor(s.sunRasi/2), ayana:(s.sunRasi>=3&&s.sunRasi<=8)?0:1, samv:samvIndex(dt), yuga:3, manu:6, brahma:1 };
+}
+function markNow(){
+  let m="";
+  ["graha","tithi","naks","rasi","month","ritu","samv","day"].forEach(k=>{
+    const R=RINGS.find(x=>x.k===k), sp=spans(k)[NOW[k]]; if(!sp) return;
+    m+=`<path class="now" d="${sectorD(R.r[0]+1.5,R.r[1]-1.5,th(sp[0])+.25,th(sp[1])-.25)}"/>`;
+  });
+  document.getElementById("marks").innerHTML=m;
+  const a=th(NOW.nadi/60), [x1,y1]=pt(158,a), [x2,y2]=pt(212,a);
+  document.getElementById("hand").innerHTML=`<line x1="${f2(x1)}" y1="${f2(y1)}" x2="${f2(x2)}" y2="${f2(y2)}" stroke="${C.kum}" stroke-width="3" stroke-linecap="round"/>${dot(212,a,4,C.kum)}`;
+  const [tta]=tithiName(NOW.tithi), nk=D.naks[NOW.naks], mo=D.months[NOW.month];
+  document.getElementById("today").innerHTML =
+    `<span class="lbl">TODAY · APPROXIMATE</span><span class="chips">
+     <span><b>${WEEKDAY[NOW.graha].split(" · ")[1]}</b> (${GRAHA_SA[NOW.graha].split(" ")[0]})</span>
+     <span>Month <b class="ta">${mo[0]}</b> ${mo[1]}</span>
+     <span>${NOW.tithi<15?"Śukla":"Kṛṣṇa"} <b>${tithiName(NOW.tithi)[1]}</b></span>
+     <span>Star <b>${nk[1]}</b></span>
+     <span>Year <b>${D.samv_en[NOW.samv]}</b></span>
+     <span>Nāzhigai <b>≈ ${NOW.nadi.toFixed(1)}</b></span></span>
+     <span class="note">Computed in your browser from mean orbits (Lahiri ayanāṁśa), assuming a 6 AM sunrise. Confirm with your panchāṅgam.</span>`;
+  renderList();
+}
+
+/* ---------- details for any item ---------- */
+const gregSpan = i => { const [m1,d1]=MONTH_START[i], [m2,d2]=MONTH_START[(i+1)%12]; return `≈ ${d1} ${MN[m1-1]} – ${d2-1} ${MN[m2-1]}`; };
+const deg = x => { const d=Math.floor(x), m=Math.round((x-d)*60); return m===60?`${d+1}°`:`${d}°${m?String(m).padStart(2,"0")+"′":""}`; };
+function item(k,i){
+  i = (i==="bm"||i==="ab")?i:+i;
+  const R=RINGS.find(x=>x.k===k);
+  const base={kicker:R?`Ring ${RINGS.indexOf(R)+1} · ${R.n}`:"Centre", g:R?R.g:"brahman"};
+  switch(k){
+    case "brahman": return {kicker:"Centre", title:"Brahman", names:"ॐ · ब्रह्मन् · பிரம்மம்", g:"brahman", rows:[["Nature","Sat-cit-ānanda — being, consciousness, bliss"],["Relation to time","Beyond time (kālātīta); all cycles arise in it"]]};
+    case "graha": { const [ta]=D.grahas[i]; const lord=GRAHA_LORD[i];
+      const rules=D.rasis.filter(r=>r[4]===lord).map(r=>r[2]).join(", ")||"— (shadow graha)";
+      return {...base,title:GRAHA_SA[i],names:`<span class="ta">${ta}</span> · ${D.grahas[i][1]}`,rows:[["Weekday",WEEKDAY[i]],["Rules rāśi",rules],["Colour",`<span class="sw" style="background:${D.grahas[i][2]}"></span>`],["Daśā lord of",D.naks.filter((_,j)=>NAK_LORD[j%9]===lord).map(n=>n[1]).join(", ")]]}; }
+    case "day":
+      if(i==="bm") return {...base,title:"Brahma Muhūrtam",names:"ब्राह्ममुहूर्त · பிரம்ம முகூர்த்தம்",g:"brahmamuhurta",rows:[["Nāzhigai","56 – 58 (from sunrise)"],["Clock time","≈ 4:24 – 5:12 AM, if sunrise is 6 AM"]]};
+      if(i==="ab") return {...base,title:"Abhijit Muhūrtam",names:"अभिजित् · அபிஜித்",g:"muhurta",rows:[["Nāzhigai","14 – 16, centred on local noon"],["Clock time","≈ 11:36 AM – 12:24 PM, if sunrise is 6 AM"],["Muhūrta","8th of the day"]]};
+      { const h0=6+i*3, f=h=>{h%=24;return `${(h%12)||12} ${h<12?"AM":"PM"}`;};
+        return {...base,title:`${i<4?"Day":"Night"} Jāmam ${i%4+1}`,names:"याम · ஜாமம்",g:"jamam",rows:[["Nāzhigai",`${i*7.5} – ${(i+1)*7.5}`],["Clock time",`≈ ${f(h0)} – ${f(h0+3)} (6 AM sunrise)`],["Muhūrtas",`${i*3.75+1} – ${(i+1)*3.75} of 30`.replace(/\.75/g,"¾").replace(/\.5/g,"½").replace(/\.25/g,"¼")]]}; }
+    case "tithi": { const [ta,en]=tithiName(i), sh=i<15, p=i%15;
+      const sa=i===14?"Pūrṇimā":i===29?"Amāvāsyā":PAKSHA_SA[p];
+      return {...base,title:`${sh?"Śukla":"Kṛṣṇa"} ${sa}`,names:`<span class="ta">${ta}</span> · ${en}`,rows:[["Pakṣa",sh?"Śukla — valarpirai (waxing)":"Kṛṣṇa — theipirai (waning)"],["Number",`${i+1} of 30`],["Moon ahead of Sun",`${i*12}° – ${(i+1)*12}°`]]}; }
+    case "naks": { const [ta,tr,sk]=D.naks[i], a0=i*360/27, a1=a0+360/27, r0=Math.floor(a0/30), r1=Math.floor((a1-0.001)/30);
+      return {...base,title:sk,names:`<span class="ta">${ta}</span> · ${tr}`,rows:[["Number",`${i+1} of 27`],["Sidereal span",`${deg(a0)} – ${deg(a1)}`],["Rāśi",r0===r1?D.rasis[r0][2]:`${D.rasis[r0][2]} / ${D.rasis[r1][2]}`],["Daśā lord",NAK_LORD[i%9]],["Pādas","4 × 3°20′"]]}; }
+    case "rasi": { const [g,ta,sk,en,lord]=D.rasis[i]; const st=Math.floor(i*30/(40/3)), en2=Math.floor((i*30+29.999)/(40/3));
+      const nk=[]; for(let j=st;j<=en2;j++) nk.push(D.naks[j][1]);
+      return {...base,title:`${g}\uFE0E ${sk}`,names:`<span class="ta">${ta}</span> · ${en}`,rows:[["Lord",lord],["Sidereal span",`${i*30}° – ${i*30+30}°`],["Nakṣatras",nk.join(", ")],["Tamil month",`${D.months[i][1]} (Sun in ${sk})`]]}; }
+    case "month": { const [ta,tr,sk]=D.months[i]; return {...base,title:tr,names:`<span class="ta">${ta}</span> · lunar ${sk}`,rows:[["Sun in",D.rasis[i][2]],["Dates",gregSpan(i)+" (varies by a day)"],["Ṛtu",D.ritus[Math.floor(i/2)][0]],["Ayana",(i>=3&&i<=8)?"Dakṣiṇāyanam":"Uttarāyaṇam"]]}; }
+    case "ritu": { const [sa,ta,en]=D.ritus[i]; return {...base,title:`${sa} Ṛtu`,names:`<span class="ta">${ta}</span> · ${en}`,rows:[["Tamil months",`${D.months[2*i][1]}, ${D.months[2*i+1][1]}`],["Approx.",`${gregSpan(2*i).split(" – ")[0].replace("≈ ","")} – ${gregSpan(2*i+1).split(" – ")[1]}`]]}; }
+    case "ayana": return i===0
+      ? {...base,title:"Dakṣiṇāyanam",names:"दक्षिणायन · தட்சிணாயனம்",rows:[["Months","Aadi → Margazhi"],["Begins","Karkaṭaka saṅkrānti, ≈ 17 July"],["Meaning","The Sun’s southward course; the night of the Devas"]]}
+      : {...base,title:"Uttarāyaṇam",names:"उत्तरायण · உத்தராயணம்",rows:[["Months","Thai → Aani"],["Begins","Makara saṅkrānti — Pongal, ≈ 14 January"],["Meaning","The Sun’s northward course; the day of the Devas"]]};
+    case "samv": { const y0=1987+i, now=new Date().getFullYear(), ys=[]; for(let y=y0-120;y<=now+60;y+=60) if(y>=1867) ys.push(`${y}–${String(y+1).slice(2)}`);
+      return {...base,title:D.samv_en[i],names:`<span class="ta">${D.samv_ta[i]}</span> · year ${i+1} of 60`,rows:[["Tamil years",ys.slice(-3).join(" · ")],["Begins","Chithirai 1, ≈ 14 April"],...(i===NOW.samv?[["Now","The current year"]]:[])]}; }
+    case "yuga": { const [name,ta,yrs,q,,feet]=D.yugas[i]; return {...base,title:name,names:`<span class="ta">${ta}</span>`,rows:[["Length",`${yrs} (${q*1200} divine years incl. sandhis)`],["Share of a Mahāyuga",`${q}/10`],["Dharma",`${feet} — stands on ${q} foot${q>1?"/feet":""}`.replace("foot/feet","feet")],...(i===3?[["Now",`≈ ${kaliElapsed().toLocaleString("en-IN")} years elapsed (from 3102 BCE)`]]:[])],g:i===3?"kali":"mahayuga"}; }
+    case "manu": return {...base,title:`${D.manus[i]} Manu`,names:`Manvantara ${i+1} of 14`,rows:[["Length","71 Mahāyugas ≈ 30,67,20,000 yrs"],["Status",i<6?"Past":i===6?"Current — we are in its 28th Mahāyuga":"Yet to come"]]};
+    case "brahma": return i===0
+      ? {...base,title:"Prathama Parārdha",names:"प्रथम परार्ध",g:"parardha",rows:[["Brahmā’s years","1 – 50"],["Ended with","The Pādma Kalpa"]]}
+      : {...base,title:"Dvitīya Parārdha",names:"द्वितीय परार्ध",g:"parardha",rows:[["Brahmā’s years","51 – 100"],["Now","51st year, 1st day — the Śveta-Varāha Kalpa"]]};
+  }
+}
+
+/* ---------- sheet ---------- */
+const sheet=document.getElementById("sheet"), body=document.getElementById("sheet-body");
+let lastFocus=null;
+function openSheet(html){ body.innerHTML=html; sheet.classList.add("open"); lastFocus=document.activeElement; sheet.querySelector(".close").focus({preventScroll:true}); }
+function closeSheet(){ sheet.classList.remove("open"); clearSel(); if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true}); }
+document.getElementById("sheet-close").onclick=closeSheet;
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&sheet.classList.contains("open")) closeSheet(); });
+function srcHtml(keys){ return `<div class="src"><b>SOURCES</b>${keys.map(k=>`<a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].t)} <span style="color:var(--mute)">· ${SRC[k].w}</span></a>`).join("")}</div>`; }
+function showItem(k,i){
+  const it=item(k,i); if(!it) return; const gl=G[it.g];
+  openSheet(`<div class="kicker">${esc(it.kicker)}</div><h3 id="sheet-title">${it.title}</h3><p class="names">${it.names||""}</p>
+    <dl>${(it.rows||[]).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>
+    ${gl?`<p class="def"><b>${esc(gl.t)}.</b> ${esc(gl.d)}</p>${srcHtml(gl.s)}`:""}`);
+  select(k,i);
+}
+function showTerm(key){ const g=G[key]; if(!g) return; clearSel();
+  openSheet(`<div class="kicker">Glossary</div><h3 id="sheet-title">${esc(g.t)}</h3><p class="names">${esc(g.n)}</p><p class="def">${esc(g.d)}</p>${srcHtml(g.s)}`); }
+
+/* selection outline */
+function clearSel(){ const s=document.querySelector("#wheel .sel"); if(s) s.remove(); }
+function select(k,i){ clearSel(); const R=RINGS.find(x=>x.k===k); if(!R||i==="key") return;
+  let d;
+  if(i==="bm"||i==="ab"){ const [a,b]=i==="bm"?[56,58]:[14,16]; d=sectorD(207,214,th(a/60),th(b/60)); }
+  else { const sp=spans(k), list=k==="ayana"&&+i===1?[sp[1],sp[2]]:[sp[+i]]; d=list.map(p=>sectorD(R.r[0],R.r[1],th(p[0]),th(p[1]))).join(""); }
+  document.getElementById("marks").insertAdjacentHTML("afterend",`<path class="sel" d="${d}"/>`); }
+
+/* ---------- ring explorer (lists: the readable view on phones) ---------- */
+let curRing="naks";
+const INTRO = {
+  graha:"The nine grahas. Seven give their names to the weekdays.", day:"A day runs sunrise to sunrise: 60 nāzhigai of 24 minutes, in 8 jāmams of 3 hours.",
+  tithi:"Thirty lunar days: fifteen waxing to Pournami, fifteen waning to Amāvāsai.", naks:"Twenty-seven lunar mansions of 13°20′ each, starting from Aśvinī at the start of Meṣa.",
+  rasi:"Twelve sidereal signs of 30°. The Sun’s rāśi names the Tamil month.", month:"The Tamil solar months: each begins as the Sun enters the next rāśi.",
+  ritu:"Six seasons of two months each.", ayana:"The Sun’s northern and southern courses.", samv:"The sixty-year cycle. The year turns on Chithirai 1.",
+  yuga:"The four ages of one Mahāyuga, drawn to scale on the wheel.", manu:"The fourteen Manus of the present Kalpa.", brahma:"The hundred years of Brahmā, in two halves."
+};
+function rowsFor(k){
+  const L=[];
+  const n = {graha:9,day:8,tithi:30,naks:27,rasi:12,month:12,ritu:6,ayana:2,samv:60,yuga:4,manu:14,brahma:2}[k];
+  for(let i=0;i<n;i++){
+    let ta="",en="",r="";
+    switch(k){
+      case "graha": ta=D.grahas[i][0]; en=GRAHA_SA[i]; r=`<span class="sw" style="background:${D.grahas[i][2]}"></span> ${WEEKDAY[i].split(" · ")[0]}`; break;
+      case "day": ta=`${i<4?"Day":"Night"} Jāmam ${i%4+1}`; en=`Nāzhigai ${i*7.5}–${(i+1)*7.5}`; r=`≈ ${((6+i*3)%12)||12}${(6+i*3)%24<12?"am":"pm"}`; break;
+      case "tithi": [ta,en]=tithiName(i); r=i<15?"Śukla":"Kṛṣṇa"; break;
+      case "naks": ta=D.naks[i][0]; en=`${D.naks[i][1]} · ${D.naks[i][2]}`; r=`${deg(i*360/27)}`; break;
+      case "rasi": ta=D.rasis[i][1]; en=`${D.rasis[i][2]} · ${D.rasis[i][3]}`; r=`lord ${D.rasis[i][4]}`; break;
+      case "month": ta=D.months[i][0]; en=`${D.months[i][1]} · ${D.months[i][2]}`; r=gregSpan(i).replace("≈ ",""); break;
+      case "ritu": ta=D.ritus[i][1]; en=`${D.ritus[i][0]} · ${D.ritus[i][2]}`; r=`${D.months[2*i][1]}–${D.months[2*i+1][1]}`; break;
+      case "ayana": ta=i?"உத்தராயணம்":"தட்சிணாயனம்"; en=i?"Uttarāyaṇam":"Dakṣiṇāyanam"; r=i?"Thai → Aani":"Aadi → Margazhi"; break;
+      case "samv": ta=D.samv_ta[i]; en=D.samv_en[i]; { const y=1987+i+60*Math.round((tamilYearStart(new Date())-1987-i)/60); r=`${y}–${String(y+1).slice(2)}`; } break;
+      case "yuga": ta=D.yugas[i][1]; en=D.yugas[i][0]; r=D.yugas[i][2]; break;
+      case "manu": ta=D.manus[i]; en=i<6?"past":i===6?"current":"to come"; r=`${i+1}`; break;
+      case "brahma": ta=i?"Dvitīya Parārdha":"Prathama Parārdha"; en=i?"years 51–100 · now":"years 1–50"; r=""; break;
+    }
+    const isNow = NOW[k]===i;
+    const taCls = /[\u0B80-\u0BFF]/.test(ta)?"ta":"";
+    L.push(`<button type="button" class="row${isNow?" is-now":""}" data-ring="${k}" data-i="${i}"><span class="i">${i+1}</span><span class="m"><span class="${taCls}" style="font-weight:700">${esc(ta)}</span>${isNow?'<span class="badge">NOW</span>':""}<br><span class="en">${esc(en)}</span></span><span class="r">${r}</span></button>`);
+  }
+  return L.join("");
+}
+function renderList(){
+  document.getElementById("list").innerHTML=rowsFor(curRing);
+  const R=RINGS.find(x=>x.k===curRing);
+  document.getElementById("ring-intro").innerHTML=`${INTRO[curRing]} <button class="term" data-g="${R.g}">About ${esc(G[R.g].t)} &amp; sources</button>`;
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.k===curRing)));
+}
+function setRing(k,focusWheel){
+  curRing=k; renderList();
+  const w=document.getElementById("wheel"); w.classList.add("focus");
+  w.querySelectorAll(".ring").forEach(g=>g.classList.toggle("on",g.dataset.ringG===k));
+  clearTimeout(setRing.t); setRing.t=setTimeout(()=>w.classList.remove("focus"),1600);
+}
+document.getElementById("chips").innerHTML=RINGS.map((R,i)=>`<button type="button" class="chip" data-k="${R.k}" aria-pressed="false"><span class="n">${i+1}</span>${esc(R.n)}</button>`).join("");
+document.getElementById("chips").addEventListener("click",e=>{ const c=e.target.closest(".chip"); if(c) setRing(c.dataset.k); });
+document.getElementById("list").addEventListener("click",e=>{ const r=e.target.closest(".row"); if(r) showItem(r.dataset.ring,r.dataset.i); });
+document.addEventListener("click",e=>{ const t=e.target.closest(".term"); if(t){ e.preventDefault(); showTerm(t.dataset.g); } });
+
+/* graha list + sources list */
+document.getElementById("graha-list").innerHTML=D.grahas.map((g,i)=>`<div><span class="sw" style="background:${g[2]};border-color:${g[3]||"rgba(0,0,0,.18)"}"></span><b style="font-weight:600">${GRAHA_SA[i].split(" ")[0]}</b><span class="ta">${g[0]}</span><span class="d">${WEEKDAY[i]==="—"?(i===7?"north node":"south node"):WEEKDAY[i]}</span></div>`).join("");
+document.getElementById("src-list").innerHTML=Object.values(SRC).map(s=>`<li><a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a> <span class="w">· ${s.w}</span></li>`).join("");
+
+/* ---------- wheel: tap, pinch, drag, zoom ---------- */
+const svg=document.getElementById("wheel");
+const V={x:0,y:0,s:1}; const MAXS=6;
+function applyView(){ V.s=Math.min(MAXS,Math.max(1,V.s)); const h=750/V.s, lim=750-h; V.x=Math.max(-lim,Math.min(lim,V.x)); V.y=Math.max(-lim,Math.min(lim,V.y));
+  svg.setAttribute("viewBox",`${f2(V.x-h)} ${f2(V.y-h)} ${f2(2*h)} ${f2(2*h)}`); svg.classList.toggle("zoomed",V.s>1.01); }
+function zoomAt(factor,cx,cy){ // cx,cy in svg units
+  const ns=Math.min(MAXS,Math.max(1,V.s*factor)), k=V.s/ns; V.x=cx-(cx-V.x)*k; V.y=cy-(cy-V.y)*k; V.s=ns; applyView(); }
+function toSvg(clientX,clientY){ const r=svg.getBoundingClientRect(), h=750/V.s; return [V.x-h+(clientX-r.left)/r.width*2*h, V.y-h+(clientY-r.top)/r.height*2*h]; }
+document.getElementById("zin").onclick=()=>zoomAt(1.6,V.x,V.y);
+document.getElementById("zout").onclick=()=>zoomAt(1/1.6,V.x,V.y);
+document.getElementById("zreset").onclick=()=>{V.x=V.y=0;V.s=1;applyView();};
+svg.addEventListener("wheel",e=>{ if(!(e.ctrlKey||e.metaKey||V.s>1.01)) return; e.preventDefault(); const [x,y]=toSvg(e.clientX,e.clientY); zoomAt(Math.exp(-e.deltaY*0.0018),x,y); },{passive:false});
+const P=new Map(); let moved=0, pinch=null;
+svg.addEventListener("pointerdown",e=>{ P.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=0;
+  if(P.size===2){ const [a,b]=[...P.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:V.s}; } });
+svg.addEventListener("pointermove",e=>{ if(!P.has(e.pointerId)) return; const prev=P.get(e.pointerId); P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(P.size===2&&pinch){ const [a,b]=[...P.values()], d=Math.hypot(a.x-b.x,a.y-b.y); const [cx,cy]=toSvg((a.x+b.x)/2,(a.y+b.y)/2);
+    zoomAt((pinch.s*d/pinch.d)/V.s,cx,cy); moved+=10; return; }
+  if(V.s>1.01&&P.size===1){ const r=svg.getBoundingClientRect(), k=1500/V.s/r.width; const dx=e.clientX-prev.x, dy=e.clientY-prev.y; moved+=Math.abs(dx)+Math.abs(dy); V.x-=dx*k; V.y-=dy*k; applyView(); } });
+const up=e=>{ P.delete(e.pointerId); if(P.size<2) pinch=null; };
+svg.addEventListener("pointerup",up); svg.addEventListener("pointercancel",up); svg.addEventListener("pointerleave",up);
+svg.addEventListener("click",e=>{ if(moved>8) return; const s=e.target.closest("[data-ring]"); if(!s) return;
+  const k=s.dataset.ring, i=s.dataset.i; if(i==="key"){ setRing(k); document.getElementById("h-rings").scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  if(k!=="brahman") { curRing=k; renderList(); } showItem(k,i); });
+
+/* ---------- go ---------- */
+computeNow(); draw(); markNow();
+setInterval(()=>{ computeNow(); markNow(); }, 60000);
+</script>
+</body>
+</html>
