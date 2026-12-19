@@ -1,0 +1,76 @@
+# Everything the WhatsApp bot says. Edit, run `npm test`, then `npm run bot:deploy`.
+# Placeholders: {salutation} {name} {city} {app_url}. WhatsApp formatting works (*bold*, _italic_).
+
+name: SURYA VADYAAR
+app_url: https://claritypath.us/surya-vadyaar/
+logo_url: https://claritypath.us/surya-vadyaar/brand/surya-vadyaar.png
+
+# Used for {name} until someone sends "name <what to call them>". May be empty.
+address: ""
+
+# Chosen by the clock in the person's city.
+salutations:
+  morning: "Suprabhatam"        # before 12 noon
+  afternoon: "Namaskaram"       # noon to 5 pm
+  evening: "Shubha sandhya"     # after 5 pm
+
+# A message that is exactly one of these gets the welcome, with the logo.
+greetings: [hi, hello, hey, namaskaram, namaste, vanakkam, start, good morning, good evening]
+welcome: |
+  {salutation} {name}.
+  This is *SURYA VADYAAR*, by ClarityPath, named in memory of our family priest.
+  Times are reckoned for {city}. Send *menu* to see what you can ask.
+
+thanks: [thanks, thank you, nandri, dhanyavadam]
+thanks_reply: "Subham {name}."
+
+menu: |
+  *SURYA VADYAAR*
+  1 or *rk*: rahu kalam today
+  2 or *p*: today's panchangam
+  3 or *am*: next Amavasai
+  4 or *ek*: next Ekadasi
+  5 or *dp*: next Deepavali
+  *y*: the yuga we are in
+  Add a day to the first two: *rk tomorrow*
+
+  *city Salem, Tamil Nadu*: set your city
+  *name Lakshmi*: what to call you
+  *forget*: erase what I keep about you
+
+# What you type, then what it means. The meaning is a question, or "menu".
+# A shortcut may be followed by a day: "rk tomorrow".
+shortcuts:
+  "1": rahu kalam
+  "2": panchang
+  "3": next amavasai
+  "4": next ekadasi
+  "5": deepavali
+  rk: rahu kalam
+  p: panchang
+  am: next amavasai
+  po: next pournami
+  ek: next ekadasi
+  pr: next pradosham
+  dp: deepavali
+  y: yuga
+  "?": menu
+
+# Added under each answer. May be empty.
+sign_off: "_Shubham_"
+
+city_set: "Done. Times are now reckoned for {city}."
+city_unknown: "I could not find that city. Try the name with its state or country: *city Salem, Oregon*."
+city_hint: "_Send *city <name>* to get times for your own city._"
+name_set: "{salutation} {name}. I will call you that."
+forgotten: "Done. I no longer keep your name or city."
+jatakam: "Jatakam charts are in the app, where birth details stay on your device: {app_url}"
+unknown: "I did not follow that. Send *menu* to see what you can ask."
+error: "Something went wrong on my side. Please try again in a little while."
+
+default_city:
+  name: Chennai, Tamil Nadu, India
+  lat: 13.0827
+  lon: 80.2707
+  elevation: 0
+  timeZone: Asia/Kolkata

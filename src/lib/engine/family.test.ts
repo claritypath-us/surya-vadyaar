@@ -3,7 +3,7 @@ import type { Place } from './astro';
 import type { CityFile } from './cities';
 import { familyEvents, parseTithi, type FamilyMember } from './family';
 import { DEFAULT_RITUAL_PLACE, findPlace, parseKulaDate, readKula } from './kula';
-import { pravaraFor, vedicRoots } from './roots';
+import { inheritRoots, pravaraFor, vedicRoots } from './roots';
 
 const chennai: Place = DEFAULT_RITUAL_PLACE;
 const cities: CityFile = { zones: ['Asia/Kolkata'], cities: [['Chennai', 'Tamil Nadu', 'India', 13.09, 80.28, 0], ['Madurai', 'Tamil Nadu', 'India', 9.92, 78.12, 0], ['Kerala', 'Elsewhere', 'Japan', 1, 1, 0]] };
@@ -16,6 +16,16 @@ describe('Vedic roots', () => {
       ['Veda', 'Yajur'], ['Shakha', 'Krishna / Taittiriya'], ['Sutra', 'Apastamba'], ['Kula Devatha', 'Shasta'],
     ]);
     expect(rows.every((r) => r.help?.text)).toBe(true);
+  });
+
+  it("gives a wife exactly her husband's lineage, blanks included", () => {
+    const people = [
+      { id: 'father', vedic: { gotra: 'Kashyapa', veda: 'Sama' } },
+      { id: 'wife', vedic: { veda: 'Rig', sutra: 'Apastamba', nakshatra: 'Rohini' } as Record<string, unknown> },
+      { id: 'husband', vedic: { gotra: 'Harita', veda: 'Yajur' } },
+    ];
+    inheritRoots(people, [{ father: 'father', children: ['wife'] }, { father: 'husband', mother: 'wife' }]);
+    expect(people[1]?.vedic).toEqual({ gotra: 'Harita', veda: 'Yajur', nakshatra: 'Rohini' });
   });
 
   it('does not invent a pravara', () => {

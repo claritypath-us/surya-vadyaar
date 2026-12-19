@@ -105,7 +105,7 @@ const INHERITED = ['gotra', 'veda', 'shakha', 'sutra', 'kula_devatha'] as const;
 /**
  * Fill in paternal lineage: a child takes the father's gotra, Veda, shakha,
  * sutra and kula devatha where none is recorded, and a wife takes her
- * husband's. Changes the people in place.
+ * husband's, blanks included. Changes the people in place.
  */
 export function inheritRoots(people: LineagePerson[], families: LineageFamily[]): void {
   const byId = new Map(people.map((p) => [p.id, p]));
@@ -129,7 +129,8 @@ export function inheritRoots(people: LineagePerson[], families: LineageFamily[])
       if (value && at !== person.id) set(person, field, value);
     }
   }
-  // A woman marries into her husband's lineage; her nakshatra stays her own.
+  // A married woman's lineage is her husband's, even where his is blank; her
+  // nakshatra stays her own.
   for (const family of families) {
     const husband = byId.get(family.father ?? '');
     const wife = byId.get(family.mother ?? '');
@@ -137,6 +138,7 @@ export function inheritRoots(people: LineagePerson[], families: LineageFamily[])
     for (const field of INHERITED) {
       const value = text(husband, field);
       if (value) set(wife, field, value);
+      else if (wife.vedic) delete wife.vedic[field];
     }
   }
 }

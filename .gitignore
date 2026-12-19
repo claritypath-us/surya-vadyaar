@@ -1,5 +1,7 @@
 node_modules/
 dist/
+dist-bot/
+.wrangler/
 *.ics
 *-backup.json
 __pycache__/

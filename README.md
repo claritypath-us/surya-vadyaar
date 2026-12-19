@@ -12,6 +12,14 @@ entirely in your browser (Drik ganita). What you enter stays on your device.
 - **Timeline**: slide from before the Earth formed to the end of the present
   kalpa. Events are in `src/lib/engine/timeline.yml`.
 - **Jatakam report**: print or save as PDF.
+- **Vedic roots**: gotra, pravara and its type, Veda, shakha, sutra and kula
+  devatha for each family member.
+- **Calendar**: month, day-sheet and list views with South Indian and Indian
+  festivals and your family's shraddha, janma nakshatra, birthdays and
+  anniversaries. Print the whole year, or save it as `.ics`.
+- **KULA**: import a `.kula` family tree. [KULA](https://claritypath.us/family/)
+  also uses this app's engine for its own Vedic features, but nothing here
+  needs KULA.
 
 ```bash
 npm install
@@ -25,8 +33,7 @@ to "GitHub Actions".
 
 City data: [GeoNames](https://www.geonames.org/), CC BY 4.0.
 
-## Chat bot (later)
+## WhatsApp bot
 
-`dist/lib/vadyaar-engine.js` has what a bot needs: `askFacts`, `buildMessages`,
-`templatesFor`, `complete`. It can read providers and templates from an exported
-profile (version 2 JSON).
+Answers from the same engine. Wording and shortcuts are in `bot/bot.yml`; setup
+is in [`bot/README.md`](bot/README.md).

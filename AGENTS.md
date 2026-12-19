@@ -1,7 +1,8 @@
 # SURYA VADYAAR
 
 Svelte 5 + Vite + TypeScript + Tailwind v4 SPA, hash routing, PWA, GitHub Pages
-(`base: '/surya-vadyaar/'`). No backend.
+(`base: '/surya-vadyaar/'`). The app has no backend; the WhatsApp bot in `bot/`
+is a separate Cloudflare Worker.
 
 ## Exceptions to the codebox and ClarityPath defaults
 
@@ -10,8 +11,12 @@ Svelte 5 + Vite + TypeScript + Tailwind v4 SPA, hash routing, PWA, GitHub Pages
 
 ## Rules for changes
 
-- `src/lib/engine/` is pure TypeScript with no DOM or storage access: Kula and a
-  future WhatsApp bot import it. Keep it that way.
+- `src/lib/engine/` is pure TypeScript with no DOM or storage access: Kula and the
+  WhatsApp bot import it. Keep it that way.
+- KULA loads the built `dist/lib/vadyaar-engine.js` at runtime. Bump
+  `ENGINE_CONTRACT` (`engine/index.ts`) on a breaking change and update KULA's
+  `docs/assets/vadyaar.js`; deploy this app before KULA.
+- Gotras, pravaras and lineage help text: `engine/roots.json`.
 - Drik ganita, Lahiri ayanamsha. Festival rules live in `engine/rules.yml`; add a
   test with a published date for every rule changed.
 - User data stays in IndexedDB, grouped into profiles (`src/lib/db.ts`); none is
@@ -28,6 +33,9 @@ Svelte 5 + Vite + TypeScript + Tailwind v4 SPA, hash routing, PWA, GitHub Pages
   on the page. Keep visible only what someone needs to decide before acting.
 - Graha artwork: originals in `public/brand/*.jpeg` (untracked); the app uses the
   192px copies in `public/graha/`.
+- Bot wording, salutations and shortcuts live in `bot/bot.yml`, not in code. Its
+  secrets come from vault context `suryavadyaar`. It keeps only a name and city
+  per person, never message text or phone numbers.
 - No real person's birth data in code, tests or fixtures.
 - `npm test`, `npm run check` and `npm run build` must pass.
 - `scripts/make_fixtures.py` regenerates Swiss Ephemeris reference values;

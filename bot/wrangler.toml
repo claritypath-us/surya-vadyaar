@@ -1,0 +1,22 @@
+name = "surya-vadyaar-bot"
+main = "../dist-bot/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+VAULT_URL = "https://webenv.info-claritypath.workers.dev"
+VAULT_CONTEXT = "suryavadyaar"
+# Match the version shown on the app's API Setup page in Meta.
+GRAPH_VERSION = "v23.0"
+
+# Worker-to-Worker calls on one account must use a service binding, not the public URL.
+[[services]]
+binding = "VAULT"
+service = "webenv"
+
+# Names and cities people set. Wrangler creates the namespace on first deploy.
+[[kv_namespaces]]
+binding = "BOT_STATE"
+
+[observability]
+enabled = true

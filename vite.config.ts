@@ -8,5 +8,5 @@ const REPO_BASE = '/surya-vadyaar/';
 export default defineConfig(({ command, isPreview }) => ({
   base: process.env.VITE_BASE ?? (command === 'build' || isPreview ? REPO_BASE : '/'),
   plugins: [tailwindcss(), svelte()],
-  test: { environment: 'node', include: ['src/**/*.test.ts'] },
+  test: { environment: 'node', include: ['src/**/*.test.ts', 'bot/**/*.test.ts'] },
 }));
