@@ -38,7 +38,7 @@ npm run bot:deploy
 2. **Token**: in Business settings create a system user and a permanent token
    with `whatsapp_business_messaging`. The token on the API Setup page expires
    within a day.
-3. **Vault**: create `worker/secrets/suryavadyaar.secrets.csv` in the `webenv`
+3. **Vault**: create `worker/secrets/suryavadyaar.secrets.csv` in the `vault`
    repo with these keys, then `npx wrangler deploy` there:
 
    | Key | Value |
@@ -53,7 +53,15 @@ npm run bot:deploy
    ```bash
    npx wrangler whoami
    npm run bot:deploy
-   npx wrangler secret put VAULT_TOKEN -c bot/wrangler.toml
+   ```
+
+   Then give the bot its own vault token, which can read only its context. Run
+   these in the `vault` folder; the token is never shown:
+
+   ```bash
+   edgevault token add surya-vadyaar --contexts suryavadyaar \
+     | npx wrangler secret put VAULT_TOKEN -c ../surya-vadyaar/bot/wrangler.toml
+   npx wrangler secret put VAULT_APP_TOKENS < tokens.json
    ```
 
 5. **Webhook**: in the Meta app, WhatsApp, Configuration, set the Callback URL

@@ -31,7 +31,7 @@ const config = parseConfig(configText);
 let secrets: Promise<Secrets> | undefined;
 let cities: Promise<CityFile> | undefined;
 
-/** Read one value from the webenv vault; an absent optional key is empty. */
+/** Read one value from the edgevault vault; an absent optional key is empty. */
 async function fromVault(env: Env, key: string, optional = false): Promise<string> {
   const response = await env.VAULT.fetch(`${env.VAULT_URL}/v1/secrets/${env.VAULT_CONTEXT}/${key}`, { headers: { Authorization: `Bearer ${env.VAULT_TOKEN}` } });
   if (optional && response.status === 404) return '';
