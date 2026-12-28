@@ -1,5 +1,5 @@
 /** Daily panchangam and the auspicious/inauspicious periods of a day. */
-import { elongation, karanaAt, lunarMonth, nakshatraAt, nextChange, sunEvent, sunSignAt, tithiAt, yogaAt, type LunarMonth, type Place } from './astro';
+import { elongation, karanaAt, lunarMonth, moonEvent, nakshatraAt, nextChange, sunEvent, sunSignAt, tithiAt, yogaAt, type LunarMonth, type Place } from './astro';
 import { NAKSHATRAS, NAKSHATRAS_TAMIL, TAMIL_MONTHS, WEEKDAYS, YOGAS, karanaName, tithiName } from './names';
 import { addDays, toInstant, weekdayOf } from './time';
 
@@ -8,6 +8,9 @@ export interface Span { start: Date; end: Date }
 
 /** Sunrise, sunset and following sunrise of one civil day. */
 export interface SunTimes { sunrise: Date; sunset: Date; nextSunrise: Date }
+
+/** Moonrise and moonset of one Hindu day (sunrise to next sunrise); null when the day has none. */
+export interface MoonTimes { moonrise: Date | null; moonset: Date | null }
 
 const sunCache = new Map<string, SunTimes>();
 
@@ -22,6 +25,12 @@ export function sunTimes(date: string, place: Place): SunTimes {
     sunCache.set(key, times);
   }
   return times;
+}
+
+/** Moonrise and moonset between a civil date's sunrise and the next. Either may fall after midnight. */
+export function moonTimes(date: string, place: Place): MoonTimes {
+  const { sunrise, nextSunrise } = sunTimes(date, place);
+  return { moonrise: moonEvent(place, 1, sunrise, nextSunrise), moonset: moonEvent(place, -1, sunrise, nextSunrise) };
 }
 
 /**
@@ -54,7 +63,7 @@ export function dayPeriods(date: string, place: Place): { rahu: Span; yamagandam
 export interface Limb { index: number; name: string; endsAt: Date }
 
 /** The five limbs plus calendar context for one day. */
-export interface DayPanchang {
+export interface DayPanchang extends MoonTimes {
   date: string; weekday: string; sunrise: Date; sunset: Date;
   tithi: Limb; nakshatra: Limb & { tamil: string }; yoga: Limb; karana: Limb;
   tamil: { month: number; monthName: string; day: number }; lunar: LunarMonth;
@@ -71,7 +80,7 @@ export function dayPanchang(date: string, place: Place): DayPanchang {
   const nakshatra = limb(nakshatraAt, (i) => NAKSHATRAS[i - 1] as string);
   const tamil = tamilDate(date, place);
   return {
-    date, weekday: WEEKDAYS[weekdayOf(date)] as string, sunrise, sunset,
+    date, weekday: WEEKDAYS[weekdayOf(date)] as string, sunrise, sunset, ...moonTimes(date, place),
     tithi: { ...limb(tithiAt, tithiName) },
     nakshatra: { ...nakshatra, tamil: NAKSHATRAS_TAMIL[nakshatra.index - 1] as string },
     yoga: limb(yogaAt, (i) => YOGAS[i - 1] as string),

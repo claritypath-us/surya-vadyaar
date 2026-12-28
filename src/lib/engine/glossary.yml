@@ -5,6 +5,7 @@ pada: { title: Pada, text: "A quarter of a nakshatra, 3°20'. It refines the rea
 yoga: { title: Yoga, text: "One of 27 divisions of the combined longitudes of the Sun and Moon." }
 karana: { title: Karana, text: "Half a tithi. Eleven karanas repeat through the month." }
 vara: { title: Vara, text: "The weekday. The Vedic day runs from sunrise to the next sunrise." }
+moonTimes: { title: Moonrise and moonset, text: "Those between this sunrise and the next. The Moon rises and sets about 50 minutes later each day, so now and then a day has no moonrise or no moonset." }
 rashi: { title: Rashi, text: "The moon sign: the sidereal zodiac sign the Moon occupied at birth." }
 lagna: { title: Lagna, text: "The ascendant: the sign rising in the east at the moment and place of birth. It changes about every two hours, so the birth time matters." }
 chart: { title: Reading the chart, text: "South Indian style: the twelve signs stay in fixed boxes, running clockwise from Meena at top left. Each medallion is a graha in the sign it occupied; La marks the lagna. Tap one for details." }

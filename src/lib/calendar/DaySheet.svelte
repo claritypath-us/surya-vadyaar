@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { dayPanchang, RASHIS, TAMIL_MONTHS, yugaFor, type CalendarEvent, type Place } from '../engine';
+  import { dayPanchang, localDate, RASHIS, TAMIL_MONTHS, yugaFor, type CalendarEvent, type Place } from '../engine';
   import { clock, spanText } from '../format';
   import Term from '../Term.svelte';
   import { groupOf, MONTH_NAMES, shortLabel } from './entries';
@@ -21,7 +21,7 @@
     ['Karana', day.karana.name, day.karana.endsAt, 'karana'],
   ] as const);
   /** A time of this Hindu day, marked when it falls after the next midnight. */
-  const when = (t: Date) => (t.getTime() - day.sunrise.getTime() > 16 * 3_600_000 ? `${clock(t, place)} (next day)` : clock(t, place));
+  const when = (t: Date) => (localDate(t, place.timeZone) > date ? `${clock(t, place)} (next day)` : clock(t, place));
 </script>
 
 <article class="sheet">
@@ -47,6 +47,7 @@
     <dl class="limbs">
       {#each limbs as [name, value, ends, term]}<div><dt>{name} <Term id={term} /></dt><dd>{value} <small>until {when(ends)}</small></dd></div>{/each}
       <div><dt>Sunrise · Sunset</dt><dd>{clock(day.sunrise, place)} · {clock(day.sunset, place)}</dd></div>
+      <div><dt>Moonrise · Moonset <Term id="moonTimes" /></dt><dd>{day.moonrise ? when(day.moonrise) : 'None'} · {day.moonset ? when(day.moonset) : 'None'}</dd></div>
       <div><dt>Aparahna <Term id="aparahna" /></dt><dd>{spanText(day.periods.aparahna, place)}</dd></div>
       <div><dt>Chandrashtamam</dt><dd>{RASHIS[(moonRashi + 5) % 12]} <small>{day.nakshatra.tamil} moon</small></dd></div>
     </dl>

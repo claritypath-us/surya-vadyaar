@@ -125,6 +125,30 @@ describe('panchangam and personal days', () => {
     expect(day.tithi.endsAt.getTime()).toBeGreaterThan(day.sunrise.getTime());
   });
 
+  it('matches Swiss Ephemeris moonrise and moonset, including days without one', () => {
+    const atlanta: Place = { name: 'Atlanta', lat: 33.7488, lon: -84.388, elevation: 0, timeZone: 'America/New_York' };
+    const cases: [Place, string, string | null, string | null][] = [
+      [chennai, '2026-12-14', '2026-12-14 10:15', '2026-12-14 22:08'],
+      [chennai, '2026-12-17', '2026-12-17 12:05', '2026-12-18 00:30'],
+      [chennai, '2026-12-23', '2026-12-23 17:04', null],
+      [chennai, '2026-12-30', '2026-12-31 00:05', '2026-12-30 11:32'],
+      [atlanta, '2026-12-23', '2026-12-23 17:08', null],
+      [atlanta, '2026-12-27', '2026-12-27 22:04', '2026-12-27 10:39'],
+    ];
+    for (const [place, date, rise, set] of cases) {
+      const day = dayPanchang(date, place);
+      for (const [actual, expected] of [[day.moonrise, rise], [day.moonset, set]] as const) {
+        if (!expected) {
+          expect(actual, `${place.name} ${date}`).toBeNull();
+          continue;
+        }
+        const [on, at] = expected.split(' ') as [string, string];
+        const difference = Math.abs(actual!.getTime() - toInstant(on, at, place.timeZone).getTime());
+        expect(difference, `${place.name} ${date}`).toBeLessThanOrEqual(120_000);
+      }
+    }
+  });
+
   it('finds a birth-star day and an annual thithi every year', () => {
     for (const year of [2026, 2027, 2028]) {
       expect(janmaNakshatraDay('Test', { date: '1990-05-20', time: '10:00' }, chennai, year, chennai)?.date).toMatch(`${year}-0`);

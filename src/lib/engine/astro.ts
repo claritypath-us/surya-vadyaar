@@ -90,6 +90,16 @@ export function sunEvent(place: Place, direction: 1 | -1, after: Date): Date {
   return found.date;
 }
 
+/**
+ * Next rising (+1) or setting (-1) of the Moon between two instants. The Moon
+ * rises and sets about 50 minutes later each day, so some days have none.
+ */
+export function moonEvent(place: Place, direction: 1 | -1, after: Date, before: Date): Date | null {
+  const days = (before.getTime() - after.getTime()) / DAY;
+  const found = SearchRiseSet(Body.Moon, new Observer(place.lat, place.lon, place.elevation), direction, after, days);
+  return found && found.date < before ? found.date : null;
+}
+
 /** Instant at which the Moon-Sun elongation next reaches `angle`, searching from `after`. */
 export function phaseAfter(angle: number, after: Date, limitDays = 35): Date {
   const found = SearchMoonPhase(norm(angle), after, limitDays);
