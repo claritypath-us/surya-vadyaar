@@ -1,3 +1,4 @@
+import { recordedDetails } from './roots';
 import { describe, expect, it } from 'vitest';
 import type { Place } from './astro';
 import type { CityFile } from './cities';
@@ -88,5 +89,14 @@ describe('reading a KULA tree', () => {
     expect(parseKulaDate('Jan-1/1895 0:00')).toBeNull();
     expect(findPlace('Some Village, Kerala', cities)).toBeNull();
     expect(() => readKula({}, cities)).toThrow('not a KULA tree');
+  });
+});
+
+describe('recorded Vedic details', () => {
+  it('shows them after the lineage and links only web addresses', () => {
+    const recorded = recordedDetails({ gotra: 'Kashyapa', notes: 'Kept by the family', chart_url: 'javascript:alert(1)', reading: 'x' });
+    expect(recorded).toEqual({ notes: 'Kept by the family', chart_url: 'javascript:alert(1)' });
+    expect(vedicRoots({ recorded }).map((r) => r.key)).toEqual(['notes']);
+    expect(vedicRoots({ recorded: { chart_url: 'https://example.org/c' } })[0]?.href).toBe('https://example.org/c');
   });
 });

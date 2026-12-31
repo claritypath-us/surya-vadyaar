@@ -3,10 +3,12 @@
  * profiles. A profile holds its people, AI providers and keys, readings and
  * the user's own YAML, so it can be exported and imported as one thing.
  */
-import { emptyRoots, type Anniversary, type Place, type Provider, type Ritual, type VedicRoots } from './engine';
+import { emptyRoots, type Anniversary, type Place, type Provider, type Recorded, type Ritual, type VedicRoots } from './engine';
 
 /** A family member. `birthDate` is empty when only the death anniversary is known. */
 export interface Person extends VedicRoots {
+  /** Details carried over from KULA, such as notes or a chart link. */
+  recorded?: Recorded;
   id: string; name: string; gender: string; birthDate: string; birthTime: string; timeKnown: boolean; place: Place;
   deathDate: string;
   deathTime?: string;

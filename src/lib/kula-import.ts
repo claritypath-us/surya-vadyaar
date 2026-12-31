@@ -47,6 +47,7 @@ function toPerson(member: KulaMember, old: Person | undefined): Person {
     deathDate: member.deathDate, deathTime: member.deathTime, deceased: member.deceased, ritual: member.ritual ?? null,
     gotra: member.gotra, veda: member.veda, shakha: member.shakha, sutra: member.sutra, kulaDevata: member.kulaDevata,
     sampradaya: member.sampradaya, acharyaThirumaligai: member.acharyaThirumaligai, purvikam: member.purvikam, parvata: member.parvata,
+    recorded: member.recorded,
   };
   if (!old) return next;
   // A birthplace chosen here stands when the tree's is not recognised.

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { asset } from './assets';
   import { NAVAGRAHA, RASHIS, type Position } from './engine';
   import Info from './Info.svelte';
 
@@ -9,7 +10,7 @@
     code?: boolean;
   } = $props();
   const hasta = $derived(NAVAGRAHA[graha.code]);
-  const image = (file: string) => `${import.meta.env.BASE_URL}graha/${file}`;
+  const image = (file: string) => asset(`graha/${file}`);
 </script>
 
 {#if hasta}

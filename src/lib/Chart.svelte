@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { asset } from './assets';
   import { NAVAGRAHA, RASHIS, type Jatakam } from './engine';
   import GrahaInfo from './GrahaInfo.svelte';
 
@@ -19,7 +20,7 @@
   /** House number, 1 to 12, of a rashi counted from the lagna. */
   const house = (rashi: number) => ((rashi - chart.lagna.rashi + 12) % 12) + 1;
   const isLagna = (rashi: number) => showLagna && chart.lagna.rashi === rashi;
-  const image = (file: string) => `${import.meta.env.BASE_URL}graha/${file}`;
+  const image = (file: string) => asset(`graha/${file}`);
 </script>
 
 <figure class="space-y-3">
@@ -47,7 +48,7 @@
     {/each}
     <div class="col-span-2 col-start-2 row-span-2 row-start-2 grid place-items-center bg-cream p-2 text-center">
       <p class="font-medium text-maroon">
-        <img src="{import.meta.env.BASE_URL}brand/surya-vadyaar.png" alt="" class="mx-auto mb-1 size-10 sm:size-14 rounded-full ring-2 ring-saffron" />
+        <img src={asset('brand/surya-vadyaar.png')} alt="" class="mx-auto mb-1 size-10 sm:size-14 rounded-full ring-2 ring-saffron" />
         {#if name}<span class="block text-xs font-bold tracking-wide uppercase sm:text-base">{name}</span>{/if}
         <span class="block text-xs sm:text-base">{chart.nakshatra} <span class="text-sandal">|</span> {chart.rashi}{showLagna ? ` | ${RASHIS[chart.lagna.rashi]}` : ''}</span>
         <span class="block text-xs font-normal text-muted">Star | Moon sign{showLagna ? ' | Lagna' : ''}</span>

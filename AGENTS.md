@@ -16,6 +16,9 @@ is a separate Cloudflare Worker.
 - KULA loads the built `dist/lib/vadyaar-engine.js` at runtime. Bump
   `ENGINE_CONTRACT` (`engine/index.ts`) on a breaking change and update KULA's
   `docs/assets/vadyaar.js`; deploy this app before KULA.
+- KULA shows a jatakam by mounting `dist/lib/vadyaar-view.js`
+  (`src/lib/view/`), the same `JatakamReport.svelte` the app uses. Change the
+  report there; inside it use `asset()` for public files, never `BASE_URL`.
 - Gotras, pravaras and lineage help text: `engine/roots.json`.
 - Drik ganita, Lahiri ayanamsha. Festival rules live in `engine/rules.yml`; add a
   test with a published date for every rule changed.

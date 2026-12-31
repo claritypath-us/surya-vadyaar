@@ -23,7 +23,47 @@ export interface RootHelp { title: string; text: string; source: string }
 export interface Pravara { display: string; rishis: string[]; type: string; about: string; source: string }
 
 /** One line of a person's Vedic roots, ready to show. */
-export interface RootRow { key: string; label: string; value: string; help: RootHelp | null }
+export interface RootRow { key: string; label: string; value: string; help: RootHelp | null; href?: string }
+
+/** Details a family writes down beyond lineage, kept as recorded and keyed as in a `.kula` file. */
+export type Recorded = Record<string, string>;
+
+const RECORDED_LABELS: Readonly<Recorded> = {
+  rashi: 'Rashi', nakshatra: 'Nakshatra', pada: 'Pada', birth_time: 'Birth time',
+  birth_place: 'Vedic birth place', chart_url: 'Birth chart', notes: 'Notes',
+};
+
+/** Keys of a `vedic` block that are not recorded details. */
+const NOT_RECORDED = new Set(['pravara', 'chart', 'reading']);
+
+/**
+ * The recorded details of a `vedic` block: everything that is not lineage.
+ * @param vedic A person's `vedic` block.
+ * @returns Non-blank details, keyed as in the file.
+ */
+export function recordedDetails(vedic: Record<string, unknown>): Recorded {
+  const lineage = new Set(ROOT_FIELDS.map((f) => f.kulaKey));
+  const found: Recorded = {};
+  for (const [key, value] of Object.entries(vedic)) {
+    if (lineage.has(key) || NOT_RECORDED.has(key) || (typeof value !== 'string' && typeof value !== 'number')) continue;
+    if (String(value).trim()) found[key] = String(value).trim();
+  }
+  return found;
+}
+
+/** Rows for recorded details: known ones first, in their usual order. */
+function recordedRows(recorded: Recorded): RootRow[] {
+  const known = Object.keys(RECORDED_LABELS);
+  const keys = [...known.filter((k) => recorded[k]), ...Object.keys(recorded).filter((k) => !known.includes(k))];
+  return keys.flatMap((key): RootRow[] => {
+    const value = String(recorded[key] ?? '').trim();
+    if (!value) return [];
+    const label = RECORDED_LABELS[key] ?? key.replace(/[_.]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    if (key !== 'chart_url') return [{ key, label, value, help: rootHelp(key) }];
+    // Only a web address is safe to link; anything else is left out.
+    return /^https?:\/\//i.test(value) ? [{ key, label, value: 'View chart', help: rootHelp(key), href: value }] : [];
+  });
+}
 
 interface Concept { title: string; text: string; source: string }
 interface GotraEntry { display: string; aliases: string[]; pravara: string[]; type: string; about: string; source: string }
@@ -76,9 +116,9 @@ export function rootHelp(key: string, extra = '', source = ''): RootHelp | null 
 
 /**
  * The rows of a person's Vedic roots in the traditional order: gotra, pravara,
- * pravara type, then the remaining recorded fields.
+ * pravara type, then the remaining lineage fields and any recorded details.
  */
-export function vedicRoots(roots: Partial<VedicRoots>): RootRow[] {
+export function vedicRoots(roots: Partial<VedicRoots> & { recorded?: Recorded }): RootRow[] {
   const rows: RootRow[] = [];
   for (const field of ROOT_FIELDS) {
     const value = String(roots[field.key] ?? '').trim();
@@ -93,7 +133,7 @@ export function vedicRoots(roots: Partial<VedicRoots>): RootRow[] {
     rows.push({ key: 'pravara', label: 'Pravara', value: pravara.rishis.join(', '), help: rootHelp('pravara') });
     rows.push({ key: 'pravara_type', label: 'Pravara type', value: pravara.type, help: rootHelp(pravara.type.toLowerCase()) });
   }
-  return rows;
+  return [...rows, ...recordedRows(roots.recorded ?? {})];
 }
 
 /** A person and family as far as lineage is concerned (the `.kula` shape). */

@@ -5,13 +5,15 @@
 import type { Place } from './astro';
 import { matchPlaces, type CityFile } from './cities';
 import type { Anniversary, FamilyMember, Ritual } from './family';
-import { emptyRoots, inheritRoots, ROOT_FIELDS, type VedicRoots } from './roots';
+import { emptyRoots, inheritRoots, recordedDetails, ROOT_FIELDS, type Recorded, type VedicRoots } from './roots';
 
 /** A reading written for a person's chart. */
 export interface KulaReading { text: string; model: string; date: string }
 
 export interface KulaMember extends FamilyMember, VedicRoots {
   gender: string;
+  /** Recorded details beyond lineage, such as notes or a chart link. */
+  recorded: Recorded;
   birthDate: string; birthTime: string; deathDate: string; deathTime: string;
   timeKnown: boolean;
   /** Where they were born; the default place when it is not recognised. */
@@ -133,6 +135,7 @@ export function readKula(source: unknown, cities: CityFile | null): KulaTree {
     for (const field of ROOT_FIELDS) roots[field.key] = text(p.vedic[field.kulaKey]);
     return {
       ...roots,
+      recorded: recordedDetails(p.vedic),
       id: p.uid ?? p.id,
       name: p.name?.display?.trim() || 'Unnamed',
       gender: p.gender === 'M' ? 'Male' : p.gender === 'F' ? 'Female' : '',

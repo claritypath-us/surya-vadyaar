@@ -62,7 +62,8 @@
   $effect(() => {
     if (!open) return;
     const outside = (event: Event) => {
-      const target = event.target as Node;
+      // Inside a shadow root the event is retargeted, so take the start of its path.
+      const target = event.composedPath()[0] as Node;
       if (!button?.contains(target) && !card?.contains(target)) close();
     };
     const escape = (event: KeyboardEvent) => event.key === 'Escape' && close();
